@@ -37,7 +37,9 @@ h1,h2,.big,.k,.lab,.nav{font-family:"Noto Kufi Arabic",sans-serif}
 #loader p{font-family:"Noto Kufi Arabic";font-size:14px;color:var(--muted);letter-spacing:0}
 #story{position:relative;z-index:4}
 section{min-height:130vh;display:flex;align-items:center;padding:0 7vw}
-section.c{justify-content:center;text-align:center}
+section.c{justify-content:center;text-align:center;position:relative}
+section.c>div{position:relative}
+section.c>div::before{content:"";position:absolute;inset:-18% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(6,16,27,.62),rgba(6,16,27,0));pointer-events:none}
 section.tall{min-height:200vh}
 .card{max-width:430px;background:rgba(8,18,28,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:26px 28px;border-radius:4px;box-shadow:0 10px 40px #0006}
 .card.light{background:rgba(250,248,244,.86);color:#1d2630}
@@ -49,9 +51,9 @@ section.tall{min-height:200vh}
 .note{font-size:14px;line-height:1.7;color:var(--muted);margin-top:12px!important;border-top:1px solid #ffffff22;padding-top:10px}
 h1{font-size:clamp(46px,8vw,104px);line-height:1.05;font-weight:900;margin:0 0 18px;text-shadow:0 4px 30px #0008}
 h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;text-shadow:0 4px 30px #000a}
-.sub{font-size:19px;max-width:640px;margin:0 auto;color:#e9edf0;text-shadow:0 2px 12px #000a}
-.intro{max-width:560px;font-size:21px;color:#c8d3dc}
-.hint{font-family:"Noto Kufi Arabic";font-size:13px;color:#8fa2b3;margin-top:46px}
+.sub{font-size:20px;max-width:640px;margin:0 auto;color:#fff;text-shadow:0 2px 14px #000d,0 0 3px #0008}
+.intro{max-width:560px;font-size:21px;color:#eef3f7;text-shadow:0 2px 12px #000c}
+.hint{font-family:"Noto Kufi Arabic";font-size:14px;color:#dfe7ee;text-shadow:0 1px 8px #000c;margin-top:46px}
 .hint::after{content:"";display:block;width:1px;height:46px;background:linear-gradient(#8fa2b3,transparent);margin:10px auto 0}
 .lvl{font-family:"Noto Kufi Arabic";font-weight:800;font-size:26px;color:var(--water);direction:ltr;display:inline-block}
 .bars{display:grid;gap:8px;margin:14px 0 4px}
@@ -166,11 +168,12 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
 </section>
 
 <section data-k="radar">
-  <div class="card light">
+  <div class="card">
     <p class="k">مقارنة مع سيل حقيقي</p>
     <span class="big">4<small>أضعاف</small></span>
     <p>يوم سيل 23 ديسمبر 2022 تبللت أراضي الخطر المرتفع أربعة أضعاف أراضي الخطر المنخفض، في صور رادار القمر الصناعي Sentinel‑1. ودقة التمييز (AUC) 0.77 من 1.</p>
-    <p class="note">الرادار يُظهر أرضاً مبللة لا مياهاً جارية، ولا يصلح فوق المباني، والفرق بين المتوسط والمرتفع صغير.</p>
+    <div class="leg"><span style="--c:#5ef2ff">أرض تبللت يوم السيل</span><span style="--c:#d8432f">خطر مرتفع</span><span style="--c:#e9a43c">متوسط</span></div>
+    <p class="note">الأرض المبللة معروضة في نافذة صورة الرادار التي حُلِّلت فقط. والرادار يُظهر أرضاً مبللة لا مياهاً جارية، ولا يصلح فوق المباني، والفرق بين المتوسط والمرتفع صغير.</p>
   </div>
 </section>
 
@@ -282,13 +285,14 @@ const loadTex=(u)=>new Promise(r=>new THREE.TextureLoader().load(u,t=>r(t)));
 const loadImg=(u)=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;});
 let done=0;const total=6,tick=()=>{done++;$('#lp').textContent='نحمّل التضاريس… '+Math.round(done/total*100)+'%';};
 
-const [hImg,base,data,str,vec,bas]=await Promise.all([
+const [hImg,base,data,str,vec,bas,wet]=await Promise.all([
   loadImg('height.png').then(x=>{tick();return x}),
   loadTex('base.jpg').then(x=>{tick();return x}),
   loadTex('data.png').then(x=>{tick();return x}),
   loadTex('streams.png').then(x=>{tick();return x}),
   fetch('vec.json').then(r=>r.json()).then(x=>{tick();return x}),
-  loadTex('basins.png')
+  loadTex('basins.png'),
+  loadTex('wet.png')
 ]);
 base.colorSpace=THREE.SRGBColorSpace;base.anisotropy=8;
 for(const t of [data,str]){t.colorSpace=THREE.NoColorSpace;}
@@ -313,13 +317,13 @@ for(let i=0;i<pos.count;i++){pos.setY(i,heightKm(pos.getX(i),pos.getZ(i)));}
 geo.computeVertexNormals();
 tick();
 
-const U={uBas:{value:bas},uBase:{value:base},uData:{value:data},uStr:{value:str},uTime:{value:0},
+const U={uWetT:{value:wet},uWet:{value:0},uBas:{value:bas},uBase:{value:base},uData:{value:data},uStr:{value:str},uTime:{value:0},
  uWater:{value:-1},uHaz:{value:0},uSuit:{value:0},uStream:{value:0},uAoi:{value:0},uBasinDim:{value:0},
  uAlpha:{value:1},uBasin:{value:0},uFog:{value:new THREE.Color('#123049')},uFogN:{value:20},uFogF:{value:70},uDim:{value:0},uSun:{value:new THREE.Vector3(-0.5,0.8,-0.35).normalize()}};
 const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,
 vertexShader:`varying vec2 vUv;varying vec3 vN;varying float vD;varying vec3 vP;
 void main(){vUv=uv;vN=normal;vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
-fragmentShader:`uniform sampler2D uBase,uData,uStr,uBas;uniform float uBasin,uAlpha,uTime,uWater,uHaz,uSuit,uStream,uAoi,uFogN,uFogF,uDim,uBasinDim;uniform vec3 uFog,uSun;
+fragmentShader:`uniform sampler2D uBase,uData,uStr,uBas,uWetT;uniform float uWet,uBasin,uAlpha,uTime,uWater,uHaz,uSuit,uStream,uAoi,uFogN,uFogF,uDim,uBasinDim;uniform vec3 uFog,uSun;
 varying vec2 vUv;varying vec3 vN;varying float vD;varying vec3 vP;
 void main(){
  vec3 col=texture2D(uBase,vUv).rgb;
@@ -346,6 +350,9 @@ void main(){
    vec3 wc=mix(vec3(.32,.68,.90),vec3(.07,.30,.55),clamp(dep/1.2,0.,1.));
    wc+=0.06*sin(vP.x*90.+uTime*2.)*sin(vP.z*80.-uTime*1.6);
    col=mix(col,wc,a);} }
+ float wt=texture2D(uWetT,vUv).r;
+ col=mix(col,vec3(.35,.95,1.),uWet*wt*(0.75+0.25*sin(uTime*2.5)));
+ col+=vec3(.1,.5,.6)*uWet*wt*0.4;
  // streams pulse
  vec3 st=texture2D(uStr,vUv).rgb;
  float ord=st.r*5.1;
@@ -417,10 +424,10 @@ addLab('<b>الحوض 8</b>33.4 كم²',0,0,'b8','',0.05);
  const b=vec.basins.find(b=>b.id===8);if(b){const cx=b.pts.reduce((s,p)=>s+p[0],0)/b.pts.length,cz=b.pts.reduce((s,p)=>s+p[1],0)/b.pts.length;const l=labels[labels.length-1];l.v.set(cx,heightKm(cx,cz)+0.05,cz);}}
 
 // ---------- keyframes: camera [px,py,pz, tx,ty,tz] + states
-const S0={show:1,sky:0,fog:0,cloud:0,study:0,roads:0,roadsHigh:0,basins:0,bld:0,cx:0,sites:0,rain:0,water:-1,haz:0,suit:0,stream:0,aoi:0,dim:0,lab:{}};
+const S0={wet:0,cdark:0,show:1,sky:0,fog:0,cloud:0,study:0,roads:0,roadsHigh:0,basins:0,bld:0,cx:0,sites:0,rain:0,water:-1,haz:0,suit:0,stream:0,aoi:0,dim:0,lab:{}};
 const K={
- night:{cam:[0,34,8,0,0,-2],cloud:.55,dim:1,sky:0,show:0},
- title:{cam:[0,26,9,0,0,-1],cloud:1,dim:.6,sky:1,show:0},
+ night:{cdark:1,cam:[0,34,8,0,0,-2],cloud:.55,dim:1,sky:0,show:0},
+ title:{cdark:1.25,cam:[0,26,9,0,0,-1],cloud:.45,dim:.6,sky:4,show:0},
  area:{cam:[0,13,12,0,0,-0.5],study:1,aoi:.8,sky:2,lab:{dist:1}},
  rain:{cam:[2,11,13,1,0,0],study:1,aoi:.5,rain:1,dim:.35,sky:3},
  rock:{cam:[13.5,1.9,6.5,5,0.1,-1],rain:0,dim:.15,sky:2},
@@ -429,7 +436,7 @@ const K={
  streams:{cam:[6,2.4,4,-2,0,-0.8],stream:1,dim:.55,sky:4,lab:{wadi:1}},
  water:{cam:[1.8,4.6,4.4,-1.6,0,-0.7],stream:.5,dim:.2,sky:2},
  hazard:{cam:[0,15,11,-0.5,0,-0.5],haz:1,study:1,aoi:.6,sky:2},
- radar:{cam:[0,30,8,0,0,-1],cloud:1,haz:.6,sky:5,show:0},
+ radar:{cam:[0.6,4.6,8.2,-1.3,0,3.2],wet:1,haz:.5,dim:.25,sky:4,lab:{wet:1}},
  roadT:{cam:[2,7,7,-0.3,0,-0.4],roads:.7,dim:.4,sky:4},
  cross:{cam:[1.6,2.6,4.2,-0.3,0,-0.4],roads:1,cx:1,stream:.6,dim:.25,sky:4,lab:{cross:1}},
  expo:{cam:[-6.5,4.6,2.2,-9.6,0,-4.2],bld:1,roadsHigh:1,haz:.45,dim:.3,sky:4},
@@ -438,7 +445,7 @@ const K={
  suit:{cam:[-4,12,9,-3,0,-2.5],suit:1,sites:1,study:1,aoi:.6,sky:2,lab:{sites:1}},
  trust:{cam:[-7.2,3,3.2,-7.6,0,-1.3],suit:1,sites:1,aoi:.4,sky:2,lab:{sites:1}},
  recs:{cam:[0,18,13,0,0,0],haz:.5,suit:.5,dim:.5,sky:4},
- end:{cam:[0,34,8,0,0,-2],cloud:.3,dim:1,sky:0,show:0}
+ end:{cdark:1,cam:[0,34,8,0,0,-2],cloud:.3,dim:1,sky:0,show:0}
 };
 const SKIES=[['#06111c','#0f2a42'],['#2b3a4a','#8597a6'],['#9fb3c4','#e4e7e6'],['#4e5d6c','#9aa7b2'],['#0b1826','#1c3953'],['#cfd6dc','#f4f3ef']];
 const secs=[...document.querySelectorAll('section')];
@@ -458,7 +465,7 @@ function stateAt(y){
  // hold near section centre, move between
  const tt=ss(Math.max(0,Math.min(1,(t-0.25)/0.5)));
  const o={i,t,tt,a,b};
- for(const k of ['show','cloud','study','roads','roadsHigh','basins','bld','cx','sites','rain','haz','suit','stream','aoi','dim'])o[k]=lerp(a[k],b[k],tt);
+ for(const k of ['wet','cdark','show','cloud','study','roads','roadsHigh','basins','bld','cx','sites','rain','haz','suit','stream','aoi','dim'])o[k]=lerp(a[k],b[k],tt);
  o.cam=a.cam.map((v,j)=>lerp(v,b.cam[j],tt));
  o.sky=tt<0.5?a.sky:b.sky;o.lab=tt<0.5?a.lab:b.lab;
  return o;
@@ -479,7 +486,7 @@ function frame(){
  const k=1-Math.pow(0.0015,dt);camP.lerp(tp,k);camT.lerp(tt,k);
  camera.position.copy(camP);camera.lookAt(camT);
  // uniforms
- U.uAlpha.value=o.show;U.uBasin.value=o.basins;U.uHaz.value=o.haz;U.uSuit.value=o.suit;U.uStream.value=o.stream;U.uAoi.value=o.aoi;U.uDim.value=o.dim;
+ U.uAlpha.value=o.show;U.uWet.value=o.wet;U.uBasin.value=o.basins;U.uHaz.value=o.haz;U.uSuit.value=o.suit;U.uStream.value=o.stream;U.uAoi.value=o.aoi;U.uDim.value=o.dim;
  const thr=waterThr(y);U.uWater.value=thr;
  if(thr>0){const k=Math.round((5-thr)/0.05);$('#lvl').textContent=Math.round(FILL[Math.min(FILL.length-1,Math.max(0,k))])+'%';}
  const sk=o.sky;if(sk!==lastSky){lastSky=sk;const [c1,c2]=SKIES[sk];$('#sky').style.background=`linear-gradient(${c1},${c2})`;U.uFog.value.set(c2);}
@@ -492,7 +499,7 @@ function frame(){
  // clouds overlay
  const cv=o.cloud;const spread=1-cv;
  cl.forEach((im,j)=>{const [x,yy,s]=cloudPos[j];const dir=j%2?1:-1;
-  im.style.opacity=Math.min(1,cv*1.25);im.style.transform=`translate(${x+dir*spread*70}vw,${yy+spread*20}vh) scale(${s*(1+spread*0.8)})`;});
+  im.style.opacity=Math.min(1,cv*1.25);im.style.filter=`brightness(${1-o.cdark*0.5}) sepia(${o.cdark*0.25}) hue-rotate(${o.cdark*170}deg) saturate(${1+o.cdark*0.3})`;im.style.transform=`translate(${x+dir*spread*70}vw,${yy+spread*20}vh) scale(${s*(1+spread*0.8)})`;});
  // labels
  const w=innerWidth,h=innerHeight;
  for(const lb of labels){const on=!!o.lab[lb.grp];tmp.copy(lb.v).project(camera);
