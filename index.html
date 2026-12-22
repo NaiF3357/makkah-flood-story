@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08131f">
-<title>حيث يبدأ السيل</title>
+<title>مخاطر السيول في مخططات ولي العهد</title>
 <meta name="claude:search" content="قصة تفاعلية بالتمرير عن السيول في مخططات ولي العهد بمكة المكرمة. تطير الكاميرا فوق تضاريس ثلاثية الأبعاد حقيقية، والأودية تضيء وتتحرك باتجاه الجريان، والماء يرتفع في بطونها، ثم تظهر المباني والطرق المعرّضة والأراضي الآمنة للتوسع. على طريقة القصص المرئية في المجلات العلمية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;500;800;900&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f3efe6;--muted:#b9c3cc;--water:#56b8f0;--haz:#e2483b;--amber:#e8a53a;--safe:#82b86a;--night:#08131f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--night);color:var(--ink);overflow-x:clip}
-body{font:18px/1.75 "Noto Naskh Arabic",serif}
-h1,h2,.big,.k,.lab,.nav{font-family:"Noto Kufi Arabic",sans-serif}
+body{font:18px/1.75 "IBM Plex Sans Arabic",sans-serif}
+h1,h2,.big,.k,.lab,.nav{font-family:"IBM Plex Sans Arabic",sans-serif}
 html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 :root{--ease-out:cubic-bezier(.23,1,.32,1)}
 </style>
@@ -30,50 +30,55 @@ html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 .lab.on{opacity:1;transition-duration:250ms}
 .lab b{display:block;font-size:15px;font-weight:800}
 .lab.pin::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:6px;background:#fff}
-.lab.x{color:#ffd9d4}.lab.x b{color:#fff}
-.lab.s b{color:#d9f2c9}
+.lab.x{display:flex;align-items:center;gap:8px;background:rgba(8,18,28,.86);border-radius:18px;padding:5px 5px 5px 12px;font-size:14px;margin-top:-16px;text-shadow:none}
+.lab.x b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ff7a45;color:#1a0d06;font-size:15px}
+.lab.x::after{height:16px;bottom:-16px!important}
+.lab.s{background:rgba(8,18,28,.82);border-radius:6px;padding:5px 10px 6px;margin-top:-8px;text-shadow:none;text-align:center}.lab.s b{color:#d9f2c9}.lab.s::after{bottom:-6px!important}
 #prog{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column}
 #prog button{position:relative;width:30px;height:24px;padding:0;border:0;background:none;color:#fff;cursor:pointer;touch-action:manipulation}
 #prog i{position:absolute;left:11px;top:8px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.4;transform:scale(.8);box-shadow:0 0 4px #0008;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out)}
 #prog button[aria-current] i{opacity:1;transform:scale(1.3)}
 #prog button:active i{transform:scale(1)}
-#prog span{position:absolute;left:34px;top:50%;white-space:nowrap;font:500 13px/1 "Noto Kufi Arabic",sans-serif;background:rgba(8,18,28,.88);padding:8px 10px;border-radius:4px;opacity:0;transform:translate(-4px,-50%);transform-origin:left;pointer-events:none;transition:opacity 125ms var(--ease-out),transform 125ms var(--ease-out)}
+#prog span{position:absolute;left:34px;top:50%;white-space:nowrap;font:500 13px/1 "IBM Plex Sans Arabic",sans-serif;background:rgba(8,18,28,.88);padding:8px 10px;border-radius:4px;opacity:0;transform:translate(-4px,-50%);transform-origin:left;pointer-events:none;transition:opacity 125ms var(--ease-out),transform 125ms var(--ease-out)}
 #prog button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:4px}
 #prog button:focus-visible span{opacity:1;transform:translate(0,-50%)}
 @media(hover:hover) and (pointer:fine){#prog button:hover span{opacity:1;transform:translate(0,-50%)}#prog button:hover i{opacity:1}}
-#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--night);transition:opacity 400ms var(--ease-out)}
-#loader p{font-family:"Noto Kufi Arabic";font-size:14px;color:var(--muted);letter-spacing:0}
+#loader{pointer-events:none;position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--night);transition:opacity 400ms var(--ease-out)}
+#loader p{font-family:"IBM Plex Sans Arabic";font-size:14px;color:var(--muted);letter-spacing:0}
 #story{position:relative;z-index:4}
 section{min-height:130vh;display:flex;align-items:center;padding:0 7vw}
 section.c{justify-content:center;text-align:center;position:relative}
 section.c>div{position:relative}
 section.c>div::before{content:"";position:absolute;inset:-18% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(6,16,27,.62),rgba(6,16,27,0));pointer-events:none}
 section.tall{min-height:200vh}
+section.fly{min-height:380vh;flex-direction:column;justify-content:space-around;align-items:flex-start}
 .card{max-width:430px;background:rgba(8,18,28,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:26px 28px;border-radius:4px;box-shadow:0 10px 40px #0006}
 .card.light{background:rgba(250,248,244,.86);color:#1d2630}
 .card.light .k{color:#7a5a2a}.card.light .note{color:#4f5b66}
 .k{font-size:13px;font-weight:500;color:#e8c98f;margin:0 0 6px}
 .big{font-size:clamp(58px,9vw,112px);line-height:1;font-weight:900;margin:0 0 10px;display:block;font-variant-numeric:tabular-nums}
 .big small{font-size:.34em;font-weight:500;margin-inline-start:8px;white-space:nowrap}
+.card .big{font-size:clamp(54px,6.2vw,86px)}
 .card p{margin:0 0 10px}
+.eq{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font:600 15px/1.6 Cambria,Georgia,serif;color:#fff;margin-bottom:6px}
 .note{font-size:14px;line-height:1.7;color:var(--muted);margin-top:12px!important;border-top:1px solid #ffffff22;padding-top:10px}
-h1{font-size:clamp(46px,8vw,104px);line-height:1.05;font-weight:900;margin:0 0 18px;text-shadow:0 4px 30px #0008}
-h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;text-shadow:0 4px 30px #000a}
-.sub{font-size:20px;max-width:640px;margin:0 auto;color:#fff;text-shadow:0 2px 14px #000d,0 0 3px #0008}
+h1{font-size:clamp(34px,5.4vw,78px);line-height:1.25;max-width:15em;text-wrap:balance;margin-inline:auto!important;font-weight:900;margin:0 0 18px;text-shadow:0 4px 30px #0008}
+h2.ch{font-size:clamp(34px,5.6vw,76px);line-height:1.2;font-weight:900;margin:0;text-shadow:0 4px 30px #000a}
+.sub{text-wrap:balance;font-size:20px;max-width:640px;margin:0 auto;color:#fff;text-shadow:0 2px 14px #000d,0 0 3px #0008}
 .intro{max-width:560px;font-size:21px;color:#eef3f7;text-shadow:0 2px 12px #000c}
-.hint{font-family:"Noto Kufi Arabic";font-size:14px;color:#dfe7ee;text-shadow:0 1px 8px #000c;margin-top:46px}
+.hint{font-family:"IBM Plex Sans Arabic";font-size:14px;color:#dfe7ee;text-shadow:0 1px 8px #000c;margin-top:46px}
 .hint::after{content:"";display:block;width:1px;height:46px;background:linear-gradient(#8fa2b3,transparent);margin:10px auto 0}
 .hint[data-by]::after{display:none}
-.lvl{font-family:"Noto Kufi Arabic";font-weight:800;font-size:26px;color:var(--water);display:inline-block;min-width:2.1em;text-align:center;font-variant-numeric:tabular-nums}
+.lvl{font-family:"IBM Plex Sans Arabic";font-weight:800;font-size:26px;color:var(--water);display:inline-block;min-width:2.1em;text-align:center;font-variant-numeric:tabular-nums}
 .bars{display:grid;gap:8px;margin:14px 0 4px}
 .bar{display:grid;grid-template-columns:5.5em 1fr 3.4em;align-items:center;gap:10px;font-size:14px}
 .bar span:nth-child(2){height:12px;background:#ffffff14;border-radius:2px;overflow:hidden}
 .bar em{display:block;height:100%;background:var(--water)}
-.bar b{font-family:"Noto Kufi Arabic";font-weight:800;direction:ltr;text-align:left}
+.bar b{font-family:"IBM Plex Sans Arabic";font-weight:800;direction:ltr;text-align:left}
 .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:10px}
 .leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;max-width:980px}
-.two h3{font-family:"Noto Kufi Arabic";font-size:18px;margin:0 0 8px;color:#e8c98f}
+.two h3{font-family:"IBM Plex Sans Arabic";font-size:18px;margin:0 0 8px;color:#e8c98f}
 .two ul{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.7}
 .end{min-height:110vh;flex-direction:column;justify-content:center}
 .end p{max-width:620px;margin:0 auto 12px}
@@ -83,8 +88,232 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
 .js h1.rv,.js h2.rv{transform:translateY(28px);transition-duration:700ms}
 .js .rv.d1{transition-delay:90ms}.js .rv.d2{transform:none;transition-delay:150ms}
 .js .rv.in{opacity:1;transform:none}
-@media(max-width:700px){section{padding:0 5vw}.card{max-width:none;padding:20px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,18,28,.86)}#prog{display:none}}
-@media(prefers-reduced-motion:reduce){.js .rv,.js h1.rv,.js h2.rv{transform:none;transition-delay:0s;transition-duration:200ms}#prog i,#prog span{transition-property:opacity}}
+#bar{display:none}
+details.note summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;font:500 14px/1 "IBM Plex Sans Arabic",sans-serif;color:#e8c98f;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+details.note summary::-webkit-details-marker{display:none}
+details.note summary::before{content:"+";font-size:18px;width:12px}details.note[open] summary::before{content:"−"}
+@media(min-width:701px){details.note summary{display:none!important}details.note{padding-top:10px!important;margin-bottom:0!important}}
+@media(max-width:700px){details.note{padding-top:0!important;margin-bottom:-12px}details.note[open]{margin-bottom:0}}
+/* phone: map on top, card resting at the bottom of the screen when its scene holds */
+@media(max-width:700px){
+ body{font-size:16.5px;line-height:1.65}
+ section{min-height:150vh;min-height:150svh;padding:0 14px;align-items:flex-end;padding-bottom:calc(25vh + 14px);padding-bottom:calc(25svh + 14px)}
+ section.tall{min-height:210vh;min-height:210svh;padding-bottom:calc(55vh + 14px);padding-bottom:calc(55svh + 14px)}
+ section.fly{min-height:380vh;min-height:380svh;align-items:stretch;padding-bottom:0}
+ section.c,section.end{align-items:center;padding-bottom:0}
+ section[data-k=recs]{min-height:0;padding-block:30vh}
+ .card{max-width:none;width:100%;padding:16px 18px;border-radius:12px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,18,28,.88)}
+ .card .big{font-size:54px;margin-bottom:6px}.k{margin-bottom:2px}.card p{margin-bottom:6px}
+ .note{font-size:13.5px;line-height:1.6;margin-top:8px!important;padding-top:8px}
+ .sub{font-size:18px}.intro{font-size:19px}.lab{font-size:12px}.lab b{font-size:13px}
+ .bars{gap:6px;margin:8px 0 2px}.two{gap:14px}
+ #prog{display:none}
+ #bar{display:block;position:fixed;inset:0 0 auto 0;height:3px;z-index:6;background:#fff;opacity:.85;transform:scaleX(0);transform-origin:right}
+}
+/* phone held sideways */
+@media(max-height:560px) and (min-width:701px){#prog{display:none}.card{padding:14px 18px;max-width:380px;font-size:15px;line-height:1.55}.card .big{font-size:46px}.note{font-size:13px;line-height:1.5;margin-top:6px!important;padding-top:6px}section{padding:0 4vw}h1{font-size:52px}h2.ch{font-size:46px}}
+@media all{.still .rv,.still h1.rv,.still h2.rv{transform:none;transition-delay:0s;transition-duration:200ms}#prog i,#prog span{transition-property:opacity}}
+/* interactive numbers and terms */
+.n,.t{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;position:relative;touch-action:manipulation;border-radius:2px}
+.n::after,.t::after{content:"";position:absolute;inset:-9px -4px}.big .n::after{inset:0}
+.n{text-decoration:underline;text-decoration-color:#e8c98f;text-decoration-thickness:1.5px;text-underline-offset:.28em}
+.big .n{text-decoration-thickness:3px;text-underline-offset:.16em}
+.card p .n{font-weight:700;white-space:nowrap}
+.t{z-index:1;text-decoration:underline dotted;text-decoration-color:#b9c3cc;text-underline-offset:.28em}
+.n:focus-visible,.t:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.n:active,.t:active{opacity:.7}
+@media(hover:hover) and (pointer:fine){.n:hover{color:#f4d9a4}.t:hover{color:#fff;text-decoration-color:#fff}}
+.eq .n{white-space:normal}
+#how{position:fixed;left:14px;top:14px;z-index:7;min-height:44px;padding:0 18px;border:1px solid #ffffff4d;border-radius:4px;background:rgba(8,18,28,.82);color:#fff;font:700 14px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation;transition:opacity 200ms var(--ease-out),transform 120ms var(--ease-out),visibility 200ms}
+#how.off{opacity:0;visibility:hidden;pointer-events:none}#how:active{transform:scale(.97)}#how[aria-expanded=true]{background:#f3efe6;color:#0b1a28}
+#how:focus-visible,#foot button:focus-visible,#panel button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#foot{position:fixed;left:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:8px}
+#foot button{position:static;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:rgba(8,18,28,.62);color:#fff;font:500 12.5px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation;opacity:.9}
+#mapline{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:4px;background:rgba(8,18,28,.62);font:500 12px/1.3 "IBM Plex Sans Arabic",sans-serif;color:#e4ebf0;opacity:0;transition:opacity 250ms var(--ease-out);pointer-events:none}
+#mapline.on{opacity:1}#mapline svg{width:20px;height:20px;flex:none}#mapline b{font-weight:700;margin-inline-end:6px}
+#pnav{display:none;background:rgba(8,18,28,.62);border-radius:4px;align-items:center;gap:4px;color:#fff;font:600 13px/1 "IBM Plex Sans Arabic",sans-serif}#pnav span{min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums}#pnav button{font-size:20px!important;min-width:40px}
+#panel{position:fixed;inset:0 0 0 auto;width:min(calc(7vw + 446px),100vw);z-index:8;background:#0b1a28;color:var(--ink);box-shadow:0 0 50px #0008;transform:translateX(24px);opacity:0;transition:transform 260ms var(--ease-out),opacity 200ms var(--ease-out)}
+#panel.in{transform:none;opacity:1}#panel[hidden]{display:none}
+#pBody{height:100%;overflow:auto;overscroll-behavior:contain;padding:30px 36px 60px}
+#pX{position:absolute;left:14px;top:14px;width:44px;height:44px;border:0;border-radius:4px;background:#ffffff14;color:#fff;font:400 26px/1 sans-serif;cursor:pointer;z-index:1}
+#panel h3{font:800 24px/1.45 "IBM Plex Sans Arabic",sans-serif;margin:0 0 12px;padding-inline-end:52px;outline:0;text-wrap:balance}
+#panel h4{font:700 14px/1.5 "IBM Plex Sans Arabic",sans-serif;color:#e8c98f;margin:20px 0 4px}
+#panel p{margin:0 0 12px;font-size:17px;line-height:1.75}#panel ol{margin:0;padding-inline-start:22px;font-size:17px;line-height:1.75}
+#panel .pv{font:900 clamp(30px,3.4vw,46px)/1.25 "IBM Plex Sans Arabic",sans-serif;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.ty{display:inline-block;font:700 13px/1 "IBM Plex Sans Arabic",sans-serif;padding:8px 12px;border-radius:3px;margin-bottom:18px;border:1.5px solid #f3efe6}
+.ty.src{background:#f3efe6;color:#0b1a28}.ty.asm{border-style:dashed}
+#panel dl{margin:0 0 16px;border-top:1px solid #ffffff2b}#panel dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #ffffff2b;font-size:16.5px;line-height:1.5}
+#panel dt{color:#c6d0d8}#panel dd{margin:0;font:700 15px/1.6 "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums;text-align:end}
+#panel .eq{font-size:20px;background:#ffffff0f;border-radius:4px;padding:12px;margin-bottom:16px}
+#panel .ps{font-size:15.5px;color:#c6d0d8}#panel .ps b{color:#fff}#panel .pm{font:500 13px/1.5 "IBM Plex Sans Arabic",sans-serif;color:#9fd6f7}
+.nl{list-style:none;margin:4px 0 0;padding:0}.nl button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:48px;padding:8px 0;border:0;border-bottom:1px solid #ffffff2b;background:none;color:inherit;font:400 16.5px/1.5 "IBM Plex Sans Arabic",sans-serif;text-align:start;cursor:pointer}
+.nl b{font:700 15px/1.4 "IBM Plex Sans Arabic",sans-serif;color:#f4d9a4;text-align:end}
+@media(hover:hover) and (pointer:fine){.nl button:hover{background:#ffffff0d}}
+.bk{border:0;background:none;color:#9fd6f7;font:500 14px/1 "IBM Plex Sans Arabic",sans-serif;padding:0;min-height:44px;margin-top:-12px;cursor:pointer}.bk::before{content:"→ "}
+#term{position:fixed;inset:auto;margin:0;max-width:min(330px,calc(100vw - 20px));border:0;border-radius:6px;padding:14px 16px;background:#f3efe6;color:#14202b;font:400 16px/1.7 "IBM Plex Sans Arabic",sans-serif;box-shadow:0 8px 30px #0008}
+#term b{display:block;font:800 15px/1.6 "IBM Plex Sans Arabic",sans-serif}
+#prof{position:fixed;left:58px;bottom:62px;z-index:4;width:min(440px,38vw);padding:10px 14px;border-radius:4px;background:rgba(8,18,28,.72);opacity:0;visibility:hidden;transition:opacity 250ms var(--ease-out),visibility 250ms;pointer-events:none;font:500 12.5px/1.5 "IBM Plex Sans Arabic",sans-serif}
+#prof.on{opacity:1;visibility:visible}#prof p{margin:0 0 6px;display:flex;justify-content:space-between}#prof svg{display:block;width:100%;height:74px}#prof div{display:flex;justify-content:space-between;flex-direction:row-reverse;color:#c6d0d8;margin-top:4px;direction:rtl}
+#prof>div{flex-direction:row}#prof i{position:absolute;left:14px;top:35px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #56b8f0aa}
+.po section .card,.po section.c>div,.po section.end>*{visibility:hidden}.po #prog{opacity:.35}
+/* presentation: bigger words, no furniture; the method lives in the panel */
+.pres{scrollbar-width:none}.pres::-webkit-scrollbar{display:none}.pres .note,.pres #prog,.pres #motion,.pres .hint:not([data-by]){display:none!important}.pres #pnav{display:flex}
+@media(min-width:1000px){.pres .card{max-width:520px;font-size:23px;line-height:1.75;padding:32px 34px}.pres .k{font-size:17px}.pres .leg,.pres .bar{font-size:17px}.pres .two{max-width:1180px}.pres .two .card{font-size:20px}.pres .two h3{font-size:22px}.pres .two ul{font-size:20px}.pres .sub{font-size:25px;max-width:820px}.pres .intro{font-size:27px;max-width:760px}.pres .lab{font-size:16px}.pres .lab b{font-size:18px}
+ .pres #panel{width:min(calc(7vw + 540px),100vw)}.pres #panel p:not(.pv,.pm),.pres #panel ol{font-size:20px}.pres #panel dl div{font-size:19px}.pres #panel dd{font-size:18px}.pres #panel .ps{font-size:18px}.pres #panel .eq{font-size:24px}.pres .nl button{font-size:19px}.pres #term{font-size:20px;max-width:420px}.pres #how{font-size:16px}.pres #prof{font-size:15px;width:min(560px,38vw)}}
+@media(max-width:700px){
+ #how{top:12px;left:12px;min-height:44px}#foot{inset:0;pointer-events:none}#pres{display:none}#foot #motion{pointer-events:auto;position:fixed;top:12px;right:12px;bottom:auto;left:auto;min-height:44px}
+ #mapline{position:fixed;top:64px;left:12px;min-height:32px;padding:0 9px}#mnote{display:none}#mapline b{margin:0}
+ #prof{left:12px;right:12px;width:auto;top:106px;bottom:auto}#prof svg{height:46px}
+ #panel{inset:auto 0 0 0;width:100%;height:68vh;height:68svh;border-radius:14px 14px 0 0;transform:translateY(40px)}#pBody{padding:22px 20px 40px}#panel h3{font-size:20px}#panel p,#panel ol{font-size:16px}#panel dl div{font-size:15.5px}#panel .eq{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#panel{transform:none}}
+/* action button, weights, explore, radar handle, method map */
+.act{display:block;min-height:46px;margin:14px 0 4px;padding:0 18px;border:0;border-radius:4px;background:#f3efe6;color:#0b1a28;font:700 15px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation;transition:transform 120ms var(--ease-out)}
+.act:active,.wb button:active,#xbar button:active{transform:scale(.97)}
+.act:focus-visible,#xbar button:focus-visible,#mm button:focus-visible,#mmi button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ws label{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:8px 0 4px;font-size:16.5px}.ws output{font:700 16px/1 "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums;color:#f4d9a4;direction:ltr}
+.ws input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;touch-action:pan-y;direction:rtl;--p:50%}
+.ws input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to left,#e8c98f var(--p),#ffffff33 var(--p))}
+.ws input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to left,#e8c98f var(--p),#ffffff33 var(--p))}
+.ws input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0009}
+.ws input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0009}
+.ws input:focus-visible{outline:2px solid #fff;outline-offset:0;border-radius:4px}
+.wr{margin:14px 0;border-top:1px solid #ffffff2b}#panel .wr p{display:grid;grid-template-columns:1fr auto;margin:0;padding:8px 0;border-bottom:1px solid #ffffff2b;font-size:16.5px;line-height:1.5}.wr b{font:800 20px/1.5 "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}.wr i{grid-column:1/-1;font-style:normal;font-size:14.5px;color:#c6d0d8;min-height:0}.wr i:empty{display:none}
+.wb{display:flex;gap:8px;margin-bottom:14px}.wb button{flex:1;min-height:44px;border:1px solid #ffffff4d;border-radius:4px;background:none;color:#fff;font:600 14px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+@media(hover:hover) and (pointer:fine){.wb button:hover,#xbar button:hover{background:#ffffff1f}.act:hover{background:#fff}}
+#xbar,#xhint{position:fixed;z-index:6;opacity:0;visibility:hidden;transition:opacity 220ms var(--ease-out),visibility 220ms}
+.xp #xbar,.xp #xhint{opacity:1;visibility:visible}
+#xbar{left:14px;top:14px;display:flex;gap:10px;flex-wrap:wrap;flex-direction:row-reverse}
+#xbar .seg{display:flex;border-radius:4px;overflow:hidden;background:#0b1a28}
+#xbar button{min-height:44px;padding:0 15px;border:0;background:none;color:#fff;font:600 14px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation}
+#xbar [aria-pressed=true]{background:#f3efe6!important;color:#0b1a28}#xbar #xout{background:#f3efe6;color:#0b1a28;border-radius:4px;font-weight:700}
+#xhint{left:14px;bottom:60px;display:flex;gap:16px;align-items:center;max-width:min(760px,calc(100vw - 28px));padding:9px 14px;border-radius:4px;background:rgba(8,18,28,.78);font:500 13.5px/1.6 "IBM Plex Sans Arabic",sans-serif;pointer-events:none}#xhint .leg{margin:0;font-size:13.5px;flex:none}
+html.xp{overflow:hidden}.xp main,.xp #prog,.xp #how,.xp #pres,.xp #expB,.xp #pnav,.xp #bar{visibility:hidden!important;pointer-events:none!important}.xp main *{visibility:hidden!important}
+.xp #gl{z-index:2;cursor:grab}.xp #gl:active{cursor:grabbing}.xp #pres,.xp #expB{display:none}
+.lab.sel{width:26px;height:26px;padding:0;margin-top:13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0b1a28,inset 0 0 0 2px #0b1a28}
+.xb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:4px;background:#ffffff14}.xb b{font:800 20px/1.4 "IBM Plex Sans Arabic",sans-serif}.xb span{font:600 14px/1.4 "IBM Plex Sans Arabic",sans-serif}
+.xb.c3{background:#c43c2a}.xb.c2{background:#e9a43c;color:#1d1405}.xb.c1{background:#33566e}
+#panel table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;margin-bottom:10px}#panel th{font:600 12.5px/1.4 "IBM Plex Sans Arabic",sans-serif;color:#c6d0d8;text-align:start;padding:6px 0 6px 8px;border-bottom:1px solid #ffffff4d}#panel td{padding:7px 0 7px 8px;border-bottom:1px solid #ffffff2b;font-variant-numeric:tabular-nums}#panel td:nth-child(2){white-space:nowrap}#panel tr.on td{color:#f4d9a4;font-weight:600}
+.xs{display:block;width:100%;height:84px}#panel .xl{display:flex;justify-content:space-between;font:500 13px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#c6d0d8}
+#sw{position:fixed;left:0;top:0;z-index:5;display:flex;align-items:center;gap:8px;opacity:0;visibility:hidden;cursor:ew-resize;touch-action:none;transition:opacity 200ms var(--ease-out),visibility 200ms;user-select:none;-webkit-user-select:none}
+#sw.on{opacity:1;visibility:visible}#sw i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#0b1a28;font:800 19px/1 sans-serif;letter-spacing:3px;padding-left:3px;box-shadow:0 2px 12px #0009}
+#sw span{white-space:nowrap;font:600 12px/1.55 "IBM Plex Sans Arabic",sans-serif;color:#fff;background:rgba(8,18,28,.82);border-radius:4px;padding:5px 9px;text-align:center;direction:rtl}#sw:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:24px}
+.mw{width:min(1240px,calc(100vw - 110px));text-align:right}.mw .ch{text-align:center;margin-bottom:22px;font-size:clamp(28px,3.4vw,46px)}
+#mm{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:72px;direction:rtl}#mm>div{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+#mm h3{font:700 15px/1.4 "IBM Plex Sans Arabic",sans-serif;color:#e8c98f;margin:0 0 2px;order:-1}
+#mm>div{justify-content:flex-start}#mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#mm path{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:1.5;transition:stroke-opacity 200ms}#mm.has path{stroke-opacity:.07}#mm path.lit{stroke:#f4d9a4;stroke-opacity:1!important;stroke-width:2.2}
+#mm button{position:relative;display:block;width:100%;min-height:68px;padding:9px 14px;border:1px solid #ffffff3d;border-radius:4px;background:#0b1a28;color:#fff;text-align:start;cursor:pointer;touch-action:manipulation;transition:opacity 200ms,background-color 150ms,border-color 150ms}
+#mm button b{display:block;font:700 15.5px/1.55 "IBM Plex Sans Arabic",sans-serif}#mm button span{font:400 14.5px/1.5 "IBM Plex Sans Arabic",sans-serif;color:#c6d0d8}
+#mm.has button:not(.lit){opacity:.35}#mm button.lit{border-color:#f4d9a4}#mm button[aria-pressed=true]{background:#f3efe6;color:#0b1a28}#mm button[aria-pressed=true] span{color:#33424f}
+@media(hover:hover) and (pointer:fine){#mm button:not([aria-pressed=true]):hover{background:#17293a;opacity:1}}
+#mmi{min-height:104px;margin-top:18px;padding:14px 18px;border-radius:4px;background:rgba(8,18,28,.86)}#mmi p{margin:0;font-size:17px;line-height:1.7}#mmi .mt{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#c6d0d8;font-size:15.5px}
+#mmi button{flex:none;min-height:40px;border:0;background:none;color:#9fd6f7;font:600 14px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:.3em}
+@media(min-width:1000px){.pres .mw{width:min(1500px,calc(100vw - 120px))}.pres #mm button b{font-size:19px}.pres #mm button span{font-size:17px}.pres #mm h3{font-size:18px}.pres #mmi p{font-size:20px}.pres #mmi .mt{font-size:18px}.pres #mm button{min-height:82px}
+ .pres .act{font-size:18px;min-height:52px}.pres .ws label,.pres #panel .wr p{font-size:19px}.pres .wr b{font-size:25px}.pres .wr i{font-size:17px}.pres #sw span{font-size:14.5px}.pres #panel table{font-size:18px}.pres #panel th{font-size:15px}.pres #xbar button{font-size:16px}.pres #xhint{font-size:15.5px}}
+@media(max-width:1000px) and (min-width:701px){#mm{column-gap:36px}#mm button{padding:8px 10px}}
+@media(max-width:700px){
+ .mw{width:calc(100vw - 32px)}#mm{display:block}#mm svg{display:none}#mm>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}#mm h3{grid-column:1/-1}#mm button{min-height:58px;padding:7px 10px}#mm button b{font-size:13.5px}#mm button span{font-size:13px}#mmi{margin-top:4px;padding:12px 14px}#mmi p{font-size:15.5px}
+ #foot #expB{pointer-events:auto;position:fixed;top:64px;right:12px;min-height:44px}
+ #xbar{left:10px;right:10px;top:10px;gap:8px}#xbar .seg:first-child{order:3;flex:1 1 100%}#xbar .seg:first-child button{flex:1;padding:0 4px;font-size:13px}#xbar button{padding:0 11px;font-size:13px}#xhint{left:10px;right:10px;bottom:14px;font-size:13px;flex-wrap:wrap;gap:4px 14px}
+ .sc #expB,.sc #mapline{display:none!important}.mw{padding:76px 0 24px}#mmi .mt span{display:none}#mmi{position:sticky;bottom:10px;background:#0b1a28;min-height:0}
+ .xp #mapline,.xp #foot #motion{display:none}.ws label{padding:4px 0 0}#sw span{font-size:11px}
+}
+/* ===== design: a printed map sheet beside a living map. colours follow topographic convention:
+   black for text, brown for relief, blue for water, red for danger, green for buildable land */
+:root{--paper:#f1f4f2;--ink2:#12222b;--mute2:#475862;--brown:#8a5a2b;--blue:#1c6ca6;--red:#c4321c;--green:#3b7a31;--rule:#12222b26;--sw:clamp(410px,31vw,600px);--rv:112px;--bar2:#f1f4f2fa}
+.pres{--sw:clamp(440px,36vw,760px)}
+h1,h2.ch{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif}
+#story{z-index:auto;position:static}#labels{z-index:2}
+#sheet{position:fixed;inset:0;z-index:3;background:var(--paper);transform:translateX(101%);transition:transform 620ms cubic-bezier(.32,.72,0,1);pointer-events:none}
+#sheet.col{transform:translateX(calc(100% - var(--sw)))}#sheet.full{transform:none}
+section{padding:0;padding-bottom:var(--rv)}section.c{padding:0 6.5vw var(--rv);justify-content:flex-start;text-align:start}
+section.c>div{z-index:2}section[data-k=method]>div,section[data-k=recs]>div{z-index:4}
+section.c>div::before{inset:-45vh -7vw -45vh -30vw;background:linear-gradient(to left,rgba(5,14,20,.56),rgba(5,14,20,.34) 45%,rgba(5,14,20,0));-webkit-mask:linear-gradient(transparent,#000 30% 70%,transparent);mask:linear-gradient(transparent,#000 30% 70%,transparent)}section[data-k=night]>div::before{display:none}
+section[data-k=method]>div::before,section[data-k=recs]>div::before{display:none}
+.card{position:relative;z-index:4;width:var(--sw);max-width:none;box-sizing:border-box;padding:0 clamp(28px,2.7vw,52px);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-radius:0;color:var(--ink2);font-size:clamp(16.5px,1.18vw,20px);line-height:1.8}
+.k{font-size:clamp(19px,1.5vw,25px);font-weight:700;line-height:1.5;color:var(--ink2);margin:0 0 4px}
+.card .big{font-size:clamp(66px,6.9vw,124px);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0 0 18px;color:var(--ink2)}
+.big small{font-size:.3em;letter-spacing:0;font-weight:600;color:var(--ink2)}
+[data-k=hazard] .big,[data-k=expo] .big,[data-k=basins] .big{color:var(--red)}[data-k=rain] .big,[data-k=streams] .big,[data-k=volume] .big,[data-k=radar] .big{color:var(--blue)}[data-k=suit] .big{color:var(--green)}
+.card h2{font-size:clamp(28px,2.4vw,42px)!important;font-weight:700!important;line-height:1.35!important;margin:0 0 16px!important;text-wrap:balance}
+.card p{margin:0 0 14px}
+.note,.pres .note{color:var(--mute2);font-size:clamp(14px,.98vw,16px);line-height:1.8;border-top:1px solid var(--rule);margin-top:22px!important;padding-top:16px}
+.eq{color:var(--ink2);font-size:clamp(15px,1.1vw,18px);text-align:right;margin-bottom:8px}.note .eq{text-align:left}
+.leg{font-size:15px;color:var(--ink2);gap:8px 18px}.leg span::before{border-radius:0;width:14px;height:14px;margin-inline-end:8px;vertical-align:-2px}
+.lvl{color:var(--blue);font-size:1.9em;line-height:1.2}
+.bars{margin:20px 0 6px;gap:11px}.bar{font-size:16px;grid-template-columns:4.6em 1fr 3.4em}.bar span:nth-child(2){background:#12222b17;border-radius:0;height:14px}.bar em{background:var(--blue)}
+.n{text-decoration-color:var(--brown)}.t{text-decoration-color:#12222b80}.big .n{text-decoration-thickness:2px;text-decoration-color:currentColor;text-underline-offset:.14em}
+.n:focus-visible,.t:focus-visible{outline-color:var(--blue)}
+@media(hover:hover) and (pointer:fine){.n:hover{color:var(--brown)}.t:hover{color:var(--ink2);text-decoration-color:var(--ink2)}.big .n:hover{color:inherit;opacity:.8}}
+section.c:not([data-k=method],[data-k=recs]) :is(.n,.t){text-decoration-color:#fff}section.c:not([data-k=method],[data-k=recs]) :is(.n,.t):hover{color:#fff}
+/* full-bleed moments: the land speaks, the title is large and sits to the right like a sheet name */
+h1{font-size:clamp(42px,5.9vw,116px);font-weight:700;line-height:1.3;max-width:12em;margin:0 0 .28em!important;text-shadow:0 2px 40px #0009}
+h2.ch{font-size:clamp(44px,6.4vw,124px);font-weight:700;line-height:1.25;text-shadow:0 2px 40px #0009;max-width:7em;text-wrap:balance}
+h2.ch .t{text-decoration:none}.sub{margin:0;font-size:clamp(18px,1.55vw,27px);max-width:36em;line-height:1.75}.intro{margin:0 0 1.1em;font-size:clamp(20px,2vw,34px);line-height:1.75;max-width:27em}
+.hint{margin-top:34px;font-size:16px}.hint::after{margin:12px 0 0}
+section.c.end>*{position:relative;z-index:2}section.c.end{align-items:flex-start;justify-content:center;background:linear-gradient(to left,rgba(5,14,20,.5),rgba(5,14,20,0) 75%)}.end p{margin-inline:0}.end .sub{max-width:33em}.credits{margin-top:34px;max-width:60em;font-size:14.5px;color:#d3dde2}
+/* recommendations and method on the full sheet */
+section[data-k=recs]{color:var(--ink2)}.two{max-width:none;width:min(1320px,87vw);gap:7vw;grid-template-columns:1fr 1fr;margin-inline:auto}.two .card{width:auto;padding:0}
+.two h3{font:700 clamp(28px,2.6vw,46px)/1.3 "Alexandria","IBM Plex Sans Arabic",sans-serif;color:var(--ink2);margin:0 0 20px}.two ul{list-style:none;padding:0;font-size:clamp(16.5px,1.25vw,21px);line-height:1.75}.two li{padding:13px 0;border-top:1px solid var(--rule)}
+.mw{margin-inline:auto;width:min(1320px,87vw)}.mw .ch{font-size:clamp(30px,2.9vw,52px);text-align:start;text-shadow:none;color:var(--ink2);max-width:none;margin-bottom:18px}
+#mm h3{color:var(--ink2);font-size:17px;padding-bottom:6px}#mm button{font-family:"IBM Plex Sans Arabic",sans-serif;background:var(--paper);color:var(--ink2);border:1px solid #12222b59;border-radius:0}#mm button span{color:var(--mute2);font-family:inherit}
+#mm path{stroke:var(--ink2);stroke-opacity:.3}#mm.has path{stroke-opacity:.1}#mm path.lit{stroke:var(--blue);stroke-width:2.5}#mm button.lit{border-color:var(--blue)}#mm.has button:not(.lit){opacity:.42}
+#mm button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}#mm button[aria-pressed=true] span{color:#fff}
+@media(hover:hover) and (pointer:fine){#mm button:not([aria-pressed=true]):hover{background:#e2e9e8}}
+#mmi{background:none;border-top:1px solid var(--rule);border-radius:0;padding:16px 0 0;color:var(--ink2);min-height:100px}#mmi .mt{color:var(--mute2)}#mmi button{color:var(--blue);font-weight:700}
+#mm button:focus-visible,#mmi button:focus-visible,.act:focus-visible{outline-color:var(--blue)}
+/* the method panel is the same sheet, turned over */
+#panel{width:var(--sw)!important;background:var(--paper);color:var(--ink2);box-shadow:none;border-inline-end:1px solid var(--rule);bottom:0}
+#pBody{padding:32px clamp(28px,2.7vw,52px) calc(var(--rv) + 24px)}#pX{background:none;color:var(--ink2);border-radius:0}
+#panel h3{font-weight:700;font-size:clamp(22px,1.8vw,30px)}#panel h4{color:var(--ink2);font-size:16.5px;font-weight:700}#panel .pv{font-weight:700;color:var(--ink2);letter-spacing:-.01em}
+#panel dl,#panel dl div,.wr,#panel .wr p,.nl button{border-color:var(--rule)}#panel dt,#panel .ps,.wr i,#panel .xl{color:var(--mute2)}#panel .ps b{color:var(--ink2)}#panel .pm{color:var(--blue);font-size:14.5px}#panel .eq{background:none;border-block:1px solid var(--rule);border-radius:0;text-align:center}
+.ty{border-color:var(--ink2);border-radius:0;color:var(--ink2)}.ty.src{background:var(--ink2);color:var(--paper)}
+.nl button{font-family:inherit}.nl b{color:var(--brown);font-weight:700}.bk{color:var(--blue)}@media(hover:hover) and (pointer:fine){.nl button:hover,.wb button:hover{background:#12222b0f}}
+#panel button:focus-visible{outline-color:var(--blue)}
+.ws output{color:var(--ink2);font-weight:700}.ws input::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--blue) var(--p),#12222b2b var(--p));border-radius:0;height:5px}.ws input::-moz-range-track{background:linear-gradient(to left,var(--blue) var(--p),#12222b2b var(--p));border-radius:0;height:5px}
+.ws input::-webkit-slider-thumb{background:var(--blue);box-shadow:0 0 0 4px var(--paper)}.ws input::-moz-range-thumb{background:var(--blue);box-shadow:0 0 0 4px var(--paper)}.ws input:focus-visible{outline-color:var(--blue)}
+.wb button{border-color:#12222b66;border-radius:0;color:var(--ink2)}.act{background:var(--ink2);color:#fff;border-radius:0}@media(hover:hover) and (pointer:fine){.act:hover{background:#21404f}}
+.xb{border-radius:0;color:#fff}#panel table{font-size:15.5px}#panel th{color:var(--mute2);border-color:#12222b59}#panel td{border-color:var(--rule)}#panel tr.on td{color:var(--brown);font-weight:700}
+.xs path:first-child{fill:#1c6ca61f}.xs path:last-child{stroke:var(--blue)}
+#term{background:var(--ink2);color:#fff;border-radius:0;font-family:inherit}
+/* one toolbar */
+#foot{left:18px;top:18px;bottom:auto;gap:0;background:var(--bar2);z-index:7}#foot button,#how{position:static!important;min-height:44px!important;padding:0 17px;border:0;border-radius:0;background:none!important;color:var(--ink2)!important;opacity:1;font:600 14.5px/1 "IBM Plex Sans Arabic",sans-serif!important;border-inline-start:1px solid var(--rule)}
+#foot>:first-child,#how+button{}#how.off{display:none}#foot #how{border:0}#foot #how[aria-expanded=true]{background:var(--ink2)!important;color:#fff!important}#how.off+#pres{border:0}
+@media(hover:hover) and (pointer:fine){#foot button:hover{background:#dde5e4!important}}#foot button:focus-visible{outline-color:var(--blue)}
+#pnav{background:none;border-radius:0;color:var(--ink2);border-inline-start:1px solid var(--rule)}#pnav button{border:0!important}
+#mapline{position:fixed;left:18px;bottom:calc(var(--rv) + 2px);z-index:2;background:none;padding:0;min-height:0;font-size:12.5px;color:#fff;text-shadow:0 1px 5px #000,0 0 2px #000}#mapline svg{filter:drop-shadow(0 1px 3px #000)}.sh2 #mapline{opacity:0}
+#prof{left:18px;bottom:calc(var(--rv) + 34px);background:var(--bar2);color:var(--ink2);border-radius:0;font-size:13.5px}#prof div{color:var(--mute2)}#prof svg path:first-child{fill:#1c6ca61f}#prof svg path:last-child{stroke:var(--blue)}#prof i{background:var(--blue);box-shadow:0 0 0 3px var(--paper)}
+/* map lettering */
+.lab{font-size:15px}.lab:not(.x,.s){font-weight:600;font-size:18px}.lab b{font-weight:700}.lab.x,.lab.s{background:var(--bar2);color:var(--ink2);border-radius:0}.lab.s b{color:var(--green)}.lab.x b{background:var(--red);color:#fff;border-radius:0}.lab.x::after,.lab.s::after{background:var(--paper)}
+.lab.sel{font-size:0}
+#sw i{background:var(--paper);color:var(--ink2)}#sw span{background:var(--paper);color:var(--ink2);border-radius:0}
+#xbar{left:18px;top:18px}#xbar .seg,#xhint{background:var(--bar2);border-radius:0;color:var(--ink2)}#xbar button{color:var(--ink2)}#xbar [aria-pressed=true]{background:var(--ink2)!important;color:#fff}#xbar #xout{background:var(--blue);color:#fff;border-radius:0}#xhint{left:18px;bottom:44px;font-size:14.5px}#xhint .leg{color:var(--ink2)}
+@media(hover:hover) and (pointer:fine){#xbar button:hover{background:#dde5e4}#xbar #xout:hover{background:#155885}}
+.xp #riv,.xp #sheet{display:none}.xp #mapline{bottom:16px}.xp #foot{display:none}
+/* the river: the longest water path of the study is the table of contents */
+#prog{display:none!important}
+#riv{position:fixed;inset:auto 0 0 0;height:var(--rv);z-index:9;pointer-events:none}#riv svg{position:absolute;left:0;right:0;bottom:36px;width:100%;height:calc(var(--rv) - 36px);overflow:visible}
+#riv .rg path{fill:var(--ink2)}#riv .rw path{fill:none;stroke:#4fb0ea;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round}#riv .rw{clip-path:inset(-8px 0 0 100%)}
+#riv div{position:absolute;inset:auto 0 0 0;height:37px;display:flex;background:var(--ink2)}#riv button{flex:1;pointer-events:auto;min-height:37px;padding:0;border:0;background:none;color:#fff;opacity:.66;font:500 14.5px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation;transition:opacity 150ms}
+#riv button[aria-current]{opacity:1;font-weight:700}#riv button:focus-visible{outline:2px solid #fff;outline-offset:-4px;opacity:1}@media(hover:hover) and (pointer:fine){#riv button:hover{opacity:1}}
+#panel{z-index:8}
+@media(min-width:1000px){.pres .card{max-width:none;font-size:clamp(20px,1.42vw,27px);padding:0 clamp(32px,2.9vw,60px)}.pres .k{font-size:clamp(24px,1.9vw,34px)}.pres .leg,.pres .bar{font-size:19px}.pres .two{max-width:none}.pres .two .card{padding:0}.pres .two h3{font-size:clamp(34px,3.2vw,60px)}.pres .two ul{font-size:clamp(20px,1.5vw,28px)}.pres .sub{font-size:clamp(24px,1.9vw,36px);max-width:36em}.pres .intro{font-size:clamp(26px,2.2vw,42px);max-width:26em}.pres #riv button{font-size:17px}.pres .wb button,.pres #panel .pm{font-size:17px}.pres .lab{font-size:17px}.pres .lab:not(.x,.s){font-size:21px}.pres #prof{bottom:calc(var(--rv) + 34px)}.pres #foot button{font-size:16px!important}}
+@media(max-height:760px) and (min-width:701px){:root{--rv:88px}.card{font-size:16px;line-height:1.7}.card .big{font-size:clamp(52px,5.4vw,84px);margin-bottom:10px}.note{margin-top:12px!important;padding-top:10px;font-size:13.5px;line-height:1.7}.card p{margin-bottom:10px}.bars{margin:12px 0 4px;gap:7px}#mm button{min-height:56px;padding:6px 12px}.mw .ch{margin-bottom:8px}#mmi{margin-top:10px;min-height:84px;padding-top:10px}.two li{padding:9px 0}}
+@media(max-height:830px) and (min-width:701px){.pres #mm button{min-height:60px;padding:6px 14px}.pres #mm button b{font-size:16.5px}.pres #mm button span{font-size:15px}.pres #mm h3{font-size:16.5px;padding:0}.pres #mmi{min-height:84px;margin-top:12px}.pres #mmi p{font-size:17.5px}.pres #mmi .mt{font-size:16px}.pres .mw .ch{margin-bottom:6px}.pres #mm>div{gap:10px}}
+@media(max-width:700px){
+ :root,.pres{--sw:100vw;--rv:70px}#sheet.col{transform:translateX(101%)}
+ section{padding:0 0 calc(25svh + var(--rv))}section.tall{padding:0 0 calc(55svh + var(--rv))}section.c{padding:0 22px var(--rv)}section[data-k=recs]{padding:22svh 22px 22svh}
+ .card{background:var(--bar2);width:100%;padding:18px 20px 16px;font-size:16px;line-height:1.7}.card .big{font-size:60px;margin-bottom:8px}.k{font-size:18px}.card p{margin-bottom:8px}.note{margin-top:10px!important;padding-top:10px;font-size:14px}.two .card{background:none;padding:0}.two{display:block;width:100%}.two h3{font-size:32px;margin-top:26px}
+ h1{font-size:38px}h2.ch{font-size:42px}.sub{font-size:18px}.intro{font-size:20px}.mw{width:100%;padding:70px 0 40px}.mw .ch{font-size:34px}
+ details.note summary{color:var(--ink2);font-weight:600}
+ #foot{inset:10px auto auto 10px!important;pointer-events:auto}#foot button,#how{min-height:42px!important;padding:0 11px;font-size:13px!important;pointer-events:auto}#foot #expB{display:block}.sc #expB{display:block!important}
+ #mapline{top:60px;left:12px;bottom:auto}#bar{display:none}#panel{width:100%!important;border-radius:0;background:var(--bar2);height:66svh;bottom:0}#pBody{padding:22px 20px calc(var(--rv) + 20px)}#panel h3{font-size:21px}
+ #prof{left:10px;right:10px;top:92px;bottom:auto}
+ #riv svg{bottom:30px;height:40px}#riv div{height:31px}#riv button{display:none;min-height:31px;font-size:14px;pointer-events:none}#riv button[aria-current]{display:block}
+ #mmi{background:var(--paper);bottom:var(--rv);padding:12px 0}#xbar{left:10px;top:10px}#xhint{left:10px;bottom:14px;font-size:13.5px}.lab{font-size:12.5px}.lab:not(.x,.s){font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#sheet{transition:none}}.still #sheet{transition:none}
 </style>
 
 <div id="sky"></div>
@@ -93,226 +322,254 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
   <img src="cloud0.png" alt="" id="c0"><img src="cloud1.png" alt="" id="c1"><img src="cloud2.png" alt="" id="c2"><img src="cloud1.png" alt="" id="c3">
 </div>
 <div id="labels"></div>
-<nav id="prog" aria-label="فصول القصة"></nav>
-<div id="loader"><p id="lp">نحمّل التضاريس…</p></div>
+<div id="bar"></div>
+<div id="foot"><button id="how" type="button" class="off" aria-expanded="false" aria-controls="panel">كيف حسبناها؟</button><button id="pres" type="button">وضع العرض</button><button id="expB" type="button">استكشاف الخريطة</button><button id="motion" type="button">إيقاف الحركة</button>
+<div id="pnav" dir="ltr"><button type="button" id="pb" aria-label="السابق">‹</button><span id="pc"></span><button type="button" id="pn" aria-label="التالي">›</button></div></div>
+<div id="mapline"><svg id="needle" viewBox="0 0 24 24" role="img" aria-label="اتجاه الشمال"><path d="M12 2l5 19-5-4-5 4z" fill="#fff"/></svg><b>شمال</b><span id="mnote"></span></div>
+<div id="xbar"></div><div id="xhint"></div>
+<div id="sw" role="slider" tabindex="-1" aria-label="خط المقارنة بين صورتي الرادار" aria-valuemin="2" aria-valuemax="98" aria-valuenow="2" dir="ltr"><span>يوم السيل<br>23 ديسمبر</span><i>‹ ›</i><span>قبل السيل<br>11 ديسمبر</span></div>
+<aside id="prof" aria-label="قطاع طولي للوادي الرئيسي"></aside>
+<aside id="panel" role="dialog" aria-label="طريقة الحساب" hidden data-lenis-prevent><button type="button" id="pX" aria-label="إغلاق">×</button><div id="pBody"></div></aside>
+<div id="term" popover="auto"></div>
+<div id="sheet" aria-hidden="true"></div>
+<nav id="riv" aria-label="فصول الدراسة"></nav>
+<nav id="prog" aria-label="أقسام الدراسة"></nav>
+<div id="loader"><p id="lp">جارٍ تحميل نموذج التضاريس…</p></div>
 
 <main id="story">
 
 <section class="c" data-k="night">
-  <div>
-    <p class="intro">في 23 ديسمبر 2022 جرت السيول في أودية مكة المكرمة.</p>
-    <p class="intro">هذه قصة قطرة مطر: من قمم الجبال الصخرية، عبر الأودية، إلى شوارع مخططات ولي العهد.</p>
+<div>
+    <p class="intro">شهدت مكة المكرمة في 23 ديسمبر 2022 أمطاراً غزيرة نتج عنها جريان سيلي في أوديتها.</p>
+    <p class="intro">تحلّل هذه الدراسة مخاطر السيول في مخططات ولي العهد، وتحدّد الأراضي الأنسب للتوسع العمراني فيها، باستخدام نظم المعلومات الجغرافية.</p>
     <p class="hint">مرّر للأسفل</p>
   </div>
 </section>
 
 <section class="c" data-k="title">
-  <div>
-    <h1>حيث يبدأ السيل</h1>
-    <p class="sub">التحليل الهيدرولوجي لمخاطر السيول وملاءمة التوسع العمراني الآمن في مخططات ولي العهد، مكة المكرمة</p>
-    <p class="hint" data-by>نايف فوزان الشريف · مشروع نظم معلومات جغرافية · ArcGIS Pro</p>
+<div>
+    <h1>مخاطر السيول وملاءمة التوسع العمراني</h1>
+    <p class="sub">دراسة هيدرولوجية مكانية لمخططات ولي العهد، مكة المكرمة</p>
+    <p class="hint" data-by>إعداد: نايف فوزان الشريف · نظم المعلومات الجغرافية · جامعة أم القرى</p>
   </div>
 </section>
 
 <section data-k="area">
-  <div class="card">
+<div class="card">
     <p class="k">منطقة الدراسة</p>
-    <span class="big">221.5<small>كم²</small></span>
-    <p>ثمانية أحياء جديدة تُبنى الآن، يغذّيها 22 حوضاً فرعياً مساحتها 426 كم². وكثير من هذه المخططات يقع على بطون الأودية.</p>
-    <p class="note">الخط المتقطع: حدود منطقة الدراسة. التضاريس من نموذج الارتفاع SRTM بدقة 30 م، والارتفاعات مضخّمة 2.5 مرة للتوضيح. ومياه الأودية في القصة عرض توضيحي، وعرض مجاريها مكبّر.</p>
+    <span class="big"><button type="button" class="n" data-n="aoi">221.5</button><small>كم²</small></span>
+    <p>تضم المنطقة ثمانية أحياء جديدة، ويصرّف إليها <button type="button" class="n" data-n="bas22">22</button> <button type="button" class="t" data-t="sub">حوضاً فرعياً</button> تبلغ مساحتها الإجمالية <button type="button" class="n" data-n="bas427">426 كم²</button>.</p>
+    <p class="note">الخط المتقطع: حدود منطقة الدراسة. التضاريس من نموذج الارتفاع الرقمي SRTM بدقة 30 م، مع مبالغة رأسية قدرها 1.8 لأغراض العرض. مياه الأودية تمثيل توضيحي، وعرض المجاري مكبّر.</p>
   </div>
 </section>
 
+<section class="c" data-k="method">
+  <div class="mw"><h2 class="ch">منهجية الدراسة</h2><div id="mm"></div><div id="mmi" aria-live="polite"></div></div>
+</section>
+
 <section data-k="rain">
-  <div class="card">
-    <p class="k">المطر</p>
-    <span class="big">129<small>مم</small></span>
-    <p>مطرة واحدة غزيرة احتمال حدوثها <b>1%</b> في أي سنة، أي فترة تكرار 100 سنة.</p>
-    <p class="note">قيم المطر التصميمي من دراسة العريق وزملائه 2021 (Water): 88 مم لـ25 سنة، و107 مم لـ50 سنة، و129 مم لـ100 سنة.</p>
+<div class="card">
+    <p class="k">المطر التصميمي</p>
+    <span class="big"><button type="button" class="n" data-n="r129">129</button><small>مم</small></span>
+    <p>عمق المطر التصميمي <button type="button" class="t" data-t="rp">لفترة تكرار</button> 100 سنة، أي الذي يبلغ احتمال حدوثه أو تجاوزه <button type="button" class="n" data-n="p1">1%</button> في أي سنة.</p>
+    <p class="note">المصدر: Al‑Areeq et al. (2021)، مجلة Water. القيم المعتمدة: 88 مم لفترة تكرار 25 سنة، و107 مم لفترة 50 سنة، و129 مم لفترة 100 سنة.</p>
   </div>
 </section>
 
 <section data-k="rock">
-  <div class="card">
-    <p class="k">الجبال</p>
-    <h2 style="font:900 38px/1.15 'Noto Kufi Arabic';margin:0 0 12px">صخرٌ لا يشرب</h2>
-    <p>جبال مكة صخرية لا تمتص المطر. فالمطر الغزير القصير يتحول بسرعة إلى جريان ينحدر من القمم نحو بطون الأودية.</p>
+<div class="card">
+    <p class="k">الخصائص السطحية</p>
+    <h2 style="font:900 32px/1.3 'IBM Plex Sans Arabic';margin:0 0 12px">أسطح صخرية محدودة الترشيح</h2>
+    <p>تغلب على المرتفعات المحيطة أسطح صخرية شديدة الانحدار ومحدودة <button type="button" class="t" data-t="inf">الترشيح</button>، فيتحول جزء كبير من المطر الغزير إلى <button type="button" class="t" data-t="run">جريان سطحي</button> يتجه نحو بطون الأودية.</p>
+    <p class="note">الترشيح: تسرّب الماء من سطح الأرض إلى داخل التربة.</p>
   </div>
 </section>
 
 <section data-k="basins">
-  <div class="card">
-    <p class="k">الأحواض الفرعية</p>
-    <span class="big">10<small>من 22</small></span>
-    <p>حوضاً فرعياً خطورته عالية. كل حوض يجمع مطره في وادٍ واحد، وأخطرها الحوض 8 بمساحة 33.4 كم² لطوله وضعف استطالته.</p>
+<div class="card">
+    <p class="k"><button type="button" class="t" data-t="morph">التحليل المورفومتري</button> للأحواض</p>
+    <span class="big"><button type="button" class="n" data-n="b10">10</button><small>من 22</small></span>
+    <p>صُنّفت عشرة أحواض فرعية ضمن فئة الخطورة العالية، وعشرة ضمن المتوسطة، واثنان ضمن المنخفضة. وسجّل الحوض 8، ومساحته <button type="button" class="n" data-n="b8">33.4 كم²</button>، أعلى درجة خطورة.</p>
     <div class="leg"><span style="--c:#c8483b">عالية</span><span style="--c:#e2a64a">متوسطة</span><span style="--c:#9fb5a0">منخفضة</span></div>
-    <p class="note">خطورة كل حوض من 9 معاملات مورفومترية، منها كثافة التصريف والاستطالة والتضرّس.</p>
+    <p class="note">التحليل المورفومتري: قياس شكل الحوض وتضاريسه وشبكة تصريفه. استند التصنيف إلى تسعة معاملات، منها كثافة التصريف وتكرار المجاري ونسبة التضرّس ونسبة الاستطالة.</p>
   </div>
 </section>
 
 <section class="c" data-k="pulseT">
-  <div><h2 class="ch">نبض الوادي</h2></div>
+  <div><h2 class="ch">التحليل الهيدرولوجي</h2></div>
 </section>
 
-<section class="tall" data-k="streams">
+<section class="tall fly" data-k="streams">
+<div class="card">
+    <p class="k">شبكة التصريف</p>
+    <span class="big"><small style="margin:0 0 0 8px">رتبة</small><button type="button" class="n" data-n="o5">5</button></span>
+    <p>تتدرج شبكة التصريف في خمس <button type="button" class="t" data-t="str">رتب</button>، وتنتهي إلى وادٍ رئيسي من الرتبة الخامسة يعبر منطقة الدراسة من الشرق إلى الغرب.</p>
+    <p class="note">اشتُقّت الشبكة من اتجاه الجريان وتراكمه في نموذج الارتفاع. رتبة ستراهلر (Strahler): ترقيم للمجاري يبدأ بالرتبة 1 للروافد الأولى، ويزداد عند التقاء مجريين من الرتبة نفسها.</p>
+  </div>
   <div class="card">
-    <p class="k">شبكة الأودية</p>
-    <span class="big"><small style="margin:0 0 0 8px">رتبة</small>5</span>
-    <p>الروافد الصغيرة تلتقي في أودية أكبر، حتى يتكوّن وادٍ رئيسي واحد من الرتبة الخامسة يعبر المنطقة من الشرق إلى الغرب.</p>
-    <p class="note">الماء يجري في الأودية باتجاه الجريان الفعلي المحسوب من نموذج الارتفاع (Flow Direction)، وعرض المجرى حسب رتبة الوادي بطريقة ستراهلر (Strahler). العرض توضيحي، وعرض المجاري ولون الماء مبالغ فيهما ليظهرا.</p>
+    <p class="k">الوادي الرئيسي</p>
+    <h2 style="font:900 30px/1.3 'IBM Plex Sans Arabic';margin:0 0 10px">مسار الجريان من الشرق إلى الغرب</h2>
+    <p>يتبع هذا العرض مسار الوادي الرئيسي في اتجاه الجريان المحسوب. وتقع عليه التقاطعات الثلاثة الأعلى خطورة بين الأودية والطرق.</p>
   </div>
 </section>
 
 <section class="tall" data-k="water">
-  <div class="card">
-    <p class="k">حين يرتفع الماء</p>
-    <p>الأرض المغمورة: <span class="lvl" id="lvl">0%</span> من منطقة الدراسة</p>
-    <p>يمتلئ أولاً قاع الوادي الرئيسي، ثم يزحف الماء إلى الأراضي الأقرب لمستوى المجرى والتي تصبّ فيها مساحات أكبر، حتى يبلغ حدّ الخطر المرتفع.</p>
-    <p class="note">عرض توضيحي: تُملأ الأرض بالترتيب حسب قيمة مؤشر خطر السيول، من 5 نزولاً إلى 3.5. ليس محاكاة هيدروليكية لعمق المياه وسرعتها.</p>
+<div class="card">
+    <p class="k">التدرج المكاني للخطر</p>
+    <p>المساحة المشمولة: <span class="lvl" id="lvl"><bdi dir="ltr">0%</bdi></span> من منطقة الدراسة</p>
+    <p>تظهر المواقع بترتيب تنازلي حسب مؤشر خطر السيول: قاع الوادي الرئيسي أولاً، ثم الأراضي المجاورة قليلة الارتفاع عن المجرى، حتى الحد الأدنى لفئة الخطر المرتفع.</p>
+    <p class="note">تمثيل توضيحي لقيم المؤشر من 5 إلى 3.5، وليس محاكاة هيدروليكية لعمق المياه أو سرعتها.</p>
   </div>
 </section>
 
 <section data-k="hazard">
-  <div class="card">
-    <p class="k">مؤشر خطر السيول</p>
-    <span class="big">9.7%</span>
-    <p>من منطقة الدراسة في نطاق الخطر المرتفع، أي 20.9 كم²، يتركّز على الوادي الرئيسي وروافده.</p>
-    <div class="leg"><span style="--c:#d8432f">مرتفع</span><span style="--c:#e9a43c">متوسط</span></div>
-    <p class="note">المؤشر = الارتفاع فوق المجرى 47% + مساحة التصريف 28% + القرب من الأودية الرئيسية 16% + الانحدار 9%. الأوزان بالتحليل الهرمي (AHP)، ونسبة الاتساق 0.011.</p>
+<div class="card">
+    <p class="k"><button type="button" class="t" data-t="fhi">مؤشر خطر السيول (FHI)</button></p>
+    <span class="big"><button type="button" class="n" data-n="hi">9.7%</button></span>
+    <p>نسبة المساحة المصنّفة ضمن الخطر المرتفع، وتعادل <button type="button" class="n" data-n="hi20">20.9 كم²</button>. وتتركز على امتداد الوادي الرئيسي وروافده.</p>
+    <div class="leg"><span style="--c:#d8432f">مرتفع (3.5 فأكثر)</span><span style="--c:#e9a43c">متوسط (2.5 إلى 3.5)</span></div>
+    <button type="button" class="act" data-weights>جرّب تغيير الأوزان</button>
+    <p class="note"><span class="eq"><button type="button" class="n" data-n="w">FHI = 0.467 H + 0.277 A + 0.160 D + 0.095 S</button></span>H: الارتفاع فوق أقرب مجرى. A: مساحة التصريف. D: البعد عن الأودية الرئيسية. S: الانحدار. ولكل عامل درجة من 1 إلى 5 تزداد مع الخطر. حُددت الأوزان بـ<button type="button" class="t" data-t="ahp">التحليل الهرمي (AHP)</button> القائم على المقارنة الزوجية بين العوامل، ونسبة الاتساق <button type="button" class="n" data-n="cr">0.011</button>، وهي دون الحد المقبول 0.10.</p>
   </div>
 </section>
 
-<section data-k="radar">
-  <div class="card">
-    <p class="k">مقارنة مع سيل حقيقي</p>
-    <span class="big">4<small>أضعاف</small></span>
-    <p>يوم سيل 23 ديسمبر 2022 تبللت أراضي الخطر المرتفع أربعة أضعاف أراضي الخطر المنخفض، في صور رادار القمر الصناعي Sentinel‑1. ودقة التمييز (AUC) 0.77 من 1.</p>
-    <div class="leg"><span style="--c:#5ef2ff">أرض تبللت يوم السيل</span><span style="--c:#d8432f">خطر مرتفع</span><span style="--c:#e9a43c">متوسط</span></div>
-    <p class="note">الأرض المبللة معروضة في نافذة صورة الرادار التي حُلِّلت فقط. والرادار يُظهر أرضاً مبللة لا مياهاً جارية، ولا يصلح فوق المباني، والفرق بين المتوسط والمرتفع صغير.</p>
+<section class="tall" data-k="radar">
+<div class="card">
+    <p class="k">التحقق بحدث سيلي مرصود</p>
+    <span class="big"><button type="button" class="n" data-n="x4">4</button><small>أضعاف</small></span>
+    <p>بلغت نسبة الأراضي التي رُصد تشبّعها بالمياه يوم 23 ديسمبر 2022 في فئة الخطر المرتفع نحو أربعة أضعاف نسبتها في الفئة المنخفضة.</p>
+    <div class="bars">
+      <div class="bar"><span>مرتفع</span><span><em style="width:100%;background:#c4321c"></em></span><b><button type="button" class="n" data-n="wet">19.3%</button></b></div>
+      <div class="bar"><span>متوسط</span><span><em style="width:88%;background:#d08a1e"></em></span><b><button type="button" class="n" data-n="wet">17%</button></b></div>
+      <div class="bar"><span>منخفض</span><span><em style="width:24.4%;background:#8fa1aa"></em></span><b><button type="button" class="n" data-n="wet">4.7%</button></b></div>
+    </div>
+    <p class="note">صورتا <button type="button" class="t" data-t="sar">رادار</button> من القمر Sentinel‑1: يمين خط المسح قبل الحدث بـ12 يوماً، ويساره يوم الحدث. اسحب الخط للمقارنة. والأزرق أرض تشبّعت بالمياه. اقتصر التحليل على الأراضي غير المبنية. AUC = <button type="button" class="n" data-n="auc">0.76</button>، وهو مقياس لقدرة المؤشر على التمييز بين المتشبّع بالمياه وغيره (0.5 تمييز عشوائي، و1 تمييز تام). يرصد الرادار تشبّع السطح بالمياه لا عمق الغمر، والفرق بين الفئتين المتوسطة والمرتفعة محدود.</p>
   </div>
 </section>
 
 <section class="c" data-k="roadT">
-  <div><h2 class="ch">حين يلتقي الماء بالطريق</h2></div>
+  <div><h2 class="ch">تقييم <button type="button" class="t" data-t="exp">التعرّض</button></h2></div>
 </section>
 
 <section data-k="cross">
-  <div class="card">
-    <p class="k">التقاطعات</p>
-    <span class="big">171<small>موقعاً</small></span>
-    <p>286 تقاطعاً بين الطرق والأودية جمعناها في 171 موقعاً. أخطر ثلاثة منها على الوادي الرئيسي نفسه، وكل واحد يستقبل مياه أكثر من 180 كم².</p>
-    <p class="note">ترتيب التقاطعات حسب مساحة التصريف من تراكم الجريان (Flow Accumulation).</p>
+<div class="card">
+    <p class="k">تقاطعات الطرق والأودية</p>
+    <span class="big"><button type="button" class="n" data-n="c171">171</button><small>موقعاً</small></span>
+    <p>حُصر <button type="button" class="n" data-n="c286">286</button> تقاطعاً بين الطرق والأودية، وجُمعت المتقاربة منها في 171 موقعاً. وتقع المواقع الثلاثة الأعلى خطورة على الوادي الرئيسي، ب<button type="button" class="t" data-t="catch">مساحة تصريف</button> تبلغ نحو <button type="button" class="n" data-n="c180">180 كم² أو أكثر</button> لكل منها.</p>
+    <p class="note">رُتّبت المواقع حسب مساحة التصريف، وهي مساحة الأراضي التي ينتهي جريانها إلى الموقع، محسوبة من تراكم الجريان (Flow Accumulation).</p>
   </div>
 </section>
 
 <section data-k="expo">
-  <div class="card">
-    <p class="k">من في الطريق؟</p>
-    <span class="big">819<small>مبنى</small></span>
-    <p>في نطاق الخطر المرتفع، من أصل 6,286 مبنى. ومعها 737 هكتاراً من العمران القائم (13.6%) و125 كم من الطرق (14.2%).</p>
-    <p class="note">المباني من Microsoft Building Footprints، والطرق من OpenStreetMap، والعمران من Sentinel‑2.</p>
+<div class="card">
+    <p class="k">العناصر المعرّضة للخطر</p>
+    <span class="big"><button type="button" class="n" data-n="e819">819</button><small>مبنى</small></span>
+    <p>عدد المباني الواقعة ضمن نطاق الخطر المرتفع من أصل 6,286 مبنى <span style="white-space:nowrap">(<button type="button" class="n" data-n="e819">13%</button>)</span>. ويشمل النطاق كذلك <button type="button" class="n" data-n="e737">737</button> <button type="button" class="t" data-t="ha">هكتاراً</button> من المناطق المبنية <span style="white-space:nowrap">(<button type="button" class="n" data-n="e737">13.6%</button>)</span> و<button type="button" class="n" data-n="e125">125 كم</button> من الطرق <span style="white-space:nowrap">(<button type="button" class="n" data-n="e125">14.2%</button>)</span>.</p>
+    <p class="note">المصادر: المباني من Microsoft Building Footprints، والطرق من OpenStreetMap، والمناطق المبنية من الغطاء الأرضي Sentinel‑2.</p>
   </div>
 </section>
 
 <section data-k="volume">
-  <div class="card">
-    <p class="k">كم ماءً؟</p>
-    <span class="big">20.1<small>مليون م³</small></span>
-    <p>حجم الجريان من مطر 100 سنة داخل منطقة الدراسة وحدها.</p>
+<div class="card">
+    <p class="k">حجم الجريان السطحي</p>
+    <span class="big"><button type="button" class="n" data-n="v20">20.1</button><small>مليون م³</small></span>
+    <p>الحجم المقدّر للجريان السطحي الناتج داخل منطقة الدراسة عن مطر فترة تكرار 100 سنة.</p>
     <div class="bars">
-      <div class="bar"><span>كل 25 سنة</span><span><em style="width:58.7%"></em></span><b>11.8</b></div>
-      <div class="bar"><span>كل 50 سنة</span><span><em style="width:77.6%"></em></span><b>15.6</b></div>
-      <div class="bar"><span>كل 100 سنة</span><span><em style="width:100%"></em></span><b>20.1</b></div>
+      <div class="bar"><span>25 سنة</span><span><em style="width:58.7%"></em></span><b><button type="button" class="n" data-n="v11">11.8</button></b></div>
+      <div class="bar"><span>50 سنة</span><span><em style="width:77.6%"></em></span><b><button type="button" class="n" data-n="v15">15.6</button></b></div>
+      <div class="bar"><span>100 سنة</span><span><em style="width:100%"></em></span><b><button type="button" class="n" data-n="v20">20.1</button></b></div>
     </div>
-    <p class="note">بطريقة رقم المنحنى (SCS‑CN). لا يشمل مياه أعالي الأحواض الداخلة إلى المنطقة.</p>
+    <p class="note"><span class="eq">Q = (P − 0.2S)² ÷ (P + 0.8S)</span>طريقة رقم المنحنى (SCS‑CN). Q: عمق الجريان (مم). P: عمق المطر (مم). S: أقصى احتجاز ممكن للماء في التربة (مم)، ويُحسب من رقم المنحنى CN الذي يعبّر عن الغطاء الأرضي ونوع التربة. لا يشمل الحجم الجريان الوارد من أعالي الأحواض خارج المنطقة.</p>
   </div>
 </section>
 
 <section class="c" data-k="buildT">
-  <div><h2 class="ch">أين نبني؟</h2></div>
+  <div><h2 class="ch">ملاءمة الأراضي للتوسع</h2></div>
 </section>
 
 <section class="tall" data-k="suit">
-  <div class="card">
-    <p class="k">الأرض الآمنة</p>
-    <span class="big">2,835<small>هكتار</small></span>
-    <p>أراضٍ عالية الملاءمة للتوسع: خطر منخفض، وانحدار 5 درجات أو أقل، وبُعد أكثر من 250 م عن الأودية. منها 1,866 هكتاراً شاغرة.</p>
-    <p>أربعة مخططات فقط من ثمانية فيها أرض تحقق كل الشروط.</p>
-    <div class="leg"><span style="--c:#7fbf63">ملاءمة عالية</span><span style="--c:#e6d28c">صالحة بشروط</span><span style="--c:#8a7355">بلا لون: غير صالحة</span></div>
+<div class="card">
+    <p class="k">نموذج الملاءمة المكانية</p>
+    <span class="big"><button type="button" class="n" data-n="s28">2,835</button><small>هكتار</small></span>
+    <p>مساحة الأراضي عالية الملاءمة للتوسع العمراني، منها <button type="button" class="n" data-n="s18">1,866</button> هكتاراً شاغرة. وتستوفي هذه الأراضي ثلاثة معايير مجتمعة: خطر سيول منخفض، وانحدار لا يتجاوز <button type="button" class="n" data-n="d5">5 درجات</button>، وبعد يزيد على <button type="button" class="n" data-n="d250">250 م</button> عن الأودية.</p>
+    <p>وبعد فرز المواقع برادار السيل والصور الفضائية، اجتازت مواقع في <button type="button" class="n" data-n="s4">أربعة مخططات</button> من أصل ثمانية.</p>
+    <div class="leg"><span style="--c:#5fbf5a">ملاءمة عالية</span><span style="--c:#e6d28c">ملاءمة مشروطة</span><span style="--c:#8a7355">دون تلوين: غير ملائمة</span></div>
   </div>
 </section>
 
 <section data-k="trust">
-  <div class="card">
-    <p class="k">هل النتيجة ثابتة؟</p>
-    <span class="big">500<small>تجربة</small></span>
-    <p>غيّرنا الأوزان والعتبات عشوائياً حتى 20% زيادة أو نقصاً، وأعدنا الحساب 500 مرة. بقي <b>72%</b> من الأراضي عالية الملاءمة كذلك في 90% من التجارب أو أكثر، ومتوسط التطابق 0.833.</p>
-    <p class="note">التطابق بمؤشر جاكارد (Jaccard): 1 تطابق تام، و0 لا تطابق.</p>
+<div class="card">
+    <p class="k">تحليل الحساسية</p>
+    <span class="big"><button type="button" class="n" data-n="m500">500</button><small>تكرار</small></span>
+    <p>غُيّرت الأوزان والعتبات عشوائياً ضمن مدى <bdi dir="ltr">±20%</bdi> وأعيد الحساب 500 مرة. حافظ <button type="button" class="n" data-n="m72">72%</button> من الأراضي عالية الملاءمة على تصنيفه في <bdi dir="ltr">90%</bdi> من التكرارات أو أكثر، وبلغ متوسط التطابق مع النتيجة الأصلية <button type="button" class="n" data-n="mj">0.833</button>.</p>
+    <p class="note">أسلوب <button type="button" class="t" data-t="mc">مونت كارلو (Monte Carlo)</button>: تكرار الحساب بمدخلات عشوائية لقياس ثبات النتيجة. وقيس التطابق بمؤشر جاكارد (Jaccard)، وقيمته بين 0 (لا تطابق) و1 (تطابق تام).</p>
   </div>
 </section>
 
 <section class="c" data-k="recs">
   <div class="two" style="text-align:right">
     <div class="card" style="max-width:none">
-      <h3>ماذا نفعل؟</h3>
+      <h3>التوصيات</h3>
       <ul>
-        <li>دراسة سعة العبّارات عند التقاطعات الثلاثة الأولى على الوادي الرئيسي.</li>
-        <li>شبكات تصريف كافية للأحياء المبنية داخل الخطر المرتفع.</li>
-        <li>توجيه التوسع إلى الأراضي عالية الملاءمة، وتجنّب بطون الأودية.</li>
-        <li>معالجة التصريف في الشامية والهجلة والجودرية والقشاشية قبل التوسع فيها.</li>
+        <li>تقييم الكفاية الهيدروليكية للعبّارات عند التقاطعات الثلاثة الأعلى خطورة على الوادي الرئيسي.</li>
+        <li>توفير شبكات تصريف ملائمة للمناطق المبنية ضمن نطاق الخطر المرتفع.</li>
+        <li>توجيه التوسع العمراني نحو الأراضي عالية الملاءمة، وتجنّب البناء في بطون الأودية.</li>
+        <li>إجراء دراسة تفصيلية للشامية والهجلة والجودرية والقشاشية قبل التوسع فيها، إذ لم يجتز أي موقع فيها الفرز.</li>
       </ul>
     </div>
     <div class="card" style="max-width:none">
-      <h3>حدود الدراسة</h3>
+      <h3>محددات الدراسة</h3>
       <ul>
-        <li>دقة الارتفاع 30 م لا تلتقط العبّارات والقنوات داخل الأحياء.</li>
-        <li>بيانات مفتوحة المصدر، فبعض الأرقام والحدود تقريبية، ولم تتوفر مخططات البلدية.</li>
-        <li>المطر التصميمي من دراسة إقليمية، وبيانات المباني قديمة.</li>
-        <li>مشاريع التصريف المنفّذة لم تدخل النموذج، ولا تحقق ميداني.</li>
+        <li>لا تُظهر دقة نموذج الارتفاع (30 م) العبّارات والقنوات داخل الأحياء.</li>
+        <li>نسبة الخطر المرتفع مشروطة بعتبة تعريف المجرى (0.45 كم²)، وتتراوح بين <bdi dir="ltr">4.0%</bdi> و<bdi dir="ltr">14.8%</bdi> عند تغييرها.</li>
+        <li>اعتمدت الدراسة على بيانات مفتوحة المصدر لعدم توفر المخططات البلدية المعتمدة، فبعض القيم والحدود تقريبية.</li>
+        <li>المطر التصميمي مستمد من دراسة إقليمية، وبيانات المباني لا تشمل الإنشاءات الحديثة.</li>
+        <li>لم تُدرج مشاريع التصريف المنفّذة في النموذج، ولم يُجرَ تحقق ميداني.</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section class="c end" data-k="end">
-  <h2 class="ch" style="margin-bottom:20px">المطر سيعود</h2>
-  <p class="sub">والسؤال الذي تجيب عنه هذه الخرائط: هل نبني في طريقه، أم نترك له طريقه؟</p>
+  <h2 class="ch" style="margin-bottom:20px">الخلاصة</h2>
+  <p class="sub">يتركز خطر السيول على امتداد الوادي الرئيسي وروافده، ويشمل <button type="button" class="n" data-n="hi">9.7%</button> من منطقة الدراسة. وفي المقابل تتوفر <button type="button" class="n" data-n="s18">1,866</button> هكتاراً من الأراضي الشاغرة عالية الملاءمة يمكن توجيه التوسع العمراني إليها.</p>
   <p class="credits">إعداد: نايف فوزان الشريف · جامعة أم القرى · نظم المعلومات الجغرافية<br>
-  كل التحليل في ArcGIS Pro. البيانات: نموذج الارتفاع SRTM GL1 (OpenTopography)، والغطاء الأرضي Esri Sentinel‑2، وOpenStreetMap، وMicrosoft Building Footprints، والمطر التصميمي من Al‑Areeq et al. 2021، ورادار Sentinel‑1 لسيل 23 ديسمبر 2022. صورة الأقمار الصناعية: Esri World Imagery.</p>
+  أُجري التحليل في برنامج ArcGIS Pro. مصادر البيانات: نموذج الارتفاع SRTM GL1 (OpenTopography)، والغطاء الأرضي Esri Sentinel‑2، وOpenStreetMap، وMicrosoft Building Footprints، والمطر التصميمي من Al‑Areeq et al. 2021، ورادار Sentinel‑1 لسيل 23 ديسمبر 2022. صورة الأقمار الصناعية: Esri World Imagery.</p>
 </section>
 
 </main>
 
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 <script>document.documentElement.classList.add('js')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>addEventListener('unhandledrejection',f);addEventListener('error',f);function f(){if(!window.__ready){document.documentElement.classList.remove('js');const l=document.getElementById('loader');l&&l.remove();}}</script>
 <script type="module">
 import * as THREE from 'three';
 {
 const $=s=>document.querySelector(s);
-const EX=2.5, Z0=300;
+const EX=1.8, Z0=300;
 const canvas=$('#gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const LITE=matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<=500;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(45,1,0.05,200);
 const loadTex=(u)=>new Promise((r,j)=>new THREE.TextureLoader().load(u,t=>r(t),undefined,()=>j(new Error(u))));
 const loadImg=(u)=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error(u));i.src=u;});
-let done=0;const total=9,tick=()=>{done++;$('#lp').textContent='نحمّل التضاريس… '+Math.round(done/total*100)+'%';};
+let done=0;const total=9,tick=()=>{done++;$('#lp').textContent='جارٍ تحميل نموذج التضاريس… '+Math.round(done/total*100)+'%';};
 
-const [hImg,base,data,str,vec,bas,wet,flow]=await Promise.all([
+const [hImg,base,data,wat,vec,bas,nrm,flow]=await Promise.all([
   loadImg('height.png').then(x=>{tick();return x}),
-  loadTex('base.jpg').then(x=>{tick();return x}),
+  loadTex(LITE?'base_m.jpg':'base.jpg').then(x=>{tick();return x}),
   loadTex('data.png').then(x=>{tick();return x}),
-  loadTex('streams.png').then(x=>{tick();return x}),
+  loadTex('water.png').then(x=>{tick();return x}),
   fetch('vec.json').then(r=>r.json()).then(x=>{tick();return x}),
   loadTex('basins.png').then(x=>{tick();return x}),
-  loadTex('wet.png').then(x=>{tick();return x}),
+  loadTex('nrm.png').then(x=>{tick();return x}),
   loadTex('flow.png').then(x=>{tick();return x})
 ]);
-base.colorSpace=THREE.SRGBColorSpace;base.anisotropy=8;
-for(const t of [data,str]){t.colorSpace=THREE.NoColorSpace;}
+base.anisotropy=LITE?4:12;
+const blank=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);blank.needsUpdate=true;
 const {W,H}=vec.meta;
 
 // heights
@@ -326,95 +583,110 @@ function heightKm(x,z){ // local km -> scene y
   const v=zAt(c0,r0)*(1-fc)*(1-fr)+zAt(c0+1,r0)*fc*(1-fr)+zAt(c0,r0+1)*(1-fc)*fr+zAt(c0+1,r0+1)*fc*fr;
   return (v-Z0)/1000*EX;
 }
-const small=innerWidth<700;
-const SX=small?300:520, SZ=Math.round(SX*H/W);
+const small=LITE;
+const SX=small?320:GW-1, SZ=Math.round(SX*H/W);
 const geo=new THREE.PlaneGeometry(W,H,SX,SZ);geo.rotateX(-Math.PI/2);
 const pos=geo.attributes.position;
 for(let i=0;i<pos.count;i++){pos.setY(i,heightKm(pos.getX(i),pos.getZ(i)));}
-geo.computeVertexNormals();
 tick();
 
-const U={uFlow:{value:flow},uWetT:{value:wet},uWet:{value:0},uWaterA:{value:0},uResY:{value:1},uFogT:{value:new THREE.Color()},uBas:{value:bas},uBase:{value:base},uData:{value:data},uStr:{value:str},uTime:{value:0},
- uWater:{value:-1},uHaz:{value:0},uSuit:{value:0},uStream:{value:0},uAoi:{value:0},uBasinDim:{value:0},
- uAlpha:{value:1},uBasin:{value:0},uFog:{value:new THREE.Color('#123049')},uFogN:{value:20},uFogF:{value:70},uDim:{value:0},uSun:{value:new THREE.Vector3(-0.5,0.8,-0.35).normalize()}};
-const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,
-vertexShader:`varying vec2 vUv;varying vec3 vN;varying float vD;varying vec3 vP;
-void main(){vUv=uv;vN=normal;vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
-fragmentShader:`uniform sampler2D uBase,uData,uStr,uBas,uWetT,uFlow;uniform float uResY,uWaterA,uWet,uBasin,uAlpha,uTime,uWater,uHaz,uSuit,uStream,uAoi,uFogN,uFogF,uDim,uBasinDim;uniform vec3 uFog,uFogT,uSun;
-varying vec2 vUv;varying vec3 vN;varying float vD;varying vec3 vP;
-float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+const U={uBase:{value:base},uData:{value:data},uWat:{value:wat},uBas:{value:bas},uNrm:{value:nrm},uFlow:{value:flow},
+ uDet:{value:blank},uDetA:{value:0},uRB:{value:blank},uRA:{value:blank},uWetT:{value:blank},uRad:{value:0},uSweep:{value:0},
+ uTime:{value:0},uAlpha:{value:1},uWater:{value:9},uWaterA:{value:0},uHaz:{value:0},uSuit:{value:0},uStream:{value:0},uAoi:{value:0},uBasin:{value:0},uDim:{value:0},uFocus:{value:0},uFocA:{value:0},uFac:{value:blank},uMask:{value:blank},uW:{value:new THREE.Vector4(.467,.277,.160,.095)},uWm:{value:0},uMaskA:{value:0},
+ uFog:{value:new THREE.Color()},uFogT:{value:new THREE.Color()},uFogN:{value:20},uFogF:{value:70},uResY:{value:1},uLight:{value:new THREE.Color(1,1,1)},uSun:{value:new THREE.Vector3(.62,.62,.5).normalize()}};
+const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,defines:LITE?{LITE:1}:{},
+vertexShader:`varying vec2 vUv;varying float vD;varying vec3 vP;
+void main(){vUv=uv;vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`uniform sampler2D uBase,uData,uWat,uBas,uNrm,uFlow,uDet,uRB,uRA,uWetT,uFac,uMask;uniform vec4 uW;uniform float uWm,uMaskA;
+uniform float uDetA,uRad,uSweep,uTime,uAlpha,uWater,uWaterA,uHaz,uSuit,uStream,uAoi,uBasin,uDim,uFocus,uFocA,uFogN,uFogF,uResY;uniform vec3 uFog,uFogT,uLight,uSun;
+varying vec2 vUv;varying float vD;varying vec3 vP;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
-vec2 grad(vec2 p){float e=0.15;float c=noise(p);return vec2(noise(p+vec2(e,0.))-c,noise(p+vec2(0.,e))-c)/e;}
-vec3 waterMix(vec3 col,float dep,float spdBoost,float edge){
-   vec2 fl=texture2D(uFlow,vUv).rg*2.-1.;
-   float spd=0.25+0.9*spdBoost;
-   vec2 p=vP.xz*38.;
-   float t0=fract(uTime*0.35),t1=fract(uTime*0.35+0.5);
-   vec2 o0=fl*t0*spd*1.6,o1=fl*t1*spd*1.6;
-   float w0=1.-abs(t0*2.-1.);
-   vec2 g=mix(grad(p-o1*8.),grad(p-o0*8.),w0)+0.5*mix(grad(p*2.3-o1*14.),grad(p*2.3-o0*14.),w0);
-   g*=1.-smoothstep(2.5,10.,vD)*0.85;
-   vec3 n=normalize(vec3(-g.x*0.22,1.,-g.y*0.22));
-   vec3 V=normalize(cameraPosition-vP);
-   float fres=0.06+0.94*pow(1.-max(dot(n,V),0.),4.);
-   float dd=clamp(dep/1.0,0.,1.);
-   vec3 mud=mix(vec3(.30,.60,.62),vec3(.05,.33,.44),smoothstep(0.,.55,dd));
-   vec3 sky=mix(uFog*1.1,vec3(.85,.9,.95),0.35);
-   vec3 wc=mix(mud,sky,0.08+fres*0.45);
-   wc*=0.86+0.34*noise(p*.55-fl*uTime*1.2);
-   float sp=pow(max(dot(reflect(-uSun,n),V),0.),90.);
-   wc+=vec3(1.,.97,.9)*min(sp,.45)*(1.-smoothstep(5.,14.,vD));
-   float foam=max(1.-smoothstep(0.,0.025,dep),edge)*(0.3+0.35*noise(p*3.+uTime*0.8));
-   foam+=smoothstep(0.7,0.95,noise(p*1.7-fl*uTime*3.))*0.18*spd;
-   wc=mix(wc,vec3(.93,.90,.84),clamp(foam,0.,1.)*0.6);
-   return wc*(1.-uDim*0.15);}
+float fbm(vec2 p){float v=noise(p)*.55+noise(p*2.1+7.)*.28;
+#ifndef LITE
+ v+=noise(p*4.3+3.)*.17;
+#else
+ v+=.085;
+#endif
+ return v;}
+// tint the ground instead of painting over it: its own light and texture stay visible
+vec3 stain(vec3 c,vec3 t,float a){float l=dot(c,vec3(.3,.59,.11));return mix(c,t*(.22+1.25*l),a);}
+vec3 water(vec3 bed,float dep,vec3 V){
+ vec2 fl=texture2D(uFlow,vUv).rg*2.-1.;float sp=.6+dep;
+ vec2 p=vP.xz*13.;float t0=fract(uTime*.22),t1=fract(uTime*.22+.5),w=abs(t0*2.-1.);
+ vec2 q0=p-fl*t0*sp*3.2,q1=p-fl*t1*sp*3.2+17.;
+ float e=.09,h0=fbm(q0),h1=fbm(q1),h=mix(h0,h1,w);
+ vec2 g=mix(vec2(fbm(q0+vec2(e,0.))-h0,fbm(q0+vec2(0.,e))-h0),vec2(fbm(q1+vec2(e,0.))-h1,fbm(q1+vec2(0.,e))-h1),w)/e;
+ vec2 r0=q0*4.6,r1=q1*4.6;float k0=noise(r0),k1=noise(r1);
+ vec2 g2=mix(vec2(noise(r0+vec2(.2,0.))-k0,noise(r0+vec2(0.,.2))-k0),vec2(noise(r1+vec2(.2,0.))-k1,noise(r1+vec2(0.,.2))-k1),w)/.2;
+ g=g*mix(.34,.05,smoothstep(1.,7.,vD))+g2*.16*(1.-smoothstep(.8,3.,vD));
+ vec3 n=normalize(vec3(-g.x,1.,-g.y));
+ float fr=.05+.95*pow(1.-max(dot(n,V),0.),4.5);
+ // silt at the shallow margins, blue-green in the deep channel, lit by the sky it reflects
+ vec3 body=mix(vec3(.47,.39,.27),vec3(.10,.29,.36),smoothstep(.0,.62,dep));
+ body*=.62+.80*h;
+ vec3 sky=mix(uFog,uFogT,clamp(reflect(-V,n).y*1.3,0.,1.))*vec3(.94,1.02,1.08);
+ vec3 c=mix(body*uLight,sky,clamp(.12+fr*1.05,0.,.88));
+ float gl=pow(max(dot(reflect(-uSun,n),V),0.),90.);c+=min(gl,.7)*vec3(1.,.96,.88)*.75*uLight*(1.-smoothstep(1.5,7.,vD));
+ float streak=smoothstep(.60,.80,mix(fbm(q0*vec2(1.7,1.7)+h),fbm(q1*1.7+h),w));
+ c=mix(c,vec3(.80,.77,.70)*uLight,streak*.38*smoothstep(.05,.4,dep)*(1.-smoothstep(2.5,8.,vD)));
+ return mix(bed,c,smoothstep(0.,.22,dep)*.55+.42);}
 void main(){
- vec3 col=pow(texture2D(uBase,vUv).rgb,vec3(.86));
- vec4 d=texture2D(uData,vUv);
- float lam=clamp(dot(normalize(vN),uSun),0.,1.);
- col*=0.78+0.42*lam;
- float aoi=d.a;
- col=mix(col,col*0.55+vec3(0.03,0.05,0.07),uAoi*(1.-aoi)*0.75);
- col*=1.-uDim*0.45;
- float fhiv=1.+d.r*4.;
- vec4 bs=texture2D(uBas,vUv);col=mix(col,bs.rgb,bs.a*uBasin);
- // hazard
- float cls=d.g*3.;
- vec3 hz=cls>2.5?vec3(.85,.26,.18):(cls>1.5?vec3(.91,.64,.24):col);
- float ha=cls>1.5?(cls>2.5?0.72:0.5):0.;
- col=mix(col,hz,uHaz*ha*aoi);
- // suitability
- float s=d.b*3.;
- vec3 sc=s>2.5?vec3(.50,.76,.39):(s>1.5?vec3(.90,.82,.55):vec3(.70,.28,.23));
- float sa=s>2.5?0.82:(s>1.5?0.22:0.);
- col=mix(col,sc,uSuit*sa*aoi);
- // realistic flood water (rising, by FHI)
- vec3 sto=texture2D(uStr,vUv).rgb; float ordw=sto.r*5.1;
- if(uWaterA>0.003&&d.r>0.){float dep=fhiv-uWater; if(dep>-0.02){
-   float a=smoothstep(-0.02,0.03,dep)*0.95*uWaterA;
-   col=mix(col,waterMix(col,dep,clamp(ordw/5.,0.,1.),0.),a);} }
- float wt=texture2D(uWetT,vUv).r;
- col=mix(col,vec3(.35,.95,1.),uWet*wt*(0.75+0.25*sin(uTime*2.5)));
- col+=vec3(.1,.5,.6)*uWet*wt*0.4;
- // wadis: water along the stream network; the channel widens with distance so it never thins out to nothing
- float wide=sto.b*5.1,chan=mix(ordw,max(ordw,wide),smoothstep(3.,9.,vD));
- if(uStream>0.003&&chan>0.02){
-   float m=smoothstep(0.25,0.95,chan);
-   col*=1.-0.5*uStream*smoothstep(0.02,0.35,chan);
-   col=mix(col,waterMix(col,0.25+clamp((chan-0.6)/4.,0.,1.)*0.75,clamp(chan/5.,0.,1.),(1.-m)*0.5),m*uStream);
- }
- float f=smoothstep(uFogN,uFogF,vD);
- col=mix(col,mix(uFog,uFogT,clamp(gl_FragCoord.y/uResY,0.,1.)),f);
- vec2 e=min(vUv,1.-vUv);float edge=smoothstep(0.,0.14,min(e.x,e.y));
- gl_FragColor=vec4(col,edge*uAlpha);
+ vec4 nr=texture2D(uNrm,vUv);vec3 N;N.xz=nr.rg*2.-1.;N.y=sqrt(max(.05,1.-dot(N.xz,N.xz)));
+ vec3 V=normalize(cameraPosition-vP);
+ vec3 col=texture2D(uBase,vUv).rgb;
+ vec2 du=vec2((vP.x+9.2)/11.6,1.-(vP.z+2.8)/7.6);vec2 de=min(du,1.-du);
+ float dw=uDetA*smoothstep(0.,.05,min(de.x,de.y));if(dw>0.)col=mix(col,texture2D(uDet,du).rgb,dw);
+ float near=1.-smoothstep(1.,5.,vD);
+ if(near>0.){vec3 q=vP*vec3(1.,2.2,1.);float g=fbm(q.xz*55.+q.y*40.)*.5+noise(q.xz*170.+q.y*90.)*.3+noise(q.zx*420.)*.2;col*=1.+(g-.5)*mix(.30,.75,smoothstep(.98,.72,N.y))*near;}
+ vec4 d=texture2D(uData,vUv);float fhi=1.+d.r*4.;if(uWm>.5)fhi=dot(texture2D(uFac,vec2(vUv.x,1.-vUv.y)),uW)*5.;float aoi=smoothstep(.45,.55,d.a);
+ float lam=max(dot(N,uSun),0.)/uSun.y;
+ col*=mix(.80,1.12,clamp(lam*.75,0.,1.));
+ col=mix(col,vec3(dot(col,vec3(.33)))*vec3(.62,.66,.70),uAoi*(1.-aoi)*.62);
+ vec4 bs=texture2D(uBas,vUv);col=stain(col,bs.rgb*1.02,min(.56,bs.a*.68)*uBasin);
+ float hi=smoothstep(3.42,3.58,fhi),md=smoothstep(2.42,2.58,fhi)*(1.-hi);
+ col=stain(col,vec3(1.20,.66,.20),md*uHaz*.62*aoi);col=stain(col,vec3(1.25,.17,.10),hi*uHaz*.92*aoi);
+ float s3=smoothstep(.38,.62,d.g),s2=smoothstep(.4,.6,d.b)*(1.-s3);
+ col=stain(col,vec3(.95,.86,.52),s2*uSuit*.28*aoi);col=stain(col,vec3(.50,.86,.42),s3*uSuit*.74*aoi);
+ if(uMaskA>.003){vec2 mk=texture2D(uMask,vec2(vUv.x,1.-vUv.y)).rg;float mi=smoothstep(.35,.65,mk.r),mw=max(fwidth(mk.r),.0001)*1.6,ln=(1.-smoothstep(mw*.6,mw*1.5,abs(mk.r-.5)))*step(.02,mk.r);
+  col=mix(col*mix(1.,.62,uMaskA),mix(col,vec3(.12,.46,.86)*(.30+1.15*dot(col,vec3(.33))),.46),mi*uMaskA);col=mix(col,vec3(.90,.97,1.),max(ln*.85,smoothstep(.30,.62,mk.g))*uMaskA);}
+ if(uFocA>.003){float fm=(uFocus<1.5?hi:uFocus<2.5?md:uFocus<3.5?s3:uFocus<4.5?1.-hi-md:0.)*aoi;
+  vec3 fg=uFocus<1.5?vec3(1.35,.26,.14):uFocus<2.5?vec3(1.3,.75,.25):uFocus<3.5?vec3(.60,1.05,.48):vec3(1.);float fl0=dot(col,vec3(.33));
+  col=mix(col,mix(vec3(fl0)*vec3(.44,.48,.54),fg*(.32+1.1*fl0),fm),uFocA);}
+ col*=uLight*(1.-uDim*.4);
+ // --- satellite radar: before the flood to the right of the scan line, flood day to its left
+ if(uRad>.003){
+  float x=vUv.x-uSweep;float ra=texture2D(uRA,vUv).r,rb=texture2D(uRB,vUv).r;float done=smoothstep(.0008,-.0008,x);
+  float r=mix(rb,ra,done);r=smoothstep(.12,.92,r);
+  vec3 rc=mix(vec3(.035,.05,.075),vec3(.86,.90,.93),r)*(.55+.45*lam);
+  float wt=smoothstep(.35,.6,texture2D(uWetT,vUv).r)*done;
+  rc=mix(rc,vec3(.10,.52,.86)*(.75+.5*r)+vec3(.0,.10,.14),wt*.88);
+  rc=mix(rc,rc*vec3(.5,.52,.56),(1.-aoi)*.55);
+  rc+=vec3(.55,.85,1.)*(exp(-abs(x)*900.)*.9+exp(-max(-x,0.)*46.)*step(x,0.)*.16);
+  col=mix(col,rc,uRad);}
+ // --- water
+ vec3 wc=texture2D(uWat,vUv).rgb;float ed=(fbm(vP.xz*17.)-.5)*.42;
+ float ch=wc.r*2.-1.+.55*smoothstep(3.,12.,vD)+ed*(1.-smoothstep(3.,9.,vD)*.7);
+ if(wc.r<.004)ch=-1.;
+ float fd=uWaterA>.003?(fhi-uWater)*1.7+ed*.35:-1.;
+ float bank=max(smoothstep(-.75,-.02,ch)*uStream,smoothstep(-.22,-.02,fd)*uWaterA);
+ col*=1.-.42*bank;
+ float a=max(smoothstep(-.02,.07,ch)*uStream,smoothstep(-.02,.05,fd)*uWaterA);
+ if(a>.003){float dep=clamp(max(ch*uStream,fd*uWaterA),.0,1.);col=mix(col,water(col,dep,V)*(1.-uDim*.25),a);}
+ // --- air
+ float sy=gl_FragCoord.y/uResY;vec3 air=mix(mix(uFog,uFogT,smoothstep(.42,1.12,sy)),uFogT*.80,smoothstep(.72,.30,sy)*.85);
+ float f=1.-exp(-pow(max(vD-uFogN,0.)/uFogF,1.35));
+ vec2 e=min(vUv,1.-vUv);float rag=(fbm(vP.xz*.55)-.5)*.10;
+ f=max(f,1.-smoothstep(.0,.17,min(e.x*1.35,e.y)+rag*smoothstep(0.,.06,min(e.x,e.y))));
+ gl_FragColor=vec4(mix(col,air,clamp(f,0.,1.)),uAlpha);
 }`});
 const sky=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
 uniforms:{a:{value:new THREE.Color('#06111c')},b:{value:new THREE.Color('#0f2a42')}},
 vertexShader:'varying float h;void main(){h=uv.y;gl_Position=vec4(position.xy,1.,1.);}',
-fragmentShader:'uniform vec3 a,b;varying float h;void main(){gl_FragColor=vec4(mix(b,a,h),1.);}'}));
+fragmentShader:'uniform vec3 a,b;varying float h;void main(){gl_FragColor=vec4(mix(mix(b,a,smoothstep(.42,1.12,h)),a*.80,smoothstep(.72,.30,h)*.85),1.);}'}));
 sky.frustumCulled=false;sky.renderOrder=-10;scene.add(sky);
-const terrain=new THREE.Mesh(geo,mat);scene.add(terrain);
+const terrain=new THREE.Mesh(geo,mat);terrain.renderOrder=-5;scene.add(terrain);
 
 // ---------- vector lines
 const lift=0.006;
@@ -423,7 +695,7 @@ function lineGeo(rings,step=1){const pts=[];for(const r of rings){for(let i=0;i<
   for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n;const x0=a[0]+(b[0]-a[0])*t0,z0=a[1]+(b[1]-a[1])*t0,x1=a[0]+(b[0]-a[0])*t1,z1=a[1]+(b[1]-a[1])*t1;
    pts.push(x0,heightKm(x0,z0)+lift,z0,x1,heightKm(x1,z1)+lift,z1);}}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return g;}
-const mk=(rings,color,op=1,dashed=false)=>{const g=lineGeo(rings);const m=dashed?new THREE.LineDashedMaterial({color,dashSize:0.12,gapSize:0.08,transparent:true,opacity:0,depthTest:true}):new THREE.LineBasicMaterial({color,transparent:true,opacity:0});
+const mk=(rings,color,op=1,dashed=false)=>{const g=lineGeo(rings);const m=dashed?new THREE.LineDashedMaterial({color,dashSize:0.12,gapSize:0.08,transparent:true,opacity:0,depthWrite:false}):new THREE.LineBasicMaterial({color,transparent:true,opacity:0,depthWrite:false});
  const l=new THREE.LineSegments(g,m);if(dashed)l.computeLineDistances();l.userData.max=op;scene.add(l);return l;};
 const L={};
 L.study=mk(vec.study,0xffffff,1,true);
@@ -434,33 +706,40 @@ L.basins=[];
 
 // buildings
 const bg=new THREE.BoxGeometry(1,1,1);bg.translate(0,0.5,0);
-const bm=new THREE.MeshBasicMaterial({color:0xff4b3a,transparent:true,opacity:0});
+const bm=new THREE.MeshLambertMaterial({color:0xff5a3c,emissive:0x7a1408,transparent:true,opacity:0});
+const sunL=new THREE.DirectionalLight(0xfff2dc,2.4);sunL.position.set(.62,.62,.5);scene.add(sunL,new THREE.AmbientLight(0xbfd0e6,1.1));
+// west to east, so they light up in the order the flood map is read
+vec.bld.sort((a,b)=>a[0]-b[0]);
 const B=new THREE.InstancedMesh(bg,bm,vec.bld.length);const M4=new THREE.Matrix4();
-vec.bld.forEach((b,i)=>{const s=Math.max(0.03,b[2]/1000*2.2);M4.compose(new THREE.Vector3(b[0],heightKm(b[0],b[1]),b[1]),new THREE.Quaternion(),new THREE.Vector3(s,0.02+Math.random()*0.02,s));B.setMatrixAt(i,M4);});
+vec.bld.forEach((b,i)=>{const s=Math.max(0.022,b[2]/1000*1.7);M4.compose(new THREE.Vector3(b[0],heightKm(b[0],b[1]),b[1]),new THREE.Quaternion(),new THREE.Vector3(s,0.018+(i*7%10)*0.0022,s));B.setMatrixAt(i,M4);});
 scene.add(B);
 
 // crossing dots
 const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(vec.cx.flatMap(p=>[p[0],heightKm(p[0],p[1])+0.02,p[1]]),3));
-const cdot=document.createElement('canvas');cdot.width=cdot.height=64;{const x=cdot.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,30);gr.addColorStop(0,'#fff');gr.addColorStop(.35,'#ffb08a');gr.addColorStop(1,'#ff6a3d00');x.fillStyle=gr;x.fillRect(0,0,64,64);}
-const cm=new THREE.PointsMaterial({size:small?14:18,sizeAttenuation:false,map:new THREE.CanvasTexture(cdot),transparent:true,opacity:0,depthWrite:false});
-const CX=new THREE.Points(cg,cm);scene.add(CX);
+const cdot=document.createElement('canvas');cdot.width=cdot.height=64;{const x=cdot.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,30);gr.addColorStop(0,'#ff6a30');gr.addColorStop(.52,'#ff6a30');gr.addColorStop(.58,'#fff');gr.addColorStop(.86,'#fff');gr.addColorStop(1,'#ffffff00');x.fillStyle=gr;x.fillRect(0,0,64,64);}
+const cm=new THREE.PointsMaterial({size:small?13:14,sizeAttenuation:false,map:new THREE.CanvasTexture(cdot),transparent:true,opacity:0,depthWrite:false});
+const CX=new THREE.Points(cg,cm);CX.renderOrder=3;cm.map.colorSpace=THREE.SRGBColorSpace;cm.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\ngl_Position.z-=.006*gl_Position.w;');};scene.add(CX);
 
 // site outlines
 L.sites=mk(vec.sites.flatMap(s=>s.rings),0xd8f5c4,1);
 
-// rain
-const RN=small?2500:6000;const rp=new Float32Array(RN*6);
-for(let i=0;i<RN;i++){const x=(Math.random()-.5)*W,z=(Math.random()-.5)*H,y=Math.random()*6;rp.set([x,y,z,x+0.03,y-0.35,z],i*6);}
-const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
-const rm=new THREE.LineBasicMaterial({color:0xcfe6ff,transparent:true,opacity:0});
-const rain=new THREE.LineSegments(rg,rm);scene.add(rain);
+// rain: a box that travels with the camera, animated on the GPU
+const RN=small?6000:26000,rp=new Float32Array(RN*6),re=new Float32Array(RN*2);
+for(let i=0;i<RN;i++){const a=Math.random(),b=Math.random(),c=Math.random();rp.set([a,b,c,a,b,c],i*6);re[i*2+1]=1;}
+const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));rg.setAttribute('e',new THREE.BufferAttribute(re,1));
+const rm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},o:{value:0},c:{value:new THREE.Vector3()},s:{value:1}},
+vertexShader:`attribute float e;uniform float t,s;uniform vec3 c;varying float a;
+void main(){vec3 b=vec3(6.,4.6,6.)*s;vec3 p=position*b;p.y-=t*(5.+position.x*2.)*s;p.x+=t*.7*s;p=mod(p-c,b)-b*.5;
+ float d=length(p)/s;p.y+=e*(.17+position.z*.14)*s;p.x-=e*.018*s;a=(1.-e)*smoothstep(.25,1.,d)*(1.-smoothstep(2.4,3.5,d));gl_Position=projectionMatrix*viewMatrix*vec4(p+c,1.);}`,
+fragmentShader:'uniform float o;varying float a;void main(){gl_FragColor=vec4(.86,.92,.98,a*o);}'});
+const rain=new THREE.LineSegments(rg,rm);rain.frustumCulled=false;scene.add(rain);
 
 // ---------- labels
 const labels=[];const LB=$('#labels');
 function addLab(html,x,z,grp,cls='pin',dy=0.05){const e=document.createElement('div');e.className='lab '+cls;e.innerHTML=html;LB.appendChild(e);labels.push({e,v:new THREE.Vector3(x,heightKm(x,z)+dy,z),grp});}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 for(const d of vec.districts)addLab(esc(d.n.replace(' الجديد','')),d.c[0],d.c[1],'dist','');
-for(const c of vec.cross5.filter(c=>c.rank<=3))addLab('<b>'+c.rank+'</b>'+Math.round(c.catch)+' كم² تصبّ هنا',c.p[0],c.p[1],'cross','pin x',0.06);
+for(const c of vec.cross5.filter(c=>c.rank<=3))addLab('<b>'+c.rank+'</b>'+'<span>'+Math.round(c.catch)+' كم² مساحة تصريف</span>',c.p[0],c.p[1],'cross','pin x',0.06);
 const siteHa={'الفلق الجديد':173,'شعب عامر الجديد':13,'حارة الباب الجديد':13,'الصفوة':12};
 for(const s of vec.sites)addLab('<b>'+esc(s.d)+'</b>'+(siteHa[s.d]??Math.round(s.ha))+' هكتار',s.c[0],s.c[1],'sites','pin s',0.05);
 addLab('<b>الوادي الرئيسي</b>رتبة 5',-4.2,-0.9,'wadi','pin',0.05);
@@ -468,35 +747,115 @@ addLab('<b>الحوض 8</b>33.4 كم²',0,0,'b8','',0.05);
 { // place b8 label at basin 8 centroid
  const b=vec.basins.find(b=>b.id===8);if(b){const cx=b.pts.reduce((s,p)=>s+p[0],0)/b.pts.length,cz=b.pts.reduce((s,p)=>s+p[1],0)/b.pts.length;const l=labels[labels.length-1];l.v.set(cx,heightKm(cx,cz)+0.05,cz);}}
 
-// ---------- keyframes: camera [px,py,pz, tx,ty,tz] + states
-const S0={wet:0,cdark:0,show:1,sky:0,fog:0,cloud:0,study:0,roads:0,roadsHigh:0,basins:0,bld:0,cx:0,sites:0,rain:0,water:-1,haz:0,suit:0,stream:0,aoi:0,dim:0,lab:{}};
-const K={
- night:{cdark:1,cam:[0,34,8,0,0,-2],cloud:.55,dim:1,sky:0,show:0},
- title:{cdark:1.25,cam:[0,26,9,0,0,-1],cloud:.45,dim:.6,sky:4,show:0},
- area:{cam:[0,13,12,0,0,-0.5],stream:1,study:1,aoi:.8,sky:2,lab:{dist:1}},
- rain:{cam:[2,11,13,1,0,0],stream:1,study:1,aoi:.5,rain:1,dim:.35,sky:3},
- rock:{cam:[10.6,1.9,5.6,5,0.1,-1],stream:1,rain:0,dim:.15,sky:2},
- basins:{cam:[0,19,13,0,0,-0.5],stream:0.6,basins:1,dim:.5,sky:2,lab:{b8:1}},
- pulseT:{cam:[9,6,9,2,0,-1],stream:1,dim:.4,sky:4},
- streams:{cam:[5.2,2.0,5.2,-2.4,0,0.1],stream:1,dim:.1,sky:2,lab:{wadi:1}},
- water:{cam:[0.6,2.1,2.6,-1.5,0,-0.6],stream:.9,dim:.2,sky:2},
- hazard:{cam:[0,15,11,-0.5,0,-0.5],stream:0,haz:1,study:1,aoi:.6,sky:2},
- radar:{cam:[0.6,4.6,8.2,-1.3,0,3.2],stream:0,wet:1,haz:.5,dim:.25,sky:4,lab:{wet:1}},
- roadT:{cam:[2,7,7,-0.3,0,-0.4],stream:1,roads:.7,dim:.4,sky:4},
- cross:{cam:[1.6,2.6,4.2,-0.3,0,-0.4],stream:1,roads:1,cx:1,dim:.15,sky:2,lab:{cross:1}},
- expo:{cam:[-6.5,4.6,2.2,-9.6,0,-4.2],stream:0.2,bld:1,roadsHigh:1,haz:.45,dim:.3,sky:4},
- volume:{cam:[0,10,10,-0.8,0,-0.6],stream:1,dim:.35,sky:4},
- buildT:{cam:[-3,9,10,-3,0,-1],stream:0.8,dim:.3,sky:2},
- suit:{cam:[-4,12,9,-3,0,-2.5],stream:0.35,suit:1,sites:1,study:1,aoi:.6,sky:2,lab:{sites:1}},
- trust:{cam:[-7.2,3,3.2,-7.6,0,-1.3],stream:0.35,suit:1,sites:1,aoi:.4,sky:2,lab:{sites:1}},
- recs:{cam:[0,18,13,0,0,0],stream:0.3,haz:.5,suit:.5,dim:.5,sky:4},
- end:{cdark:1,cam:[0,34,8,0,0,-2],cloud:.3,dim:1,sky:0,show:0}
+// ---------- every number answers for itself: source, substitution, limits, and where it is on the map
+const OV=[0,14.2,10.6,-.3,0,-.3];
+const TY={src:'من مصدر',calc:'محسوب',asm:'افتراض الباحث'};
+const N={
+aoi:{v:'221.5 كم²',t:'مساحة منطقة الدراسة',ty:'calc',rows:[['عدد الأحياء','8'],['مساحة المضلع','221.51 كم²']],how:'دُمجت حدود الأحياء الثمانية في مضلع واحد، وحُسبت مساحته في نظام الإحداثيات UTM 37N.',src:'حدود الأحياء: OpenStreetMap',lim:'حدود مفتوحة المصدر، وليست حدوداً مساحية معتمدة.',st:{study:1,aoi:1,stream:.4},lab:{dist:1},cam:OV},
+bas22:{v:'22 حوضاً',t:'الأحواض الفرعية',ty:'calc',rows:[['المجاري المستخدمة','الرتبة 3 فأعلى'],['عدد الأحواض','22']],how:'قُسّمت المجاري إلى وصلات بأداة Stream Link، ثم حُدد حوض كل وصلة بأداة Watershed، واعتُمدت الأحواض التي تصرّف إلى منطقة الدراسة.',src:'مشتق من نموذج الارتفاع SRTM',st:{basins:1,stream:.7},cam:OV},
+bas427:{v:'426 كم²',t:'مجموع مساحة الأحواض',ty:'calc',rows:[['مجموع مساحات الأحواض الـ22','426.34 كم²'],['مساحة منطقة الدراسة','221.51 كم²']],how:'المجموع أكبر من مساحة منطقة الدراسة لأن الأحواض تمتد خارج حدودها، والماء لا يتقيد بالحدود الإدارية.',src:'مشتق من نموذج الارتفاع SRTM',st:{basins:1,study:1,stream:.5},cam:OV},
+r129:{v:'129 مم',t:'المطر التصميمي لفترة 100 سنة',ty:'src',rows:[['فترة 25 سنة','88 مم'],['فترة 50 سنة','107 مم'],['فترة 100 سنة','129 مم']],how:'القيم منقولة من الجدول 1 في الدراسة، وقُدّرت بتوزيع لوغاريتم بيرسون الثالث على سجلات الأعوام 2006 إلى 2018.',src:'Al‑Areeq et al. (2021), Water 13(8):1098',lim:'السجل المطري قصير (13 سنة). وتذكر دراسة أخرى لشرق مكة 116 مم لفترة 100 سنة، وعندها ينخفض حجم الجريان إلى 17.4 مليون م³.'},
+p1:{v:'1%',t:'احتمال حدوث المطر في أي سنة',ty:'calc',eq:'1 ÷ 100 = 0.01 = 1%',how:'فترة التكرار مقلوب الاحتمال السنوي. ولا تعني أن المطر يحدث مرة واحدة كل 100 سنة، فقد يتكرر في سنتين متتاليتين.'},
+b10:{v:'10 من 22',t:'الأحواض عالية الخطورة',ty:'calc',rows:[['مدى الدرجات','16.3 إلى 29.6'],['منخفضة: أقل من 20.7','2'],['متوسطة: 20.7 إلى 25.2','10'],['عالية: 25.2 فأكثر','10']],how:'أُعطي كل معامل من المعاملات التسعة درجة من 1 إلى 5 حسب قيمته، وجُمعت الدرجات، ثم قُسّم مداها إلى ثلاث فئات متساوية.',lim:'التصنيف نسبي بين هذه الأحواض، ولا يقارن بأحواض خارج الدراسة.',st:{basins:1,stream:.7}},
+b8:{v:'33.4 كم²',t:'الحوض 8، الأعلى درجة',ty:'calc',rows:[['المساحة','33.37 كم²'],['مجموع الدرجات','29.58 من 45'],['كثافة التصريف','1.35 كم/كم²'],['نسبة الاستطالة','0.48']],how:'سجّل الحوض 8 أعلى مجموع درجات بين الأحواض الاثنين والعشرين.',src:'مشتق من نموذج الارتفاع SRTM',st:{basins:1,stream:.7},lab:{b8:1}},
+o5:{v:'5 رتب',t:'رتب شبكة التصريف',ty:'calc',rows:[['مساحة الخلية','900 م²'],['عتبة تكوّن المجرى','501 خلية']],eq:'501 × 900 = 450,900 m² ≈ 0.45 km²',how:'حُسب اتجاه الجريان بأداة Derive Continuous Flow، وعُدّت الخلية مجرى إذا صرّف إليها 501 خلية فأكثر، ثم رُتبت المجاري بطريقة ستراهلر.',lim:'العتبة افتراض من الباحث، وتؤثر في النتائج: تتراوح نسبة الخطر المرتفع بين 4.0% عند عتبة 5 كم² و14.8% عند عتبة 0.1 كم².',st:{stream:1},f:5,cam:OV},
+hi:{v:'9.7%',t:'نسبة الخطر المرتفع',ty:'calc',rows:[['مساحة الخطر المرتفع','20.93 كم²'],['مساحة الخلايا المصنّفة','216.84 كم²']],eq:'20.93 ÷ 216.84 × 100 = 9.65%',how:'حُسبت النسبة على الخلايا التي تتوفر لها قيم العوامل الأربعة، وليس على مساحة المضلع (221.5 كم²)، إذ تقع بعض أطرافه خارج نطاق البيانات.',src:'طبقة FHI في ArcGIS Pro',lim:'النسبة مشروطة بعتبة تعريف المجرى (0.45 كم²)، وتتراوح بين 4.0% و14.8% عند تغييرها.',st:{haz:1,study:1,stream:0,show:1,cloud:0,sky:2},f:1,cam:OV},
+hi20:{v:'20.9 كم²',t:'مساحة الخطر المرتفع',ty:'calc',rows:[['عدد الخلايا','23,255'],['مساحة الخلية','900 م²']],eq:'23,255 × 900 = 20.93 km²',how:'مجموع مساحات الخلايا التي بلغ مؤشرها 3.5 فأكثر.',src:'طبقة FHI في ArcGIS Pro',st:{haz:1,study:1,stream:0},f:1,cam:OV},
+w:{v:'4 أوزان',t:'أوزان العوامل الأربعة',ty:'asm',rows:[['الارتفاع فوق أقرب مجرى','0.467'],['مساحة التصريف','0.277'],['البعد عن الأودية الرئيسية','0.160'],['الانحدار','0.095']],how:'رُتبت العوامل حسب أهميتها، وقورن كل عاملين معاً على مقياس ساعاتي (Saaty) من 1 إلى 9. توافق الأوزان مقارنة يأخذ فيها العامل الأول الدرجة 2 أمام الثاني، و3 أمام الثالث، و4 أمام الرابع.',lim:'المقارنة تقدير من الباحث. واختُبر أثرها بتغيير الأوزان بنسبة 20% زيادة أو نقصاً في تحليل الحساسية.'},
+cr:{v:'0.011',t:'نسبة الاتساق (CR)',ty:'calc',rows:[['القيمة المحسوبة','0.011'],['الحد المقبول','أقل من 0.10']],how:'تقيس هل المقارنات بين العوامل منطقية ولا يناقض بعضها بعضاً. وكلما اقتربت من الصفر زاد الاتساق.'},
+brk:{v:'2.5 و3.5',t:'حدود فئات الخطر',ty:'asm',rows:[['منخفض','أقل من 2.5'],['متوسط','2.5 إلى أقل من 3.5'],['مرتفع','3.5 فأكثر']],how:'المؤشر متوسط موزون لدرجات من 1 إلى 5، فقيمته بين 1 و5 أيضاً. ووُضع الحدان على جانبي القيمة الوسطى 3 بمسافة متساوية.',st:{haz:1,study:1,stream:0},cam:OV},
+x4:{v:'4 أضعاف',t:'تشبّع الأرض بالمياه: المرتفع مقابل المنخفض',ty:'calc',rows:[['المتشبّع من المرتفع','19.35%'],['المتشبّع من المنخفض','4.68%']],eq:'19.35 ÷ 4.68 = 4.13',how:'قُسمت نسبة المتشبّع بالمياه في الفئة المرتفعة على نسبته في الفئة المنخفضة، في الأراضي غير المبنية.',src:'Sentinel‑1، يوما 11 و23 ديسمبر 2022',lim:'تنخفض النسبة إلى 2.9 عند إدخال الأراضي المبنية، حيث يتأثر الرادار بأشكال المباني.'},
+wet:{v:'19.3% · 17% · 4.7%',t:'نسبة الأرض المتشبّعة بالمياه في كل فئة',ty:'calc',rows:[['الفئة','يوم السيل | فترة بلا سيل'],['مرتفع','19.3% | 1.2%'],['متوسط','17.0% | 1.1%'],['منخفض','4.7% | 0.3%']],how:'رُشحت الصورتان لتقليل التشويش، ثم طُرحت الأولى من الثانية. وعُدّت الأرض متشبّعة بالمياه إذا زادت إشارتها على 3 ديسيبل، لأن رطوبة التربة الجافة ترفع ارتداد موجة الرادار.',src:'Sentinel‑1 (استقطاب VV)، يوما 11 و23 ديسمبر 2022',lim:'الفترة الضابطة من 29 نوفمبر إلى 11 ديسمبر، ولم يُرصد فيها سيل. وانخفاض النسبة فيها يدعم ارتباط الإشارة بالحدث.'},
+auc:{v:'0.76',t:'قدرة المؤشر على التمييز (AUC)',ty:'calc',rows:[['تمييز عشوائي','0.50'],['نتيجة الدراسة','0.76'],['تمييز تام','1.00']],how:'عند اختيار موقع متشبّع بالمياه وآخر غير متشبّع عشوائياً، يعطي المؤشر الموقع المتشبّع قيمة أعلى في نحو 76% من الحالات.',lim:'حُسبت على الأراضي غير المبنية. وبلغت 0.74 في الفترة الضابطة أيضاً، مع أن المتشبّع فيها 0.5% فقط من الأرض. لذلك فالقرينة الأقوى هي زيادة نسبة التشبّع يوم السيل، وليست قيمة AUC وحدها.'},
+c171:{v:'171 موقعاً',t:'مواقع التقاطع بعد التجميع',ty:'calc',rows:[['نقاط التقاطع','286'],['مسافة التجميع','50 م'],['المواقع بعد التجميع','171']],how:'عُدّت النقاط المتقاربة ضمن 50 م موقعاً واحداً، لأن الطريق المزدوج يعطي نقطتين للعبور نفسه.',src:'أداتا Buffer وDissolve في ArcGIS Pro',st:{cx:1,roads:.9,stream:.6},lab:{},f:5,cam:OV},
+c286:{v:'286 تقاطعاً',t:'تقاطعات الطرق مع الأودية',ty:'calc',rows:[['الطرق','OpenStreetMap'],['الأودية','الرتبة 3 فأعلى']],how:'استُخرجت نقاط تقاطع خطوط الطرق مع خطوط الأودية بأداة Intersect داخل منطقة الدراسة.',lim:'لا تميّز البيانات بين الجسر والعبّارة والعبور السطحي.',st:{cx:1,roads:.9,stream:.6},lab:{},f:5,cam:OV},
+c180:{v:'180 كم² أو أكثر',t:'مساحة التصريف عند أخطر ثلاثة مواقع',ty:'calc',rows:[['الموقع 1','196.17 كم²'],['الموقع 2','180.65 كم²'],['الموقع 3','179.62 كم²']],how:'عدد الخلايا التي ينتهي جريانها إلى الموقع مضروباً في مساحة الخلية. ورُتبت المواقع تنازلياً، مع مسافة لا تقل عن 1 كم بين كل موقعين.',src:'تراكم الجريان (Flow Accumulation)',st:{cx:1,roads:.8,stream:1},lab:{cross:1}},
+e819:{v:'819 مبنى',t:'المباني ضمن الخطر المرتفع',ty:'calc',rows:[['خطر منخفض','3,075'],['خطر متوسط','2,392'],['خطر مرتفع','819'],['المجموع','6,286']],eq:'819 ÷ 6,286 × 100 = 13.0%',how:'حُددت فئة الخطر عند مركز كل مبنى لا تقل مساحته عن 50 م².',src:'Microsoft Building Footprints',lim:'لا تشمل البيانات المباني الحديثة، فالعدد الفعلي قد يكون أكبر.',st:{bld:1,roadsHigh:0,haz:0},f:5},
+e737:{v:'737 هكتاراً',t:'المناطق المبنية ضمن الخطر المرتفع',ty:'calc',rows:[['المبني ضمن الخطر المرتفع','736.8 هكتار'],['مجموع المبني','5,413.9 هكتار']],eq:'736.8 ÷ 5,413.9 × 100 = 13.6%',how:'تقاطع طبقة المناطق المبنية مع فئات الخطر بأداة Tabulate Area.',src:'Esri Sentinel‑2 Land Cover',lim:'تشمل فئة المبني في هذا المصدر الطرق والأراضي المسوّاة، ولذلك تزيد على مساحة المباني نفسها.'},
+e125:{v:'125 كم',t:'الطرق ضمن الخطر المرتفع',ty:'calc',rows:[['خطر منخفض','427.8 كم'],['خطر متوسط','330.2 كم'],['خطر مرتفع','125.0 كم']],eq:'125.0 ÷ 883.0 × 100 = 14.2%',how:'قُطعت خطوط الطرق على حدود فئات الخطر بأداة Intersect، ثم جُمعت أطوالها في كل فئة.',src:'OpenStreetMap',st:{roadsHigh:1,bld:0,haz:0},f:5,cam:OV},
+v20:{v:'20.1 مليون م³',t:'حجم الجريان، فترة 100 سنة',ty:'calc',rows:[['متوسط عمق الجريان (Q)','90.59 مم'],['مساحة منطقة الدراسة','221.51 كم²']],eq:'90.59 mm × 221.51 km² ÷ 1000 = 20.07 million m³',how:'مثال لخلية أرض جرداء رقم منحناها 85 ومطرها 129 مم: S = 44.8 مم، فيكون عمق الجريان 87 مم. ثم أُخذ متوسط جميع الخلايا.',lim:'نوع التربة (المجموعة C) ومطر 100 سنة لم يدخلا تحليل الحساسية. والحجم إجمالي، وليس تدفقاً لحظياً ولا عمق غمر.',src:'رقم المنحنى حسب الغطاء الأرضي: عمران 90، وأرض جرداء 85، وأشجار 77'},
+v15:{v:'15.6 مليون م³',t:'حجم الجريان، فترة 50 سنة',ty:'calc',rows:[['متوسط عمق الجريان (Q)','70.22 مم'],['مساحة منطقة الدراسة','221.51 كم²']],eq:'70.22 mm × 221.51 km² ÷ 1000 = 15.56 million m³',how:'الطريقة نفسها بعمق مطر قدره 107 مم.'},
+v11:{v:'11.8 مليون م³',t:'حجم الجريان، فترة 25 سنة',ty:'calc',rows:[['متوسط عمق الجريان (Q)','53.11 مم'],['مساحة منطقة الدراسة','221.51 كم²']],eq:'53.11 mm × 221.51 km² ÷ 1000 = 11.77 million m³',how:'الطريقة نفسها بعمق مطر قدره 88 مم.'},
+s28:{v:'2,835 هكتار',t:'الأراضي عالية الملاءمة',ty:'calc',rows:[['عدد الخلايا','31,503'],['مساحة الخلية','0.09 هكتار'],['نسبتها من الخلايا المصنّفة','13.1%']],eq:'31,503 × 0.09 = 2,835 ha',how:'الخلايا التي استوفت الشروط الثلاثة معاً بأداة Con: مؤشر خطر أقل من 2.5، وانحدار لا يتجاوز 5 درجات، وبعد يزيد على 250 م عن الأودية الرئيسية.',lim:'لا يشمل النموذج الملكية ولا الخدمات ولا نوع التربة.',st:{suit:1,study:1,stream:0,sites:0},lab:{},f:3,cam:OV},
+s18:{v:'1,866 هكتاراً',t:'الأراضي عالية الملاءمة الشاغرة',ty:'calc',rows:[['عالية الملاءمة','2,835 هكتار'],['منها مبني','969 هكتاراً'],['منها شاغر','1,866 هكتاراً']],eq:'2,835 − 969 = 1,866 ha',how:'استُبعدت الخلايا المصنّفة مبنية في الغطاء الأرضي.',src:'Esri Sentinel‑2 Land Cover',lim:'تتوزع هذه الأراضي على المخططات الثمانية، وأكثرها في الفلق الجديد (615 هكتاراً) والقشاشية (509). والشاغر هنا غير المبني، وقد يكون مخططاً معتمداً أو مملوكاً. ويظهر على الخريطة إجمالي عالي الملاءمة.',st:{suit:1,study:1,stream:0,show:1,cloud:0,sky:2},f:3,cam:OV},
+d5:{v:'5 درجات',t:'حد الانحدار',ty:'asm',rows:[['عالي الملاءمة','5 درجات أو أقل'],['غير ملائم','أكثر من 18 درجة']],how:'الأرض شبه المستوية أقل كلفة في التسوية ومدّ الخدمات.',lim:'حد اختاره الباحث، وتغيّر بنسبة 20% زيادة أو نقصاً في تحليل الحساسية.'},
+d250:{v:'250 م',t:'البعد عن الأودية',ty:'asm',rows:[['عالي الملاءمة','أكثر من 250 م'],['غير ملائم','100 م أو أقل']],how:'هامش أمان حول الأودية الرئيسية (الرتبة 3 فأعلى)، حُسب بأداة Euclidean Distance.',lim:'حد اختاره الباحث، وتغيّر بنسبة 20% زيادة أو نقصاً في تحليل الحساسية.',st:{stream:1,suit:1},cam:OV},
+s4:{v:'4 من 8',t:'المخططات التي اجتازت مواقعها الفرز',ty:'calc',rows:[['الفلق الجديد','172.6 هكتار'],['شعب عامر الجديد','13.2 هكتار'],['حارة الباب الجديد','13.0 هكتار'],['الصفوة','11.8 هكتار']],how:'حُصرت القطع الشاغرة المتصلة التي تبلغ 5 هكتارات فأكثر، واستُبعد منها ما زادت نسبة تشبّعه بالمياه يوم السيل على ضعف نسبة الفئة المنخفضة، ثم روجعت على الصور الفضائية. والمذكور أكبر قطعة اجتازت الفرز في كل مخطط.',lim:'لا توجد في الشامية والهجلة قطعة متصلة تبلغ 5 هكتارات، واستُبعدت مواقع الجودرية والقشاشية في الفرز. أما الخلايا عالية الملاءمة المتفرقة فتوجد في المخططات الثمانية كلها.',st:{sites:1,suit:1,study:1,stream:.4},lab:{sites:1},cam:OV},
+m500:{v:'500 تكرار',t:'عدد التكرارات',ty:'asm',rows:[['مدى التغيير','20% زيادة أو نقصاً'],['ما تغيّر','4 أوزان و4 عتبات']],how:'في كل تكرار تُختار الأوزان والعتبات عشوائياً ضمن المدى، ويُعاد مجموع الأوزان إلى 1، ثم تُحسب الملاءمة من جديد.',src:'سكربت Python داخل ArcGIS Pro'},
+m72:{v:'72%',t:'الأراضي الثابتة',ty:'calc',how:'نسبة الأراضي عالية الملاءمة التي احتفظت بتصنيفها في 450 تكراراً أو أكثر من أصل 500.',eq:'500 × 90% = 450',lim:'يعني ذلك أن 28% من هذه الأراضي أكثر تأثراً باختيار الأوزان والعتبات، وتحتاج دراسة تفصيلية.',st:{suit:1,study:1,stream:0},f:3,cam:OV},
+mj:{v:'0.833',t:'متوسط التطابق (جاكارد)',ty:'calc',how:'في كل تكرار تُقسم المساحة المشتركة بين النتيجتين على مجموع مساحتهما دون تكرار، ثم يُؤخذ متوسط التكرارات الـ500.',eq:'J = |A ∩ B| ÷ |A ∪ B|',rows:[['لا تطابق','0'],['نتيجة الدراسة','0.833'],['تطابق تام','1']]}
 };
-const SKIES=[['#06111c','#0f2a42'],['#2b3a4a','#8597a6'],['#9fb3c4','#e4e7e6'],['#4e5d6c','#9aa7b2'],['#0b1826','#1c3953'],['#cfd6dc','#f4f3ef']];
+// the method behind each section: data, tools, steps, limits
+const HOW={
+area:['منطقة الدراسة والبيانات','نموذج الارتفاع الرقمي SRTM بدقة 30 م، وحدود الأحياء من OpenStreetMap.','Project، Dissolve في ArcGIS Pro.',['توحيد جميع الطبقات على نظام الإحداثيات WGS 1984 UTM 37N.','دمج حدود الأحياء الثمانية في منطقة دراسة واحدة.','تحديد الأحواض التي تصرّف مياهها إليها.'],'الحدود مفتوحة المصدر، ولم تتوفر المخططات البلدية المعتمدة.',['aoi','bas22','bas427']],
+rain:['المطر التصميمي','قيم المطر اليومي الأقصى من دراسة منشورة عن مكة المكرمة.','لم تُستخدم أداة، فالقيم منقولة من المصدر.',['اختيار ثلاث فترات تكرار: 25 و50 و100 سنة.','نقل عمق المطر لكل فترة من الجدول 1 في الدراسة.'],'السجل المطري في المصدر 13 سنة، وهو قصير لتقدير فترة 100 سنة.',['r129','p1']],
+rock:['الخصائص السطحية','الغطاء الأرضي Esri Sentinel‑2، ونموذج الارتفاع SRTM.','Slope لحساب الانحدار، Reclassify لتحويل الغطاء الأرضي إلى رقم منحنى.',['حساب انحدار كل خلية بالدرجات.','إعطاء كل غطاء أرضي رقم منحنى (CN) يعبّر عن قابليته لتوليد الجريان.','افتراض مجموعة التربة C، وهي الغالبة في حوض مكة حسب الدراسة المرجعية.'],'لم تُؤخذ عينات تربة ميدانية.',['v20']],
+basins:['التحليل المورفومتري','الأحواض وشبكة التصريف المشتقة من نموذج الارتفاع.','Stream Link، Watershed، ثم سكربت Python لحساب المعاملات.',['حساب تسعة معاملات لكل حوض تصف شكله وتضاريسه وشبكته.','تحويل كل معامل إلى درجة من 1 إلى 5.','جمع الدرجات وتقسيمها إلى ثلاث فئات متساوية المدى.'],'التصنيف نسبي بين الأحواض، ولا يعبّر عن حجم الجريان.',['b10','b8']],
+streams:['استخراج شبكة التصريف','نموذج الارتفاع الرقمي SRTM بدقة 30 م.','Derive Continuous Flow، ثم Stream Order.',['حساب الاتجاه الذي يتحرك إليه الماء من كل خلية.','حساب عدد الخلايا التي تصرّف إلى كل خلية.','عدّ الخلية مجرى إذا بلغت مساحة تصريفها 0.45 كم².','ترتيب المجاري بطريقة ستراهلر.'],'دقة 30 م لا تُظهر القنوات والعبّارات.',['o5']],
+water:['التدرج المكاني للخطر','طبقة مؤشر خطر السيول.','عرض تفاعلي يخفض حد المؤشر تدريجياً من 5 إلى 3.5.',['ترتيب الخلايا تنازلياً حسب قيمة المؤشر.','إظهار الخلايا التي تساوي الحد أو تتجاوزه.','حساب نسبتها من منطقة الدراسة.'],'ليس محاكاة هيدروليكية، ولا يعبّر عن عمق المياه أو زمن وصولها.',['hi','brk']],
+hazard:['بناء مؤشر خطر السيول','أربعة عوامل مشتقة من نموذج الارتفاع وشبكة التصريف.','Flow Distance، Euclidean Distance، Slope، Raster Calculator.',['إعطاء كل عامل درجة من 1 (أقل خطراً) إلى 5 (أكثر خطراً).','تحديد وزن كل عامل بالتحليل الهرمي (AHP).','ضرب كل درجة في وزنها وجمع النواتج.','تصنيف الناتج إلى ثلاث فئات.'],'الأوزان وحدود الدرجات افتراضات من الباحث، واختُبر أثرها في تحليل الحساسية.',['hi','hi20','w','cr','brk']],
+radar:['التحقق بحدث مرصود','صورتا رادار Sentinel‑1 يومي 11 و23 ديسمبر 2022، بدقة 10 م.','سكربت Python لكشف التغيّر، والمقارنة في ArcGIS Pro.',['ترشيح الصورتين لتقليل التشويش.','حساب الفرق في الإشارة بين اليومين.','عدّ الأرض متشبّعة بالمياه إذا زادت إشارتها على 3 ديسيبل.','مقارنة الأرض المتشبّعة بفئات الخطر في الأراضي غير المبنية.','تكرار الحساب على فترة بلا سيل للضبط.'],'يرصد الرادار تشبّع السطح بالمياه لا عمق الغمر، والفرق بين الفئتين المتوسطة والمرتفعة محدود.',['x4','wet','auc']],
+cross:['تقاطعات الطرق والأودية','الطرق من OpenStreetMap، والأودية من الرتبة 3 فأعلى.','Intersect، Buffer، Dissolve، Near.',['استخراج نقاط تقاطع الطرق مع الأودية.','تجميع النقاط المتقاربة ضمن 50 م.','قراءة مساحة التصريف عند كل موقع.','ترتيب المواقع تنازلياً.'],'لا تتوفر بيانات عن سعة العبّارات، فالترتيب حسب مساحة التصريف لا حسب كفاية المنشأة.',['c286','c171','c180']],
+expo:['حساب العناصر المعرّضة','مباني Microsoft، وطرق OpenStreetMap، والغطاء الأرضي Sentinel‑2.','Extract Values to Points، Intersect، Tabulate Area.',['تحديد فئة الخطر عند مركز كل مبنى.','جمع أطوال الطرق داخل كل فئة.','حساب المساحة المبنية داخل كل فئة.'],'بيانات المباني لا تشمل الإنشاءات الحديثة.',['e819','e737','e125']],
+volume:['تقدير حجم الجريان','المطر التصميمي، والغطاء الأرضي، ومجموعة التربة C.','Reclassify، Raster Calculator.',['إعطاء كل غطاء أرضي رقم منحنى (CN).','حساب أقصى احتجاز للماء: S = 25400 ÷ CN − 254.','حساب عمق الجريان (Q) لكل خلية.','ضرب متوسط العمق في مساحة منطقة الدراسة.'],'الحجم إجمالي للجريان المتولد داخل المنطقة، ولا يشمل الوارد من خارجها.',['v20','v15','v11']],
+suit:['نموذج الملاءمة المكانية','مؤشر الخطر، والانحدار، والبعد عن الأودية، والغطاء الأرضي.','Con، Region Group في ArcGIS Pro.',['تحديد الأرض التي تستوفي الشروط الثلاثة معاً.','استبعاد الأراضي المبنية.','حصر القطع المتصلة التي تبلغ 5 هكتارات فأكثر.','فرزها برادار السيل والصور الفضائية، واختيار الأكبر في كل مخطط.'],'لا يشمل النموذج الملكية والخدمات ونوع التربة.',['s28','s18','d5','d250','s4']],
+trust:['تحليل الحساسية','أوزان العوامل وعتبات الملاءمة.','سكربت Python بأسلوب مونت كارلو داخل ArcGIS Pro.',['تغيير الأوزان والعتبات عشوائياً بنسبة تصل إلى 20%.','إعادة حساب الملاءمة 500 مرة.','قياس تطابق كل نتيجة مع النتيجة الأصلية.'],'لم يشمل الاختبار نوع التربة والمطر التصميمي.',['m500','m72','mj']]
+};
+const T={
+fhi:['مؤشر خطر السيول (FHI)','قيمة من 1 إلى 5 تجمع أربعة عوامل، وتزداد مع زيادة احتمال تعرّض الموقع للسيول.'],
+rp:['فترة التكرار','متوسط المدة بين مطرين بهذا العمق أو أكثر. فترة 100 سنة تعني احتمالاً قدره 1% في كل سنة.'],
+morph:['التحليل المورفومتري','قياس شكل الحوض وتضاريسه وشبكة تصريفه بأرقام قابلة للمقارنة.'],
+sub:['الحوض الفرعي','مساحة من الأرض ينتهي ماؤها كله إلى مخرج واحد.'],
+str:['رتبة ستراهلر','ترقيم للمجاري يبدأ بالرتبة 1 للروافد الأولى، ويزداد عند التقاء مجريين من الرتبة نفسها.'],
+ahp:['التحليل الهرمي (AHP)','طريقة لتحديد أهمية العوامل بمقارنة كل عاملين معاً، ثم حساب وزن لكل عامل.'],
+catch:['مساحة التصريف','مساحة الأراضي التي ينتهي جريانها إلى نقطة معينة.'],
+run:['الجريان السطحي','ماء المطر الذي يتحرك فوق الأرض بعد أن تعجز التربة عن امتصاصه.'],
+inf:['الترشيح','تسرّب الماء من سطح الأرض إلى داخل التربة.'],
+sar:['الرادار الفضائي','يرسل موجات ويقيس المرتد منها، فيعمل ليلاً ومن خلال السحب. وتتغير إشارته برطوبة التربة.'],
+exp:['التعرّض','وجود مبانٍ أو طرق أو منشآت داخل نطاق الخطر.'],
+mc:['مونت كارلو','تكرار الحساب مرات كثيرة بمدخلات عشوائية لقياس ثبات النتيجة.'],
+ha:['الهكتار','وحدة مساحة تساوي 10,000 م²، والكيلومتر المربع 100 هكتار.']
+};
+
+// ---------- keyframes: camera [px,py,pz, tx,ty,tz] + states
+const S0={off:0,rad:0,show:1,sky:2,cloud:0,study:0,roads:0,roadsHigh:0,basins:0,bld:0,cx:0,sites:0,rain:0,haz:0,suit:0,stream:0,aoi:0,dim:0,lab:{}};
+const K={
+ night:{cam:[0,30,8,0,0,-2],cloud:.55,sky:0,show:0},
+ title:{cam:[-7.4,3.1,6.6,1.2,0,-2.2],cloud:.05,sky:5,stream:1},
+ method:{cam:[0,16,11.5,0,0,0],stream:.8,dim:.75,sky:4},
+ area:{cam:[0,13.5,11.5,0,0,-.4],stream:1,study:1,aoi:.8,lab:{dist:1}},
+ rain:{cam:[3.6,3.4,6.4,-.4,0,-.4],stream:1,rain:1,sky:3},
+ rock:{cam:[10.2,1.75,5.6,4.4,.1,-.6],stream:1,rain:.75,sky:3},
+ basins:{cam:[0,17,11.5,0,0,-.3],stream:.7,basins:1,lab:{b8:1}},
+ pulseT:{cam:[7,4.6,6.4,1.4,0,-1],stream:1,sky:5},
+ streams:{cam:[0,0,0,0,0,0],fly:1,stream:1,sky:2},
+ water:{cam:[.9,1.75,3.0,-1.4,0,-.4],stream:1,sky:3},
+ hazard:{cam:[0,13.5,10.2,-.3,0,-.4],haz:1,study:1,aoi:.7},
+ radar:{cam:[0,14.5,8.4,0,0,.2],rad:1,study:1,sky:4},
+ roadT:{cam:[2,5.4,6.2,-.3,0,-.4],stream:1,roads:.6,sky:5},
+ cross:{cam:[1.5,2.3,3.7,-.35,0,-.35],stream:1,roads:.8,cx:1,lab:{cross:1}},
+ expo:{cam:[-6.2,4.7,2.0,-9.0,0,-3.9],stream:0,bld:1,roadsHigh:.75,haz:.3,sky:2},
+ volume:{cam:[1.5,6.6,8.2,-.8,0,-.4],stream:1,rain:.35,sky:3},
+ buildT:{cam:[-3,6.8,8.4,-3,0,-1],stream:1,sky:5},
+ suit:{cam:[-3.6,10.8,8.4,-2.7,0,-2],stream:.8,suit:1,sites:1,study:1,aoi:.7,lab:{sites:1}},
+ trust:{cam:[-6.6,4.3,4.0,-7.2,0,-1.5],stream:.8,suit:1,sites:1,sky:5,lab:{sites:1}},
+ recs:{cam:[0,16,11.5,0,0,0],stream:.8,dim:.6,sky:4},
+ end:{cam:[-7.4,4.2,7.6,1.2,0,-2.2],cloud:0,sky:4,stream:1,dim:.55}
+};
+// one flood, one day: night, clear morning, rain, clearing, golden hour, dusk   [zenith, horizon, light on the ground]
+const SKIES=[['#06111c','#0f2a42','#8fa6c4'],['#5f7890','#c4cdd2','#dfe6ec'],['#6d9cc6','#dbe3e4','#ffffff'],['#59666f','#a7b0b3','#b4c0cb'],['#1d3450','#7d7f88','#9fb0cc'],['#7f9fbd','#edd5b3','#fff0d6']];
+{ // narrow screens: the method opens on tap. wide screens: always open. follows live resizing
+ const nq=matchMedia('(max-width:700px)'),ds=[];
+ document.querySelectorAll('p.note').forEach(n=>{
+  if(['area','streams','water','radar'].includes(n.closest('section').dataset.k))return;
+  const d=document.createElement('details');d.className='note';const q=document.createElement('summary');q.textContent='المنهجية والمصدر';d.append(q,...n.childNodes);n.replaceWith(d);ds.push(d);});
+ const f=()=>ds.forEach(d=>d.open=!nq.matches);f();nq.addEventListener('change',f);}
 const secs=[...document.querySelectorAll('section')];
-const keys=secs.map(s=>({...S0,...K[s.dataset.k],lab:{...(K[s.dataset.k]?.lab||{})}}));
-const NAMES={night:'البداية',title:'العنوان',area:'منطقة الدراسة',rain:'المطر',rock:'الجبال',basins:'الأحواض',pulseT:'نبض الوادي',streams:'شبكة الأودية',water:'ارتفاع الماء',hazard:'مؤشر الخطر',radar:'سيل 2022',roadT:'الماء والطريق',cross:'التقاطعات',expo:'المعرّضون',volume:'حجم الجريان',buildT:'أين نبني؟',suit:'الأرض الآمنة',trust:'ثبات النتيجة',recs:'التوصيات والحدود',end:'الختام'};
-const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const keys=secs.map(s=>({...S0,off:s.classList.contains('c')?0:1,...K[s.dataset.k],lab:{...(K[s.dataset.k]?.lab||{})}}));
+const NAMES={night:'المقدمة',title:'العنوان',area:'منطقة الدراسة',method:'المنهجية',rain:'المطر التصميمي',rock:'الخصائص السطحية',basins:'التحليل المورفومتري',pulseT:'التحليل الهيدرولوجي',streams:'شبكة التصريف',water:'تدرج الخطر',hazard:'مؤشر الخطر',radar:'التحقق',roadT:'تقييم التعرّض',cross:'التقاطعات',expo:'العناصر المعرّضة',volume:'حجم الجريان',buildT:'الملاءمة',suit:'نموذج الملاءمة',trust:'تحليل الحساسية',recs:'التوصيات والمحددات',end:'الخلاصة'};
+let still=false;try{still=localStorage.getItem('still')==='1';}catch(e){}
+const mb=$('#motion'),setM=()=>{mb.textContent=still?'تشغيل الحركة':'إيقاف الحركة';mb.setAttribute('aria-pressed',still);document.documentElement.classList.toggle('still',still);};
+mb.onclick=()=>{still=!still;try{localStorage.setItem('still',still?'1':'0');}catch(e){}setM();};setM();
 const prog=$('#prog');
 secs.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',NAMES[x.dataset.k]);
  b.innerHTML='<i></i><span></span>';b.lastChild.textContent=NAMES[x.dataset.k];
@@ -505,66 +864,334 @@ secs.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.
 
 const lerp=(a,b,t)=>a+(b-a)*t, ss=t=>t*t*(3-2*t);
 let cur=null,mid=[];
-let vw=0,vh=0,dpr=Math.min(devicePixelRatio,1.75);
-const measure=()=>{mid=secs.map(s=>s.offsetTop+s.offsetHeight/2-innerHeight/2);};
+let tall=false,vw=0,vh=0,dpr=Math.min(devicePixelRatio,LITE?1.5:1.75);renderer.setPixelRatio(dpr);
+const measure=()=>{window.__sw?.();mid=secs.map(s=>s.offsetTop+s.offsetHeight/2-innerHeight/2);};
 function resize(){measure();
  // a phone's address bar only changes the height: don't resize the scene mid-scroll
  const h=canvas.clientHeight,w=canvas.clientWidth;if(w===vw&&h===vh)return;vw=w;vh=h;
- renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-addEventListener('resize',resize);resize();
+ renderer.setSize(w,h,false);camera.aspect=w/h;tall=w<=700&&h>w;camera.fov=tall?58:45;camera.updateProjectionMatrix();window.__xr?.();}
+addEventListener('resize',resize);resize();window.__xr=()=>{if(XP.cam){XP.cam.fov=camera.fov;XP.cam.aspect=vw/vh;XP.cam.updateProjectionMatrix();}};
 new ResizeObserver(measure).observe($('#story')); // web fonts change section heights
 
+// flight down the main wadi, along the channel traced from the flow-direction grid
+const PATH=vec.path,SEC=k=>secs.find(s=>s.dataset.k===k),frac=(el,y)=>(y+innerHeight/2-el.offsetTop)/el.offsetHeight;
+const at=u=>{u=Math.max(0,Math.min(PATH.length-1.001,u));const i=u|0,f=u-i;return [lerp(PATH[i][0],PATH[i+1][0],f),lerp(PATH[i][1],PATH[i+1][1],f)];};
+const fSec=SEC('streams'),rSec=SEC('radar'),eSec=SEC('expo');
+function flyCam(y){const p=Math.max(0,Math.min(1,frac(fSec,y))),u=9+p*70,b=at(u-9),t=at(u+11),bx=b[0]+(b[0]-t[0])*.12,bz=b[1]+(b[1]-t[1])*.12;
+ return [bx,heightKm(bx,bz)+1.02,bz,t[0],heightKm(t[0],t[1]),t[1]];}
+const camOf=(k,y)=>k.fly?flyCam(y):k.cam;
 function stateAt(y){
  let i=0;while(i<mid.length-1&&y>mid[i+1])i++;
  const a=keys[i],b=keys[Math.min(i+1,keys.length-1)];
  let t=b===a?0:(y-mid[i])/(mid[i+1]-mid[i]);t=Math.max(0,Math.min(1,t));
  // hold near section centre, move between
- const tt=RM.matches?(t<0.5?0:1):ss(Math.max(0,Math.min(1,(t-0.25)/0.5)));
+ const tt=still?(t<0.5?0:1):ss(Math.max(0,Math.min(1,(t-0.25)/0.5)));
  const o={i,t,tt,a,b};
- for(const k of ['wet','cdark','show','cloud','study','roads','roadsHigh','basins','bld','cx','sites','rain','haz','suit','stream','aoi','dim'])o[k]=lerp(a[k],b[k],tt);
- o.cam=a.cam.map((v,j)=>lerp(v,b.cam[j],tt));
+ for(const k of KS)o[k]=lerp(a[k],b[k],tt);
+ const ca=camOf(a,y),cb=camOf(b,y);o.cam=ca.map((v,j)=>lerp(v,cb[j],tt));
  o.skyA=a.sky;o.skyB=b.sky;o.lab=tt<0.5?a.lab:b.lab;
  return o;
 }
+// ---------- panel, terms, presentation, map furniture
+let swM=null;
+const HL={on:false,st:null,lab:null,f:0,cam:null};
+const setHL=n=>{HL.on=!!(n&&n.st);HL.st=n?.st||null;HL.lab=n?.lab||null;HL.cam=n?.cam||null;if(n?.f)HL.f=n.f;HL.foc=n?.f?1:0;};
+const panel=$('#panel'),pBody=$('#pBody'),howB=$('#how');let pMode=null,pFrom=null,secKey='night';
+const badge=ty=>`<span class="ty ${ty}">${TY[ty]}</span>`;
+const paint=h=>{pBody.innerHTML=h.replace(/(\d[\d.,]*%)(?![^<]*>)/g,'<bdi dir="ltr">$1</bdi>');pBody.scrollTop=0;};
+function openPanel(){if(panel.hidden){panel.hidden=false;panel.getBoundingClientRect();}panel.classList.add('in');document.documentElement.classList.add('po');howB.setAttribute('aria-expanded','true');}
+function closePanel(){if(!pMode)return;pMode=null;setHL(null);panel.classList.remove('in');document.documentElement.classList.remove('po');howB.setAttribute('aria-expanded','false');
+ setTimeout(()=>{if(!pMode)panel.hidden=true;},260);if(pFrom?.isConnected&&panel.contains(document.activeElement))pFrom.focus({preventScroll:true});}
+function showNum(id,back){const n=N[id];if(!n)return;pMode='n:'+id;setHL(n);
+ paint(`${back?'<button type="button" class="bk" data-how="1">كيف حسبناها؟</button>':''}<h3 tabindex="-1">${n.t}</h3><p class="pv">${n.v}</p>${badge(n.ty)}
+ ${n.rows?`<dl>${n.rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`:''}${n.eq?`<p class="eq">${n.eq}</p>`:''}
+ <p>${n.how}</p>${n.src?`<p class="ps"><b>المصدر:</b> ${n.src}</p>`:''}${n.lim?`<p class="ps"><b>ملاحظة:</b> ${n.lim}</p>`:''}
+ ${n.st?'<p class="pm">مبيّن على الخريطة الآن.</p>':''}`);
+ openPanel();pBody.querySelector('h3').focus({preventScroll:true});}
+function showHow(k=secKey,foc=true){const h=HOW[k];if(!h)return;pMode='h';setHL(null);
+ paint(`<h3 tabindex="-1">${h[0]}</h3><h4>البيانات</h4><p>${h[1]}</p><h4>الأدوات</h4><p>${h[2]}</p><h4>الخطوات</h4><ol>${h[3].map(x=>`<li>${x}</li>`).join('')}</ol><h4>حدود النتيجة</h4><p>${h[4]}</p>
+ <h4>أرقام هذا القسم</h4><ul class="nl">${h[5].map(i=>`<li><button type="button" data-n="${i}" data-back="1"><span>${N[i].t}</span><b>${N[i].v}</b></button></li>`).join('')}</ul>`);
+ openPanel();if(foc)pBody.querySelector('h3').focus({preventScroll:true});}
+howB.onclick=()=>{pFrom=howB;pMode==='h'?closePanel():showHow();};
+$('#pX').onclick=closePanel;
+// terms: the browser's own popover closes on outside tap and Esc
+const term=$('#term');
+function showTerm(b){const t=T[b.dataset.t];term.innerHTML=`<b>${t[0]}</b>${t[1]}`;try{term.showPopover();}catch(e){}
+ const r=b.getBoundingClientRect(),w=term.offsetWidth,h=term.offsetHeight;
+ term.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2))+'px';term.style.top=(r.top-h-10>8?r.top-h-10:r.bottom+10)+'px';}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.n){if(!panel.contains(b))pFrom=b;showNum(b.dataset.n,!!b.dataset.back);}
+ else if(b.dataset.how)showHow();else if(b.dataset.t)showTerm(b);});
+addEventListener('scroll',()=>{if(term.matches(':popover-open'))term.hidePopover();},{passive:true});
+// a new section: the open method panel follows it, a number panel belongs to its own section
+let navT=0;
+function onNav(k){secKey=k;swM=null;root.classList.toggle('sc',SEC(k).classList.contains('c'));navT=0;const has=!!HOW[k];howB.classList.toggle('off',!has);howB.tabIndex=has?0:-1;
+ if(pMode==='h')has?showHow(k,false):closePanel();else if(pMode)closePanel();if(pres)count();}
+
+// presentation: same keys as PowerPoint and any clicker
+let pres=false,pi=0;const root=document.documentElement,presB=$('#pres');
+const stops=[];secs.forEach((s,i)=>{if(s.classList.contains('fly'))s.querySelectorAll('.card').forEach((c,j)=>stops.push({i,y:()=>{const r=c.getBoundingClientRect();return r.top+scrollY+r.height/2-innerHeight/2;},d:j?9:2}));else stops.push({i,y:()=>mid[i],d:1.6});});
+const count=()=>{$('#pc').textContent=(pi+1)+' / '+stops.length;};
+function go(j,jump){j=Math.max(0,Math.min(stops.length-1,j));const adj=Math.abs(j-pi)===1;const fwd=j>pi;pi=j;count();const y=stops[j].y();
+ if(window.lenis)lenis.scrollTo(y,still||jump||!adj?{immediate:true,force:true}:{duration:fwd?stops[j].d:1.6,easing:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,force:true});else scrollTo(0,y);}
+const nearest=()=>{let b=0,d=1e9;stops.forEach((s,j)=>{const v=Math.abs(s.y()-scrollY);if(v<d){d=v;b=j;}});return b;};
+function setPres(v){if(pres===v)return;const at=nearest();pres=v;root.classList.toggle('pres',v);presB.textContent=v?'إنهاء العرض':'وضع العرض';
+ if(v)root.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ setTimeout(()=>{measure();pi=at;go(at,true);},v?350:200);}
+presB.onclick=()=>{setPres(!pres);presB.blur();};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&pres)setPres(false);});
+$('#pn').onclick=()=>go(pi+1);$('#pb').onclick=()=>go(pi-1);
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'){if(term.matches(':popover-open'))return;if(pMode)closePanel();else if(XP.on)explore(false);else if(pres)setPres(false);return;}
+ if((e.key==='f'||e.key==='F'||e.code==='KeyF')&&!pres&&!XP.on){setPres(true);return;}
+ if(XP.on){if(['PageDown','PageUp'].includes(e.key)){e.preventDefault();explore(false);}return;}
+ if(!pres)return;if(e.target.dataset?.w!==undefined&&e.key.startsWith('Arrow'))return;const act=e.target.closest?.('button');
+ if([' ','Enter'].includes(e.key)&&act)return;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(pi+1);}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(pi-1);}
+ else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(stops.length-1);}});
+let wt0=0;addEventListener('wheel',()=>{if(pres){clearTimeout(wt0);wt0=setTimeout(()=>{pi=nearest();count();},700);}},{passive:true});
+// scenes that run with the scroll play by themselves while presenting
+const auto=(k,a,b,sec)=>pres&&secKey===k?a+(b-a)*(still?1:ss(Math.max(0,Math.min(1,(navT-1.4)/sec)))):null;
+
+// long profile of the main wadi, following the camera
+const prof=$('#prof');const PZ=PATH.map(p=>heightKm(p[0],p[1])/EX*1000+Z0),PD=[0];for(let i=1;i<PATH.length;i++)PD[i]=PD[i-1]+Math.hypot(PATH[i][0]-PATH[i-1][0],PATH[i][1]-PATH[i-1][1]);
+const zmn=Math.min(...PZ),zmx=Math.max(...PZ),pX=d=>400-d/PD[PD.length-1]*400,pY=z=>78-(z-zmn)/(zmx-zmn)*66;
+{const pts=PZ.map((z,i)=>pX(PD[i]).toFixed(1)+' '+pY(z).toFixed(1)).join('L');
+ prof.innerHTML=`<p>قطاع طولي للوادي الرئيسي <b id="pz" dir="rtl"></b></p><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts}L0 84L400 84Z" fill="#56b8f033"/><path d="M${pts}" fill="none" stroke="#9fd6f7" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><i id="pdot"></i><div><span>شرق، ${Math.round(PZ[0])} م</span><span>${PD[PD.length-1].toFixed(1)} كم</span><span>غرب، ${Math.round(PZ[PZ.length-1])} م</span></div>`;}
+const pdot=$('#pdot'),pz=$('#pz'),psvg=prof.querySelector('svg');let pOn=false,pLast='';
+function profile(y,k){const p=frac(fSec,y),on=k==='streams'&&p>.3&&p<1;if(on!==pOn){pOn=on;prof.classList.toggle('on',on);}
+ if(!on)return;const u=Math.max(0,Math.min(PATH.length-1.001,9+Math.max(0,Math.min(1,p))*70)),i=u|0,f=u-i,z=lerp(PZ[i],PZ[i+1],f),d=lerp(PD[i],PD[i+1],f);
+ pdot.style.transform=`translate(${(pX(d)/400*psvg.clientWidth).toFixed(1)}px,${(pY(z)/84*psvg.clientHeight).toFixed(1)}px)`;
+ const t=Math.round(z)+' م';if(t!==pLast)pz.textContent=pLast=t;}
+const needle=$('#needle'),mnote=$('#mnote'),foot=$('#mapline');let mOn=null,mTxt='';
+function furniture(o){const on=o.show>.5;if(on!==mOn){mOn=on;foot.classList.toggle('on',on);}
+ if(!on)return;const a=Math.atan2(camT.x-camP.x,-(camT.z-camP.z))*180/Math.PI;needle.style.transform=`rotate(${(-a).toFixed(1)}deg)`;
+ const t=(o.stream>.3||o.rain>.3?'الماء والمطر تمثيل توضيحي · ':'')+'المبالغة الرأسية 1.8 · الصورة: Esri World Imagery';if(t!==mTxt)mnote.textContent=mTxt=t;}
+
+// ---------- cell data: the study's own grids, so every live number is a real recount
+const fix2=x=>x.toFixed(2),W0=[.467,.277,.160,.095].map(v=>v/.999),FN=['الارتفاع فوق أقرب مجرى','مساحة التصريف','البعد عن الأودية الرئيسية','الانحدار'];
+let C=null,cellsP=null;
+const cells=()=>cellsP??=loadImg('cell.png').then(im=>{
+ const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+ const p=x.getImageData(0,0,c.width,c.height).data,n=GW*GH,o={ha:new Uint8Array(n),ds:new Uint8Array(n),fl:new Uint8Array(n),dir:new Uint8Array(n),sl:new Uint8Array(n),hand:new Uint16Array(n),dist:new Uint16Array(n)};
+ for(let i=0,a=0,b=n*4,d=n*8;i<n;i++,a+=4,b+=4,d+=4){o.ha[i]=p[a];o.ds[i]=p[a+1];o.fl[i]=p[a+2];o.dir[i]=p[b];o.sl[i]=p[b+1];o.hand[i]=p[b+2]+p[d]*256;o.dist[i]=p[d+1]+p[d+2]*256;}
+ // cells grouped by their four scores: at most 1,296 groups, so a recount is instant
+ o.all=new Uint32Array(1296);o.el=new Uint32Array(1296);o.n=0;
+ for(let i=0;i<n;i++)if(o.fl[i]&1){const k=o.ha[i]*36+o.ds[i];o.all[k]++;o.n++;if(o.fl[i]&4)o.el[k]++;}
+ // the same light smoothing the study layer has on this map
+ const f=new Float32Array(n),g=new Float32Array(n),t=new Uint8Array(n*4),A=.1664,M=.6672;
+ for(let q=0;q<4;q++){for(let i=0;i<n;i++){const v=q<2?o.ha[i]:o.ds[i];f[i]=o.fl[i]&1?(q%2?v%6:v/6|0):1;}
+  for(let r=0;r<GH;r++)for(let c=0,i=r*GW;c<GW;c++,i++)g[i]=f[i]*M+(f[c?i-1:i]+f[c<GW-1?i+1:i])*A;
+  for(let i=0;i<n;i++)t[i*4+q]=(g[i]*M+(g[i>=GW?i-GW:i]+g[i<n-GW?i+GW:i])*A)*51;}
+ const tx=new THREE.DataTexture(t,GW,GH);tx.magFilter=tx.minFilter=THREE.LinearFilter;tx.needsUpdate=true;U.uFac.value=tx;
+ return C=o;});
+const scoresOf=k=>[k/216|0,(k/36|0)%6,(k/6|0)%6,k%6],fhiOf=(s,w)=>s[0]*w[0]+s[1]*w[1]+s[2]*w[2]+s[3]*w[3],clsOf=v=>v>=3.5-1e-9?3:v>=2.5-1e-9?2:1;
+function recount(w){const r={c:[0,0,0,0],same:0,suit:0};for(let k=0;k<1296;k++){const m=C.all[k];if(!m)continue;const s=scoresOf(k),a=clsOf(fhiOf(s,w));r.c[a]+=m;if(a===clsOf(fhiOf(s,W0)))r.same+=m;if(a===1)r.suit+=C.el[k];}return r;}
+
+// ---------- live weights
+let WT=[...W0];
+const nf=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+async function showWeights(){pMode='w';setHL({st:{haz:1,study:1,stream:0,aoi:.75,sky:2},cam:OV});WT=[...W0];
+ paint(`<h3 tabindex="-1">تجربة الأوزان</h3><p>غيّر وزن أي عامل، ويُعاد حساب المؤشر على جميع الخلايا مباشرة. يتوزع الباقي على العوامل الأخرى ليبقى المجموع 100%.</p>
+ <div class="ws">${FN.map((f,i)=>`<label><span>${f}</span><output id="wo${i}"></output><input type="range" min="0" max="90" step="0.5" data-w="${i}"></label>`).join('')}</div>
+ <div class="wr" aria-live="polite"><p><span>الخطر المرتفع</span><b id="wh"></b><i id="whd"></i></p><p><span>الأراضي عالية الملاءمة</span><b id="ws"></b><i id="wsd"></i></p><p><span>خلايا بقيت في فئتها</span><b id="wk"></b><i></i></p></div>
+ <div class="wb"><button type="button" data-set="0">أوزان الدراسة</button><button type="button" data-set="1">أوزان متساوية</button></div>
+ <p class="ps">الأوزان المعتمدة في الدراسة حُددت بالتحليل الهرمي (AHP)، وهذه التجربة لا تغيّر نتائجها.</p>`);
+ openPanel();pBody.querySelector('h3').focus({preventScroll:true});await cells();if(pMode==='w')drawW();}
+function drawW(){const b=recount(W0),r=recount(WT),ha=x=>x*.09,hp=r.c[3]/C.n*100,h0=b.c[3]/C.n*100,sg=(v,d,u)=>Math.abs(v)<(d?.049:.5)?'مطابق للدراسة':(v>0?'أعلى من الدراسة بـ':'أقل من الدراسة بـ')+nf(Math.abs(v),d)+u;
+ WT.forEach((w,i)=>{const s=pBody.querySelector(`[data-w="${i}"]`);if(!s)return;if(document.activeElement!==s||Math.abs(s.value-w*100)>.6)s.value=w*100;s.style.setProperty('--p',(w*100/90*100).toFixed(1)+'%');s.setAttribute('aria-valuetext',nf(w*100,1)+'%');$('#wo'+i).textContent=nf(w*100,1)+'%';});
+ $('#wh').textContent=nf(hp,1)+'%';$('#whd').textContent=sg(+hp.toFixed(1)-+h0.toFixed(1),1,' نقطة مئوية');$('#ws').textContent=nf(ha(r.suit))+' هكتار';$('#wsd').textContent=sg(ha(r.suit-b.suit),0,' هكتار');$('#wk').textContent=nf(r.same/C.n*100,1)+'%';
+ U.uW.value.set(...WT);}
+pBody.addEventListener('input',e=>{const i=e.target.dataset?.w;if(i===undefined||!C)return;const v=e.target.value/100,rest=WT.reduce((s,w,j)=>j==i?s:s+w,0);
+ WT=WT.map((w,j)=>j==i?v:rest>1e-6?w/rest*(1-v):(1-v)/3);drawW();});
+pBody.addEventListener('pointerup',e=>{if(e.target.dataset?.w!==undefined)e.target.blur();});
+pBody.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b&&C){WT=b.dataset.set==='1'?[.25,.25,.25,.25]:[...W0];drawW();}});
+
+// ---------- explore: free camera, tap any place and ask it why
+const XP={on:false,t:0,ctl:null,cam:null,layer:'haz',sel:false};
+const LAY={haz:['الخطر',{haz:1,stream:.9,aoi:.6}],suit:['الملاءمة',{suit:1,sites:1,stream:.9,aoi:.6}],basins:['الأحواض',{basins:1,stream:.9}],none:['صورة فضائية',{stream:.9,roads:.9}]};
+const LEG={haz:[['#d8432f','مرتفع'],['#e9a43c','متوسط']],suit:[['#5fbf5a','ملاءمة عالية'],['#e6d28c','ملاءمة مشروطة']],basins:[['#c8483b','عالية'],['#e2a64a','متوسطة'],['#9fb5a0','منخفضة']],none:[]};
+const xbar=$('#xbar');xbar.innerHTML=`<div class="seg" role="group" aria-label="الطبقة">${Object.keys(LAY).map(k=>`<button type="button" data-lay="${k}">${LAY[k][0]}</button>`).join('')}</div><div class="seg"><button type="button" data-v="top">من الأعلى</button><button type="button" data-v="tilt">منظور مائل</button></div><button type="button" id="xout">رجوع للعرض</button>`;
+const xhint=$('#xhint');
+function xLayer(k){XP.layer=k;xbar.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay===k));
+ xhint.innerHTML=(LEG[k].length?`<span class="leg">${LEG[k].map(l=>`<span style="--c:${l[0]}">${l[1]}</span>`).join('')}</span>`:'')+`<span>${LITE?'اضغط أي مكان لتعرف درجة خطره وسببها':'اضغط أي مكان لتعرف درجة خطره وسببها. اسحب للتحريك، وبالزر الأيمن للتدوير، والعجلة للتقريب'}</span>`;}
+function xView(v){const t=XP.ctl.target,d=v==='top'?17:11;XP.cam.position.set(t.x,t.y+(v==='top'?d:d*.62),t.z+(v==='top'?.02:d*.78));XP.ctl.update();XP.t=0;}
+const orbit=()=>import('three/addons/controls/OrbitControls.js');let xBusy=false;
+async function explore(on){if(on===XP.on||xBusy)return;
+ if(on){if(pMode)closePanel();xBusy=true;expB.textContent='جارٍ الفتح…';let OrbitControls;try{({OrbitControls}=await orbit());}finally{xBusy=false;expB.textContent='استكشاف الخريطة';}
+  if(!XP.ctl){XP.cam=new THREE.PerspectiveCamera(camera.fov,vw/vh,.05,200);const c=XP.ctl=new OrbitControls(XP.cam,canvas);
+   Object.assign(c,{enableDamping:true,dampingFactor:.09,screenSpacePanning:false,minDistance:1.1,maxDistance:tall?34:21,maxPolarAngle:1.3,zoomSpeed:.8,rotateSpeed:.6});
+   c.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};c.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};}
+  XP.cam.fov=camera.fov;XP.cam.aspect=vw/vh;XP.cam.updateProjectionMatrix();XP.ctl.target.set(0,.1,0);XP.cam.position.set(0,tall?19:12,tall?15:9.5);XP.ctl.enabled=true;canvas.style.touchAction='none';XP.ctl.update();
+  XP.on=true;XP.t=0;xLayer(XP.layer);root.classList.add('xp');window.lenis?.stop();cells();$('#xout').focus({preventScroll:true});
+ }else{XP.on=false;if(pMode==='x')closePanel();clearSel();XP.ctl.enabled=false;canvas.style.touchAction='';root.classList.remove('xp');window.lenis?.start();expB.focus({preventScroll:true});expB.blur();}}
+const expB=$('#expB');expB.onclick=()=>explore(true).catch(e=>{console.error(e);xhint.textContent='';});$('#xout').onclick=()=>explore(false);
+xbar.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.lay)xLayer(b.dataset.lay);else if(b?.dataset.v)xView(b.dataset.v);});
+function xCam(dt){const c=XP.ctl,t=c.target,p=XP.cam.position;c.update();
+ let nx=Math.max(-12.5,Math.min(12.5,t.x)),nz=Math.max(-8.6,Math.min(8.6,t.z)),ny=t.y+(heightKm(nx,nz)-t.y)*Math.min(1,dt*4);
+ p.x+=nx-t.x;p.z+=nz-t.z;p.y+=ny-t.y;t.set(nx,ny,nz);
+ const g=heightKm(p.x,p.z)+.12;if(p.y<g)p.y=g;
+ XP.t+=dt;const k=still?1:Math.min(1,.07+Math.pow(XP.t/1.3,3));camP.lerp(p,k);camT.lerp(t,k);}
+// screen point to ground: march along the ray until it passes below the terrain
+const rv=new THREE.Vector3();
+function pick(cx,cy){const b=canvas.getBoundingClientRect();rv.set((cx-b.left)/b.width*2-1,1-(cy-b.top)/b.height*2,.5).unproject(camera).sub(camera.position).normalize();
+ const o=camera.position;if(rv.y>-.01)return null;let t=Math.max(0,(o.y-.75)/-rv.y),st=.025;for(let i=0;i<1400;i++){const x=o.x+rv.x*t,z=o.z+rv.z*t;if(o.y+rv.y*t<=heightKm(x,z)){let a=t-st,q=t;for(let j=0;j<8;j++){const m=(a+q)/2;o.y+rv.y*m<=heightKm(o.x+rv.x*m,o.z+rv.z*m)?q=m:a=m;}
+   const X=o.x+rv.x*q,Z=o.z+rv.z*q;return Math.abs(X)<W/2&&Math.abs(Z)<H/2?[X,Z]:null;}t+=st;}return null;}
+const DX=[0,1,GW+1,GW,GW-1,-1,-GW-1,-GW,-GW+1],DL=[0,30,42.43,30,42.43,30,42.43,30,42.43];
+// everything that drains to a cell, and the longest way water travels to reach it
+let seen=null,stk=null,far=null;
+function upstream(c0){const n=GW*GH;seen??=new Uint8Array(n);stk??=new Int32Array(n);far??=new Float32Array(n);seen.fill(0);let h=0,e=0,best=c0;stk[e++]=c0;seen[c0]=1;far[c0]=0;
+ while(h<e){const c=stk[h++],x=c%GW;if(far[c]>far[best])best=c;for(let k=1;k<9;k++){const m=c-DX[k];if(m<0||m>=n||seen[m]||C.dir[m]!==k||Math.abs(m%GW-x)>1)continue;seen[m]=1;far[m]=far[c]+DL[k];stk[e++]=m;}}
+ const path=[best];while(path[path.length-1]!==c0&&path.length<n){const c=path[path.length-1];path.push(c+DX[C.dir[c]]);}
+ return {n:e-1,path,len:far[best]};}
+const mk8=new Uint8Array(GW*GH*4),mTex=new THREE.DataTexture(mk8,GW,GH);mTex.magFilter=mTex.minFilter=THREE.LinearFilter;U.uMask.value=mTex;
+addLab('',0,0,'sel','sel',.0);const selL=labels[labels.length-1];
+function clearSel(){XP.sel=false;}
+async function inspect(P){await cells();let c=Math.min(GW-1,(P[0]+W/2)/W*GW|0),r=Math.min(GH-1,(P[1]+H/2)/H*GH|0),i=r*GW+c,snap=false;
+ // a finger is wider than a channel: take the channel when one is within two cells
+ const R=camP.distanceTo(camT)>9?3:2;{const near=j=>(C.fl[j]&1)&&C.ha[j]%6===5&&(C.ha[j]/6|0)===5;if(!near(i)){let bd=99,bi=i;for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const j=i+y*GW+x,d=x*x+y*y;if(j>=0&&j<GW*GH&&near(j)&&d<bd){bd=d;bi=j;}}if(bi!==i){i=bi;snap=true;}}
+  if(near(i)){let bz=1e9,bi=i;for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){const j=i+y*GW+x;if(near(j)&&C.hand[j]===0&&zAt(j%GW,j/GW|0)<bz){bz=zAt(j%GW,j/GW|0);bi=j;}}i=bi;}}
+ c=i%GW;r=i/GW|0;const u=upstream(i),km2=u.n*.0009,inS=C.fl[i]&1;
+ for(let j=0;j<GW*GH;j++){mk8[j*4]=seen[j]?255:0;mk8[j*4+1]=0;}for(const j of u.path){mk8[j*4+1]=255;if(j%GW<GW-1)mk8[j*4+5]=255;}
+ mTex.needsUpdate=true;const X=(c+.5)/GW*W-W/2,Z=(r+.5)/GH*H-H/2;selL.v.set(X,heightKm(X,Z)+.01,Z);XP.sel=true;
+ const z=u.path.map(j=>zAt(j%GW,j/GW|0)),here=zAt(c,r),D=['','الشامية الجديد','حارة الباب الجديد','الفلق الجديد','شعب عامر الجديد','القشاشية الجديد','الهجلة الجديد','الجودرية الجديد','الصفوة'][C.fl[i]>>4];
+ let h='';
+ if(inS){const s=scoresOf(C.ha[i]*36+C.ds[i]),v=fhiOf(s,W0),k=clsOf(v),m=s.map((x,q)=>x*W0[q]),top=m.indexOf(Math.max(...m)),low=m.indexOf(Math.min(...m));
+  const val=[C.hand[i]+' م',km2<.01?'أقل من 0.01 كم²':km2<1?nf(km2,2)+' كم²':nf(km2,1)+' كم²',nf(C.dist[i]*10)+' م',nf(C.sl[i]/4,1)+'°'];
+  const el=!!(C.fl[i]&4),s5=C.sl[i]/4<=5,d2=C.dist[i]*10>250,ok=[k===1,el||(s5&&!(s5&&d2&&C.sl[i]>=19)),el||(d2&&!(s5&&d2&&C.sl[i]<19))],un=k===3||C.fl[i]&8;
+  const hi=[s[0]>=4&&'لا يرتفع عن أقرب مجرى إلا بضعة أمتار',s[1]>=4&&'تصب فيه مساحة كبيرة',s[2]>=4&&'قريب من وادٍ رئيسي',s[3]>=4&&'أرضه شبه مستوية'].filter(Boolean),
+   lo=[s[0]<=2&&'مرتفع عن أقرب مجرى',s[1]<=2&&'لا تصب فيه إلا مساحة صغيرة',s[2]<=2&&'بعيد عن الأودية الرئيسية',s[3]<=2&&'أرضه منحدرة'].filter(Boolean),J=x=>x.slice(0,3).join('، و');
+  const why=k===3?'السبب: '+J(hi)+'.':k===1?'السبب: '+J(lo)+'.':[hi.length&&'يرفع الخطر أنه '+J(hi)+'.',lo.length&&'ويخفضه أنه '+J(lo)+'.'].filter(Boolean).join(' ').replace(/^و/,'')||'درجات العوامل الأربعة هنا متوسطة.';
+  h=`<p class="xb c${k}"><b>${['','خطر منخفض','خطر متوسط','خطر مرتفع'][k]}</b><span>المؤشر <bdi dir="ltr">${fix2(v)}</bdi> من 5</span></p>
+  <p>${why}</p>
+  <table><thead><tr><th>العامل</th><th>القيمة</th><th>الدرجة</th><th>المساهمة</th></tr></thead><tbody>${FN.map((f,q)=>`<tr${q===top?' class="on"':''}><td>${f}</td><td>${val[q]}</td><td>${s[q]}</td><td>${fix2(m[q])}</td></tr>`).join('')}</tbody></table>
+  <p class="ps">المساهمة = الدرجة × الوزن، ومجموعها هو المؤشر.</p>
+  <h4>الملاءمة للتوسع</h4><p>${ok.every(Boolean)?'ملاءمة عالية، تستوفي المعايير الثلاثة'+(C.fl[i]&2?'، لكنها مبنية حالياً.':'، وهي أرض شاغرة.'):(un?'غير ملائمة':'ملاءمة مشروطة')+'. لا تستوفي: '+[['خطر منخفض'],['انحدار 5 درجات أو أقل'],['بعد يزيد على 250 م عن الأودية']].filter((_,q)=>!ok[q]).join('، ')+'.'}</p>`;}
+ else h='<p>هذا الموقع خارج منطقة الدراسة، فلا يتوفر له مؤشر خطر. المساحة أدناه محسوبة من نموذج الارتفاع.</p>';
+ const L0=u.len/1000;let pf='';
+ if(u.path.length>4){const mn=Math.min(...z),mx=Math.max(...z),N=z.length,st=Math.max(1,N/160),pt=[];for(let q=0;q<N;q+=st){const j=q|0;pt.push((400-j/(N-1)*400).toFixed(1)+' '+(80-(z[j]-mn)/(mx-mn||1)*68).toFixed(1));}pt.push('0 '+(80-(here-mn)/(mx-mn||1)*68).toFixed(1));
+  pf=`<h4>أطول مسار يصل إلى الموقع</h4><svg class="xs" viewBox="0 0 400 84" preserveAspectRatio="none" role="img" aria-label="قطاع ارتفاع المسار"><path d="M${pt.join('L')}L0 84L400 84Z" fill="#56b8f033"/><path d="M${pt.join('L')}" fill="none" stroke="#9fd6f7" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>
+  <p class="xl"><span>البداية ${Math.round(z[0])} م</span><span>الطول ${nf(L0,L0<10?1:0)} كم</span><span>الموقع ${Math.round(here)} م</span></p>`;}
+ pMode='x';paint(`<h3 tabindex="-1">${D||'موقع خارج الأحياء'}</h3>${h}<h4>ما الذي يصب هنا؟</h4><p>${km2<.01?'المساحة التي تصب هنا أقل من 0.01 كم²، فالجريان يبدأ قريباً من هذا الموقع.':`ينتهي إلى هذا الموقع جريان <b>${nf(km2,km2<10?2:1)} كم²</b> من الأراضي، وهي المظللة بالأزرق على الخريطة.`}</p>${pf}${snap?'<p class="ps">نُقل الموقع إلى أقرب مجرى رئيسي للنقطة التي اخترتها.</p>':''}<p class="ps">القيم لخلية 30 × 30 م، ولا تغني عن دراسة تفصيلية للموقع.</p>`);
+ openPanel();pBody.querySelector('h3').focus({preventScroll:true});}
+let pd=null;canvas.addEventListener('pointerdown',e=>{pd=XP.on&&e.isPrimary&&e.button===0?[e.clientX,e.clientY,performance.now()]:null;});
+canvas.addEventListener('pointerup',e=>{if(!pd||!XP.on)return;const d=Math.hypot(e.clientX-pd[0],e.clientY-pd[1]),t=performance.now()-pd[2];pd=null;if(d<6&&t<600){const P=pick(e.clientX,e.clientY);if(P)inspect(P);}});
+canvas.addEventListener('contextmenu',e=>{if(XP.on)e.preventDefault();});
+
+// ---------- radar: drag the line between the two dates
+const sw=$('#sw');let swX=.02,swD=false,swOn=false;
+function swSet(cx){const P=pick(cx,sw.getBoundingClientRect().top+22);if(P)swM=Math.max(.02,Math.min(.98,(P[0]+W/2)/W));}
+sw.addEventListener('pointerdown',e=>{swD=true;sw.setPointerCapture(e.pointerId);e.preventDefault();});
+sw.addEventListener('pointermove',e=>{if(swD)swSet(e.clientX);});
+for(const n of ['pointerup','pointercancel'])sw.addEventListener(n,()=>{swD=false;});
+sw.addEventListener('keydown',e=>{const d={ArrowLeft:-.03,ArrowRight:.03}[e.key];if(d){e.preventDefault();e.stopPropagation();swM=Math.max(.02,Math.min(.98,swX+d));}});
+const rCard=rSec.querySelector('.card');
+function radarBar(o){const on=radOK&&secKey==='radar'&&o.rad>.6&&!XP.on&&!pMode;if(on!==swOn){swOn=on;sw.classList.toggle('on',on);sw.tabIndex=on?0:-1;}
+ if(!on)return;const x=swX*W-W/2;let px=0;const py=tall?.27:.5;
+ // the line is straight on the ground, so find where it crosses this height on the screen
+ let a=-9,b=9;for(let j=0;j<18;j++){const m=(a+b)/2;tmp.set(x,.1,m).project(camera);px=(tmp.x+1)/2*vw;(1-tmp.y)/2<py?a=m:b=m;}
+ const mx=tall?vw-26:rCard.getBoundingClientRect().left-34;sw.style.transform=`translate(${Math.max(26,Math.min(mx,px)).toFixed(1)}px,${(py*vh).toFixed(1)}px) translate(-50%,-50%)`;sw.setAttribute('aria-valuenow',Math.round(swX*100));}
+
+// ---------- method map
+const MD=[
+ ['البيانات',[['dem','نموذج الارتفاع','SRTM، دقة 30 م'],['rain0','المطر التصميمي','Al‑Areeq et al. 2021'],['land','الغطاء الأرضي','Esri Sentinel‑2'],['osm','الطرق والمباني','OpenStreetMap وMicrosoft'],['sar0','صورتا الرادار','Sentinel‑1، ديسمبر 2022']]],
+ ['التحليل',[['basins','خطورة الأحواض','10 من 22 عالية'],['streams','شبكة التصريف','5 رتب'],['hazard','مؤشر خطر السيول','9.7% خطر مرتفع'],['volume','الجريان السطحي','20.1 مليون م³']]],
+ ['النتائج',[['cross','تقاطعات الطرق والأودية','171 موقعاً'],['expo','العناصر المعرّضة','819 مبنى'],['suit','ملاءمة التوسع','2,835 هكتاراً']]],
+ ['التحقق',[['radar','المقارنة بسيل 2022','4 أضعاف'],['trust','تحليل الحساسية','500 تكرار']]]];
+const ME=[['dem','streams'],['dem','basins'],['streams','basins'],['streams','hazard'],['dem','hazard'],['rain0','volume'],['land','volume'],['streams','cross'],['osm','cross'],['hazard','expo'],['osm','expo'],['land','expo'],['hazard','suit'],['land','suit'],['dem','suit'],['sar0','suit'],['sar0','radar'],['hazard','radar'],['suit','trust'],['hazard','trust']];
+const MS={dem:'ارتفاع كل خلية 30 × 30 م. منه تُشتق الأودية والأحواض والانحدار.',rain0:'أعماق مطر منشورة لمكة المكرمة لفترات 25 و50 و100 سنة. تدخل في حساب الجريان.',land:'يصنّف سطح الأرض: مبني، أو أشجار، أو أرض جرداء. يدخل في رقم المنحنى وفي استبعاد المبني.',osm:'خطوط الطرق وحدود المباني. تُقاطع مع فئات الخطر لحساب المعرّض منها.',sar0:'صورتان قبل السيل ويومه. تُستخدمان للتحقق من المؤشر، ولفرز مواقع التوسع.'};
+const mm=$('#mm'),mI=$('#mmi');
+mm.innerHTML='<svg aria-hidden="true"></svg>'+MD.map(c=>`<div><h3>${c[0]}</h3>${c[1].map(n=>`<button type="button" data-m="${n[0]}" aria-pressed="false"><b>${n[1]}</b><span>${n[2]}</span></button>`).join('')}</div>`).join('');
+const mb1=k=>mm.querySelector(`[data-m="${k}"]`),msv=mm.querySelector('svg');
+function mDraw(){const w=mm.clientWidth,h=mm.clientHeight;msv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ msv.innerHTML=ME.map(([a,b])=>{const p=mb1(a),q=mb1(b),x1=p.offsetLeft,y1=p.offsetTop+p.offsetHeight/2,x2=q.offsetLeft+q.offsetWidth,y2=q.offsetTop+q.offsetHeight/2,same=Math.abs(p.offsetLeft-q.offsetLeft)<4;
+  if(same){const up=y1>y2,ya=up?p.offsetTop:p.offsetTop+p.offsetHeight,yb=up?q.offsetTop+q.offsetHeight:q.offsetTop,xm=x1+p.offsetWidth/2;return `<path data-e="${a} ${b}" d="M${xm} ${ya}L${xm} ${yb}"/>`;}
+  const d=(x1-x2)/2;return `<path data-e="${a} ${b}" d="M${x1} ${y1}C${x1-d} ${y1} ${x2+d} ${y2} ${x2} ${y2}"/>`;}).join('');mMark(mSel);}
+let mSel=null;
+function mMark(k){const up=new Set(k?[k]:[]),dn=new Set(up);const walk=(S,n,f,t)=>ME.forEach(e=>{if(e[f]===n&&!S.has(e[t])){S.add(e[t]);walk(S,e[t],f,t);}});if(k){walk(up,k,1,0);walk(dn,k,0,1);}
+ mm.classList.toggle('has',!!k);mm.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('lit',up.has(b.dataset.m)||dn.has(b.dataset.m)));
+ msv.querySelectorAll('path').forEach(p=>{const [a,b]=p.dataset.e.split(' ');p.classList.toggle('lit',(up.has(a)&&up.has(b))||(dn.has(a)&&dn.has(b)));});}
+function mPick(k){mSel=mSel===k?null:k;mm.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mSel));mMark(mSel);
+ const h=HOW[mSel];mI.innerHTML=!mSel?'<p>اضغط أي خطوة لترى من أين جاءت وإلى أين تؤدي.</p>':h?`<p><b>${mb1(mSel).querySelector('b').textContent}.</b> ${h[3].slice(0,2).join(' ')}</p><p class="mt"><span>الأدوات: ${h[2]}</span><button type="button" data-mh="${mSel}">الخطوات كاملة</button></p>`:`<p><b>${mb1(mSel).querySelector('b').textContent}.</b> ${MS[mSel]}</p>`;}
+mm.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mPick(b.dataset.m);});
+mI.addEventListener('click',e=>{const b=e.target.closest('[data-mh]');if(b){pFrom=b;showHow(b.dataset.mh);}});
+mPick(null);new ResizeObserver(mDraw).observe(mm);document.fonts?.ready.then(mDraw);
+document.addEventListener('click',e=>{if(e.target.closest('[data-weights]')){pFrom=e.target.closest('button');showWeights();}});
+
+// ---------- the story runs down the study's longest water path: east (right) to west (left), 37.1 km, 627 m to 177 m
+const RZ=[627, 515, 428, 389, 373, 356, 325, 308, 305, 301, 296, 289, 289, 285, 283, 280, 278, 276, 273, 273, 268, 265, 265, 261, 259, 259, 256, 256, 256, 256, 256, 249, 249, 240, 238, 238, 237, 237, 236, 232, 229, 229, 225, 225, 225, 225, 225, 225, 225, 225, 222, 222, 219, 219, 218, 218, 218, 214, 209, 209, 208, 206, 206, 206, 203, 201, 199, 198, 198, 198, 198, 196, 195, 194, 192, 190, 188, 188, 188, 188, 186, 184, 183, 183, 183, 182, 180, 179, 178, 177],CH=[['المقدمة','night'],['المنطقة','area'],['المطر','rain'],['الأودية','basins'],['الخطر','water'],['التحقق','radar'],['التعرّض','roadT'],['الملاءمة','buildT'],['الخلاصة','recs']];
+const riv=$('#riv'),rI=CH.map(c=>secs.findIndex(s=>s.dataset.k===c[1]));
+{const n=RZ.length-1,pt=RZ.map((z,i)=>(1000-i/n*1000).toFixed(1)+' '+(56-(z-177)/450*52).toFixed(1)).join('L');
+ const svg=(c,d)=>`<svg class="${c}" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">${d}</svg>`;
+ riv.innerHTML=svg('rg',`<path d="M${pt}L0 60L1000 60Z"/>`)+svg('rw',`<path d="M${pt}"/>`)+`<div>${CH.map((c,i)=>`<button type="button" data-c="${i}">${c[0]}</button>`).join('')}</div>`;}
+const rw=riv.querySelector('.rw'),rB=[...riv.querySelectorAll('button')];let rCur=-1,rLast=-1;
+riv.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const y=mid[rI[b.dataset.c]];window.lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y);if(pres)setTimeout(()=>{pi=nearest();count();},80);}});
+function river(y,i,t){let c=0;const at=i+t;while(c<CH.length-1&&at>=rI[c+1]-.5)c++;const a=c?rI[c]-.5:0,b=c<CH.length-1?rI[c+1]-.5:secs.length-1,p=(c+Math.max(0,Math.min(1,(at-a)/(b-a))))/CH.length;
+ if(Math.abs(p-rLast)>.0004){rLast=p;rw.style.clipPath=`inset(-8px 0 0 ${((1-p)*100).toFixed(2)}%)`;}
+ if(c!==rCur){rB[rCur]?.removeAttribute('aria-current');rB[rCur=c].setAttribute('aria-current','true');}}
+// ---------- the map sheet: a margin beside the map for the text, full width for the method and the recommendations
+const sheet=$('#sheet'),sCards=[...document.querySelectorAll('section:not(.c) .card')],sWide=['method','recs'].map(k=>SEC(k).firstElementChild);let sNow=-1,sT=0,sheetW=0;window.__sw=()=>{sheetW=parseFloat(getComputedStyle($('#panel')).width)||0;};window.__sw();
+function sheetAt(dt){let v=0;const h=innerHeight;for(const e of sWide){const b=e.getBoundingClientRect();if(b.top<h*.9&&b.bottom>h*.14)v=2;}
+ if(!v)for(const e of sCards){const b=e.getBoundingClientRect();if(b.top<h*.96&&b.bottom>h*.05){v=1;break;}}
+ if(XP.on)v=0;if(v!==sNow){sNow=v;sT=0;sheet.className=['','col','full'][v];root.classList.toggle('sh2',v===2);}sT+=dt;return v===2&&sT>.75&&!tall&&!pMode;}
+
 const FILL=await fetch('fill.json').then(r=>r.json());
+const bar=$('#bar');
 const wSec=secs.find(s=>s.dataset.k==='water'),lvl=$('#lvl');
-function waterAt(y){const p=(y+innerHeight/2-wSec.offsetTop)/wSec.offsetHeight;
+function waterAt(y){const p=auto('water',.12,.76,8)??(y+innerHeight/2-wSec.offsetTop)/wSec.offsetHeight;
  const tgt=Math.max(0,Math.min(1,(p-0.12)/0.62))*FILL[FILL.length-1];
  let k=0;while(k<FILL.length-1&&FILL[k+1]<tgt)k++;
  const d=(FILL[k+1]??FILL[k])-FILL[k],f=d>0?Math.max(0,Math.min(1,(tgt-FILL[k])/d)):0;
  return {thr:5-(k+f)*0.05,pct:Math.round(tgt),on:p>0.02&&p<1.0?1:0};}
 const camP=new THREE.Vector3(...keys[0].cam.slice(0,3)),camT=new THREE.Vector3(...keys[0].cam.slice(3));
+const KS=Object.keys(S0).filter(k=>k!=='sky'&&k!=='lab');
 const SK=SKIES.map(c=>c.map(x=>new THREE.Color().setHex(parseInt(x.slice(1),16),THREE.LinearSRGBColorSpace)));
-const KS=['wet','cdark','show','cloud','study','roads','roadsHigh','basins','bld','cx','sites','rain','haz','suit','stream','aoi','dim'];
-const sm={},cA=new THREE.Color();let wA=0,lastPct=-1,lastNav=-1,slow=0,shown=true;
+const sm={},cA=new THREE.Color();let nextL=3,fl=0,radOK=false,wA=0,lastPct=-1,lastNav=-1,slow=0,shown=true;
 const clock=new THREE.Clock();
 const cl=[...document.querySelectorAll('#clouds img')];
 const cloudPos=[[-30,-10,1],[20,30,1.2],[-10,50,0.9],[10,-25,1.1]];
 const tmp=new THREE.Vector3(),tpos=new THREE.Vector3(),ttar=new THREE.Vector3();
 function frame(now){
  window.lenis?.raf(now); // same frame as the camera, so text and terrain never drift apart
- const raw=clock.getDelta(),dt=Math.min(raw,0.05),still=RM.matches;if(!still)U.uTime.value+=dt;
+ const raw=clock.getDelta(),dt=Math.min(raw,0.05),tm=still?0:dt;U.uTime.value+=tm;
  // weak GPU: drop resolution, never frames
  if(raw<0.5){slow=raw>0.024?slow+1:Math.max(0,slow-1);if(slow>45&&dpr>0.8){dpr=Math.max(0.8,dpr*0.8);renderer.setPixelRatio(dpr);renderer.setSize(vw,vh,false);slow=0;}}
- const y=scrollY,o=stateAt(y),k=1-Math.pow(0.0015,dt),kc=still?1:k;
+ const y=scrollY,o=stateAt(y);navT+=dt;if(HL.on){Object.assign(o,HL.st);if(HL.st.sky!==undefined)o.skyA=o.skyB=HL.st.sky;if(HL.lab)o.lab=HL.lab;if(HL.cam){o.cam=HL.cam;o.off=1;}}
+ if(XP.on){for(const q of KS)o[q]=0;Object.assign(o,{show:1,study:1,sky:2,skyA:2,skyB:2},LAY[XP.layer][1]);o.off=pMode==='x'?1:0;o.lab={dist:!XP.sel,sites:XP.layer==='suit',sel:XP.sel};}
+ U.uWm.value=pMode==='w'&&C?1:0;U.uMaskA.value+=((XP.on&&XP.sel?1:0)-U.uMaskA.value)*(1-Math.pow(.002,dt));
+ U.uFocA.value+=((HL.on?HL.foc:0)-U.uFocA.value)*(1-Math.pow(0.0005,dt));U.uFocus.value=HL.f;
+ const k=1-Math.pow(0.0015,dt),kc=still?1:k;
  // every layer is damped from where it is now, so fast scrolling or a jump retargets instead of snapping
  for(const n of KS){sm[n]=sm[n]===undefined?o[n]:sm[n]+(o[n]-sm[n])*(1-Math.pow(0.0002,dt));o[n]=sm[n];}
  tpos.set(o.cam[0],o.cam[1],o.cam[2]);ttar.set(o.cam[3],o.cam[4],o.cam[5]);
- camP.lerp(tpos,kc);camT.lerp(ttar,kc);
+ // portrait: step back so the scene still fits a narrow screen (not for low flights, which would leave the terrain)
+ if(tall&&tpos.y>4)tpos.sub(ttar).multiplyScalar(1.22).add(ttar);
+ if(XP.on)xCam(dt);else{camP.lerp(tpos,kc);camT.lerp(ttar,kc);}
+ {const g=heightKm(camP.x,camP.z)+.16;if(camP.y<g)camP.y=g;}
  camera.position.copy(camP);camera.lookAt(camT);
+ // portrait: lift the scene into the free area above the card
+ // and on wide screens slide it left, clear of the card
+ if(tall)camera.setViewOffset(vw,vh,0,vh*0.21*o.off,vw,vh);else camera.setViewOffset(vw,vh,sheetW*.5*o.off,0,vw,vh);
+ bar.style.transform=`scaleX(${Math.min(1,y/(document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`;
  // uniforms
- U.uAlpha.value=o.show;U.uWet.value=o.wet;U.uBasin.value=o.basins;U.uHaz.value=o.haz;U.uSuit.value=o.suit;U.uStream.value=o.stream;U.uAoi.value=o.aoi;U.uDim.value=o.dim;
- const wt=waterAt(y);wA+=(wt.on-wA)*k;U.uWaterA.value=wA;U.uWater.value=wt.thr;
+ U.uAlpha.value=o.show;U.uRad.value=radOK?o.rad:0;U.uSweep.value=swX=swM??(auto('radar',0,1,6)??Math.max(0,Math.min(1,(frac(rSec,y)-.18)/.5)))*.96+.02;U.uBasin.value=o.basins;U.uHaz.value=o.haz;U.uSuit.value=o.suit;U.uStream.value=o.stream;U.uAoi.value=o.aoi;U.uDim.value=o.dim;
+ const wt=waterAt(y);if(XP.on)wt.on=0;wA+=(wt.on-wA)*k;U.uWaterA.value=wA;U.uWater.value=wt.thr;
  if(wt.pct!==lastPct)lvl.textContent=(lastPct=wt.pct)+'%';
  terrain.visible=o.show>0.004;
  const ka=1-Math.pow(0.003,dt),su=sky.material.uniforms;
  su.a.value.lerp(cA.copy(SK[o.skyA][0]).lerp(SK[o.skyB][0],o.tt),ka);su.b.value.lerp(cA.copy(SK[o.skyA][1]).lerp(SK[o.skyB][1],o.tt),ka);U.uFog.value.copy(su.b.value);U.uFogT.value.copy(su.a.value);U.uResY.value=canvas.height;
- const dist=camP.distanceTo(camT);U.uFogN.value=dist*0.9;U.uFogF.value=dist*2.2+4;
+ U.uLight.value.lerp(cA.copy(SK[o.skyA][2]).lerp(SK[o.skyB][2],o.tt),ka);
+ // distant lightning: a soft double pulse, rare, never while motion is off
+ if(!still&&o.rain>.6){if((nextL-=dt)<0){nextL=6+Math.random()*7;fl=1;}}
+ fl=Math.max(0,fl-dt*2.2);{const f=fl*fl*(fl>.72?.5:1)*.20;su.a.value.addScalar(f*.10);U.uLight.value.addScalar(f*.16);}
+ const dist=camP.distanceTo(camT);U.uFogN.value=dist*.75;U.uFogF.value=dist*1.5+3.5;
  L.study.material.opacity=o.study*o.show;L.roads.material.opacity=o.roads*L.roads.userData.max;L.roadsHigh.material.opacity=o.roadsHigh;
  L.sites.material.opacity=o.sites;for(const l of L.basins)l.material.opacity=o.basins*l.userData.max;
- bm.opacity=o.bld;B.visible=o.bld>0.01;cm.opacity=o.cx;CX.visible=o.cx>0.01;
- rm.opacity=still?0:o.rain*0.55;rain.visible=!still&&o.rain>0.01;
- if(rain.visible){const a=rg.attributes.position.array;for(let i=0;i<RN;i++){let yy=a[i*6+1]-dt*9;if(yy<-0.5)yy+=6;a[i*6+1]=yy;a[i*6+4]=yy-0.35;}rg.attributes.position.needsUpdate=true;}
+ for(const k of ['study','roads','roadsHigh','sites'])L[k].visible=L[k].material.opacity>.004;
+ bm.opacity=o.bld;B.visible=o.bld>0.01;B.count=HL.on?vec.bld.length:Math.round(vec.bld.length*Math.max(0,Math.min(1,(frac(eSec,y)+.12)/.5)));
+ cm.opacity=o.cx;CX.visible=o.cx>0.01;
+ rain.visible=o.rain>0.01;if(rain.visible){rm.uniforms.t.value+=still?dt*.15:dt;rm.uniforms.o.value=o.rain*.7;rm.uniforms.c.value.copy(camP);rm.uniforms.s.value=Math.max(.35,Math.min(1.4,camP.y*.28));}
  // clouds overlay
  const cv=o.cloud,spread=still?0:1-cv,vis=cv>0.004;
  if(vis!==shown){shown=vis;$('#clouds').style.visibility=vis?'':'hidden';}
@@ -574,9 +1201,10 @@ function frame(now){
  const w=vw,h=vh;
  for(const lb of labels){const on=!!o.lab[lb.grp];tmp.copy(lb.v).project(camera);
   const vis=on&&tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;lb.e.classList.toggle('on',vis);
-  if(vis)lb.e.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`;}
- const nv=o.tt<0.5?o.i:o.i+1;if(nv!==lastNav){prog.children[lastNav]?.removeAttribute('aria-current');prog.children[lastNav=nv]?.setAttribute('aria-current','true');}
- renderer.render(scene,camera);
+  if(vis)lb.e.style.transform=`translate(${(lb.grp==='cross'||lb.grp==='sites'?Math.max(lb.grp==='cross'?92:68,Math.min(w-(lb.grp==='cross'?92:68),(tmp.x+1)/2*w)):(tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`;}
+ const nv=o.tt<0.5?o.i:o.i+1;if(nv!==lastNav){prog.children[lastNav]?.removeAttribute('aria-current');prog.children[lastNav=nv]?.setAttribute('aria-current','true');onNav(secs[nv].dataset.k);}
+ if(XP.on)prof.classList.remove('on');else profile(y,secKey);furniture(o);radarBar(o);
+ river(y,o.i,o.t);if(!sheetAt(dt))renderer.render(scene,camera);
  requestAnimationFrame(frame);
 }
 resize();camP.set(...keys[0].cam.slice(0,3));camT.set(...keys[0].cam.slice(3));
@@ -586,6 +1214,10 @@ try{window.lenis=new Lenis({anchors:true});}catch(e){}
 // reveal once, slightly before the reader gets there
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.card,h1,h2.ch,.sub,.intro,.hint,.credits').forEach(e=>{e.classList.add('rv');if(e.matches('.sub,.intro+.intro'))e.classList.add('d1');if(e.matches('.hint,.credits'))e.classList.add('d2');io.observe(e);});
+// after the first screen: sharp imagery for the wadi corridor, then the radar pair
+const lazy=u=>loadTex(u).then(t=>{t.anisotropy=LITE?2:8;return t;});
+(async()=>{try{{U.uDet.value=await lazy(LITE?'detail_m.jpg':'detail.jpg');const t0=performance.now();(function f(){const v=Math.min(1,(performance.now()-t0)/600);U.uDetA.value=v;if(v<1)requestAnimationFrame(f);})();}
+ [U.uRB.value,U.uRA.value,U.uWetT.value]=await Promise.all(['radar_b.jpg','radar_a.jpg','wet.png'].map(lazy));radOK=true;setTimeout(()=>{orbit().catch(()=>{});cells().catch(()=>{cellsP=null;});},300);}catch(e){}window.__lazy=true;})();
 window.__ready=true;
 }
 </script>
