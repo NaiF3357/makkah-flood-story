@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08131f">
 <title>حيث يبدأ السيل</title>
 <meta name="claude:search" content="قصة تفاعلية بالتمرير عن السيول في مخططات ولي العهد بمكة المكرمة. تطير الكاميرا فوق تضاريس ثلاثية الأبعاد حقيقية، والأودية تضيء وتتحرك باتجاه الجريان، والماء يرتفع في بطونها، ثم تظهر المباني والطرق المعرّضة والأراضي الآمنة للتوسع. على طريقة القصص المرئية في المجلات العلمية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,26 +15,33 @@
 html,body{margin:0;background:var(--night);color:var(--ink);overflow-x:clip}
 body{font:18px/1.75 "Noto Naskh Arabic",serif}
 h1,h2,.big,.k,.lab,.nav{font-family:"Noto Kufi Arabic",sans-serif}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
 </style>
 </head>
 <body>
 <style>
-#sky{position:fixed;inset:0;z-index:0;background:linear-gradient(#08131f,#123049);transition:background 1.2s}
-#gl{position:fixed;inset:0;z-index:1;width:100vw;height:100vh;display:block}
+#sky{position:fixed;inset:0;z-index:0;background:linear-gradient(#08131f,#123049)}
+#gl{position:fixed;inset:0;z-index:1;width:100%;height:100vh;height:100lvh;display:block}
 #clouds{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 #clouds img{position:absolute;width:150vw;max-width:none;will-change:transform,opacity}
 #labels{position:fixed;inset:0;z-index:3;pointer-events:none}
-.lab{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;font-weight:500;color:#fff;text-shadow:0 1px 4px #000c,0 0 2px #000;opacity:0;transition:opacity .5s;padding-bottom:6px}
-.lab.on{opacity:1}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:500;color:#fff;text-shadow:0 1px 4px #000c,0 0 2px #000;opacity:0;transition:opacity 150ms var(--ease-out);padding-bottom:6px}
+.lab.on{opacity:1;transition-duration:250ms}
 .lab b{display:block;font-size:15px;font-weight:800}
 .lab.pin::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:6px;background:#fff}
 .lab.x{color:#ffd9d4}.lab.x b{color:#fff}
 .lab.s b{color:#d9f2c9}
-#prog{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px;align-items:center}
-#prog i{width:7px;height:7px;border-radius:50%;background:#ffffff55;transition:.4s}
-#prog i.on{background:#fff;transform:scale(1.5)}
-#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--night);transition:opacity .8s}
+#prog{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column}
+#prog button{position:relative;width:30px;height:24px;padding:0;border:0;background:none;color:#fff;cursor:pointer;touch-action:manipulation}
+#prog i{position:absolute;left:11px;top:8px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.4;transform:scale(.8);box-shadow:0 0 4px #0008;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out)}
+#prog button[aria-current] i{opacity:1;transform:scale(1.3)}
+#prog button:active i{transform:scale(1)}
+#prog span{position:absolute;left:34px;top:50%;white-space:nowrap;font:500 13px/1 "Noto Kufi Arabic",sans-serif;background:rgba(8,18,28,.88);padding:8px 10px;border-radius:4px;opacity:0;transform:translate(-4px,-50%);transform-origin:left;pointer-events:none;transition:opacity 125ms var(--ease-out),transform 125ms var(--ease-out)}
+#prog button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:4px}
+#prog button:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media(hover:hover) and (pointer:fine){#prog button:hover span{opacity:1;transform:translate(0,-50%)}#prog button:hover i{opacity:1}}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--night);transition:opacity 400ms var(--ease-out)}
 #loader p{font-family:"Noto Kufi Arabic";font-size:14px;color:var(--muted);letter-spacing:0}
 #story{position:relative;z-index:4}
 section{min-height:130vh;display:flex;align-items:center;padding:0 7vw}
@@ -45,7 +53,7 @@ section.tall{min-height:200vh}
 .card.light{background:rgba(250,248,244,.86);color:#1d2630}
 .card.light .k{color:#7a5a2a}.card.light .note{color:#4f5b66}
 .k{font-size:13px;font-weight:500;color:#e8c98f;margin:0 0 6px}
-.big{font-size:clamp(58px,9vw,112px);line-height:1;font-weight:900;margin:0 0 10px;direction:ltr;unicode-bidi:isolate;display:block;text-align:right}
+.big{font-size:clamp(58px,9vw,112px);line-height:1;font-weight:900;margin:0 0 10px;display:block;font-variant-numeric:tabular-nums}
 .big small{font-size:.34em;font-weight:500;margin-inline-start:8px;white-space:nowrap}
 .card p{margin:0 0 10px}
 .note{font-size:14px;line-height:1.7;color:var(--muted);margin-top:12px!important;border-top:1px solid #ffffff22;padding-top:10px}
@@ -55,7 +63,8 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
 .intro{max-width:560px;font-size:21px;color:#eef3f7;text-shadow:0 2px 12px #000c}
 .hint{font-family:"Noto Kufi Arabic";font-size:14px;color:#dfe7ee;text-shadow:0 1px 8px #000c;margin-top:46px}
 .hint::after{content:"";display:block;width:1px;height:46px;background:linear-gradient(#8fa2b3,transparent);margin:10px auto 0}
-.lvl{font-family:"Noto Kufi Arabic";font-weight:800;font-size:26px;color:var(--water);direction:ltr;display:inline-block}
+.hint[data-by]::after{display:none}
+.lvl{font-family:"Noto Kufi Arabic";font-weight:800;font-size:26px;color:var(--water);display:inline-block;min-width:2.1em;text-align:center;font-variant-numeric:tabular-nums}
 .bars{display:grid;gap:8px;margin:14px 0 4px}
 .bar{display:grid;grid-template-columns:5.5em 1fr 3.4em;align-items:center;gap:10px;font-size:14px}
 .bar span:nth-child(2){height:12px;background:#ffffff14;border-radius:2px;overflow:hidden}
@@ -69,7 +78,13 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
 .end{min-height:110vh;flex-direction:column;justify-content:center}
 .end p{max-width:620px;margin:0 auto 12px}
 .credits{font-size:14px;color:var(--muted);max-width:760px;margin:40px auto 0;line-height:1.9}
-@media(max-width:700px){section{padding:0 5vw}.card{max-width:none;padding:20px}#prog{display:none}}
+/* one entrance per container: the card carries its own content */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.js h1.rv,.js h2.rv{transform:translateY(28px);transition-duration:700ms}
+.js .rv.d1{transition-delay:90ms}.js .rv.d2{transform:none;transition-delay:150ms}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:700px){section{padding:0 5vw}.card{max-width:none;padding:20px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,18,28,.86)}#prog{display:none}}
+@media(prefers-reduced-motion:reduce){.js .rv,.js h1.rv,.js h2.rv{transform:none;transition-delay:0s;transition-duration:200ms}#prog i,#prog span{transition-property:opacity}}
 </style>
 
 <div id="sky"></div>
@@ -78,7 +93,7 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
   <img src="cloud0.png" alt="" id="c0"><img src="cloud1.png" alt="" id="c1"><img src="cloud2.png" alt="" id="c2"><img src="cloud1.png" alt="" id="c3">
 </div>
 <div id="labels"></div>
-<div id="prog"></div>
+<nav id="prog" aria-label="فصول القصة"></nav>
 <div id="loader"><p id="lp">نحمّل التضاريس…</p></div>
 
 <main id="story">
@@ -95,7 +110,7 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
   <div>
     <h1>حيث يبدأ السيل</h1>
     <p class="sub">التحليل الهيدرولوجي لمخاطر السيول وملاءمة التوسع العمراني الآمن في مخططات ولي العهد، مكة المكرمة</p>
-    <p class="hint">نايف فوزان الشريف · مشروع نظم معلومات جغرافية · ArcGIS Pro</p>
+    <p class="hint" data-by>نايف فوزان الشريف · مشروع نظم معلومات جغرافية · ArcGIS Pro</p>
   </div>
 </section>
 
@@ -104,7 +119,7 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
     <p class="k">منطقة الدراسة</p>
     <span class="big">221.5<small>كم²</small></span>
     <p>ثمانية أحياء جديدة تُبنى الآن، يغذّيها 22 حوضاً فرعياً مساحتها 426 كم². وكثير من هذه المخططات يقع على بطون الأودية.</p>
-    <p class="note">الخط المتقطع: حدود منطقة الدراسة. التضاريس من نموذج الارتفاع SRTM بدقة 30 م، والارتفاعات مضخّمة 2.5 مرة للتوضيح.</p>
+    <p class="note">الخط المتقطع: حدود منطقة الدراسة. التضاريس من نموذج الارتفاع SRTM بدقة 30 م، والارتفاعات مضخّمة 2.5 مرة للتوضيح. ومياه الأودية في القصة عرض توضيحي، وعرض مجاريها مكبّر.</p>
   </div>
 </section>
 
@@ -142,9 +157,9 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
 <section class="tall" data-k="streams">
   <div class="card">
     <p class="k">شبكة الأودية</p>
-    <span class="big">5<small>رتبة</small></span>
+    <span class="big"><small style="margin:0 0 0 8px">رتبة</small>5</span>
     <p>الروافد الصغيرة تلتقي في أودية أكبر، حتى يتكوّن وادٍ رئيسي واحد من الرتبة الخامسة يعبر المنطقة من الشرق إلى الغرب.</p>
-    <p class="note">الخطوط المضيئة تتحرك باتجاه الجريان الفعلي المحسوب من نموذج الارتفاع (Flow Direction)، وسمكها حسب رتبة الوادي بطريقة ستراهلر (Strahler).</p>
+    <p class="note">الماء يجري في الأودية باتجاه الجريان الفعلي المحسوب من نموذج الارتفاع (Flow Direction)، وعرض المجرى حسب رتبة الوادي بطريقة ستراهلر (Strahler). العرض توضيحي، وعرض المجاري ولون الماء مبالغ فيهما ليظهرا.</p>
   </div>
 </section>
 
@@ -223,7 +238,7 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
     <span class="big">2,835<small>هكتار</small></span>
     <p>أراضٍ عالية الملاءمة للتوسع: خطر منخفض، وانحدار 5 درجات أو أقل، وبُعد أكثر من 250 م عن الأودية. منها 1,866 هكتاراً شاغرة.</p>
     <p>أربعة مخططات فقط من ثمانية فيها أرض تحقق كل الشروط.</p>
-    <div class="leg"><span style="--c:#7fbf63">ملاءمة عالية</span><span style="--c:#e6d28c">صالحة بشروط</span><span style="--c:#b3473b">غير صالحة</span></div>
+    <div class="leg"><span style="--c:#7fbf63">ملاءمة عالية</span><span style="--c:#e6d28c">صالحة بشروط</span><span style="--c:#8a7355">بلا لون: غير صالحة</span></div>
   </div>
 </section>
 
@@ -269,8 +284,9 @@ h2.ch{font-size:clamp(40px,7vw,92px);line-height:1.05;font-weight:900;margin:0;t
 </main>
 
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-<script>try{window.lenis=new Lenis({autoRaf:true,anchors:true});}catch(e){}</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>addEventListener('unhandledrejection',f);addEventListener('error',f);function f(){if(!window.__ready){document.documentElement.classList.remove('js');const l=document.getElementById('loader');l&&l.remove();}}</script>
 <script type="module">
 import * as THREE from 'three';
 {
@@ -281,18 +297,19 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPr
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(45,1,0.05,200);
-const loadTex=(u)=>new Promise(r=>new THREE.TextureLoader().load(u,t=>r(t)));
-const loadImg=(u)=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;});
-let done=0;const total=6,tick=()=>{done++;$('#lp').textContent='نحمّل التضاريس… '+Math.round(done/total*100)+'%';};
+const loadTex=(u)=>new Promise((r,j)=>new THREE.TextureLoader().load(u,t=>r(t),undefined,()=>j(new Error(u))));
+const loadImg=(u)=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error(u));i.src=u;});
+let done=0;const total=9,tick=()=>{done++;$('#lp').textContent='نحمّل التضاريس… '+Math.round(done/total*100)+'%';};
 
-const [hImg,base,data,str,vec,bas,wet]=await Promise.all([
+const [hImg,base,data,str,vec,bas,wet,flow]=await Promise.all([
   loadImg('height.png').then(x=>{tick();return x}),
   loadTex('base.jpg').then(x=>{tick();return x}),
   loadTex('data.png').then(x=>{tick();return x}),
   loadTex('streams.png').then(x=>{tick();return x}),
   fetch('vec.json').then(r=>r.json()).then(x=>{tick();return x}),
-  loadTex('basins.png'),
-  loadTex('wet.png')
+  loadTex('basins.png').then(x=>{tick();return x}),
+  loadTex('wet.png').then(x=>{tick();return x}),
+  loadTex('flow.png').then(x=>{tick();return x})
 ]);
 base.colorSpace=THREE.SRGBColorSpace;base.anisotropy=8;
 for(const t of [data,str]){t.colorSpace=THREE.NoColorSpace;}
@@ -317,16 +334,43 @@ for(let i=0;i<pos.count;i++){pos.setY(i,heightKm(pos.getX(i),pos.getZ(i)));}
 geo.computeVertexNormals();
 tick();
 
-const U={uWetT:{value:wet},uWet:{value:0},uBas:{value:bas},uBase:{value:base},uData:{value:data},uStr:{value:str},uTime:{value:0},
+const U={uFlow:{value:flow},uWetT:{value:wet},uWet:{value:0},uWaterA:{value:0},uResY:{value:1},uFogT:{value:new THREE.Color()},uBas:{value:bas},uBase:{value:base},uData:{value:data},uStr:{value:str},uTime:{value:0},
  uWater:{value:-1},uHaz:{value:0},uSuit:{value:0},uStream:{value:0},uAoi:{value:0},uBasinDim:{value:0},
  uAlpha:{value:1},uBasin:{value:0},uFog:{value:new THREE.Color('#123049')},uFogN:{value:20},uFogF:{value:70},uDim:{value:0},uSun:{value:new THREE.Vector3(-0.5,0.8,-0.35).normalize()}};
 const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,
 vertexShader:`varying vec2 vUv;varying vec3 vN;varying float vD;varying vec3 vP;
 void main(){vUv=uv;vN=normal;vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
-fragmentShader:`uniform sampler2D uBase,uData,uStr,uBas,uWetT;uniform float uWet,uBasin,uAlpha,uTime,uWater,uHaz,uSuit,uStream,uAoi,uFogN,uFogF,uDim,uBasinDim;uniform vec3 uFog,uSun;
+fragmentShader:`uniform sampler2D uBase,uData,uStr,uBas,uWetT,uFlow;uniform float uResY,uWaterA,uWet,uBasin,uAlpha,uTime,uWater,uHaz,uSuit,uStream,uAoi,uFogN,uFogF,uDim,uBasinDim;uniform vec3 uFog,uFogT,uSun;
 varying vec2 vUv;varying vec3 vN;varying float vD;varying vec3 vP;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+vec2 grad(vec2 p){float e=0.15;float c=noise(p);return vec2(noise(p+vec2(e,0.))-c,noise(p+vec2(0.,e))-c)/e;}
+vec3 waterMix(vec3 col,float dep,float spdBoost,float edge){
+   vec2 fl=texture2D(uFlow,vUv).rg*2.-1.;
+   float spd=0.25+0.9*spdBoost;
+   vec2 p=vP.xz*38.;
+   float t0=fract(uTime*0.35),t1=fract(uTime*0.35+0.5);
+   vec2 o0=fl*t0*spd*1.6,o1=fl*t1*spd*1.6;
+   float w0=1.-abs(t0*2.-1.);
+   vec2 g=mix(grad(p-o1*8.),grad(p-o0*8.),w0)+0.5*mix(grad(p*2.3-o1*14.),grad(p*2.3-o0*14.),w0);
+   g*=1.-smoothstep(2.5,10.,vD)*0.85;
+   vec3 n=normalize(vec3(-g.x*0.22,1.,-g.y*0.22));
+   vec3 V=normalize(cameraPosition-vP);
+   float fres=0.06+0.94*pow(1.-max(dot(n,V),0.),4.);
+   float dd=clamp(dep/1.0,0.,1.);
+   vec3 mud=mix(vec3(.30,.60,.62),vec3(.05,.33,.44),smoothstep(0.,.55,dd));
+   vec3 sky=mix(uFog*1.1,vec3(.85,.9,.95),0.35);
+   vec3 wc=mix(mud,sky,0.08+fres*0.45);
+   wc*=0.86+0.34*noise(p*.55-fl*uTime*1.2);
+   float sp=pow(max(dot(reflect(-uSun,n),V),0.),90.);
+   wc+=vec3(1.,.97,.9)*min(sp,.45)*(1.-smoothstep(5.,14.,vD));
+   float foam=max(1.-smoothstep(0.,0.025,dep),edge)*(0.3+0.35*noise(p*3.+uTime*0.8));
+   foam+=smoothstep(0.7,0.95,noise(p*1.7-fl*uTime*3.))*0.18*spd;
+   wc=mix(wc,vec3(.93,.90,.84),clamp(foam,0.,1.)*0.6);
+   return wc*(1.-uDim*0.15);}
 void main(){
- vec3 col=texture2D(uBase,vUv).rgb;
+ vec3 col=pow(texture2D(uBase,vUv).rgb,vec3(.86));
  vec4 d=texture2D(uData,vUv);
  float lam=clamp(dot(normalize(vN),uSun),0.,1.);
  col*=0.78+0.42*lam;
@@ -345,30 +389,31 @@ void main(){
  vec3 sc=s>2.5?vec3(.50,.76,.39):(s>1.5?vec3(.90,.82,.55):vec3(.70,.28,.23));
  float sa=s>2.5?0.82:(s>1.5?0.22:0.);
  col=mix(col,sc,uSuit*sa*aoi);
- // water rising (HAND)
- if(uWater>=0.&&d.r>0.){float dep=fhiv-uWater; if(dep>0.){float a=clamp(0.55+dep*0.5,0.,0.86);
-   vec3 wc=mix(vec3(.32,.68,.90),vec3(.07,.30,.55),clamp(dep/1.2,0.,1.));
-   wc+=0.06*sin(vP.x*90.+uTime*2.)*sin(vP.z*80.-uTime*1.6);
-   col=mix(col,wc,a);} }
+ // realistic flood water (rising, by FHI)
+ vec3 sto=texture2D(uStr,vUv).rgb; float ordw=sto.r*5.1;
+ if(uWaterA>0.003&&d.r>0.){float dep=fhiv-uWater; if(dep>-0.02){
+   float a=smoothstep(-0.02,0.03,dep)*0.95*uWaterA;
+   col=mix(col,waterMix(col,dep,clamp(ordw/5.,0.,1.),0.),a);} }
  float wt=texture2D(uWetT,vUv).r;
  col=mix(col,vec3(.35,.95,1.),uWet*wt*(0.75+0.25*sin(uTime*2.5)));
  col+=vec3(.1,.5,.6)*uWet*wt*0.4;
- // streams pulse
- vec3 st=texture2D(uStr,vUv).rgb;
- float ord=st.r*5.1;
- if(ord>1.5&&uStream>0.){
-   float ph=fract(st.g*4.+uTime*0.55);
-   float pulse=smoothstep(0.80,0.97,ph)*(1.-smoothstep(0.97,1.,ph));
-   float w=clamp((ord-1.5)/3.5,0.,1.);
-   vec3 glow=vec3(.42,.80,1.);
-   col=mix(col,glow*0.75,uStream*(0.35+0.4*w));
-   col+=glow*pulse*uStream*(0.6+1.1*w);
+ // wadis: water along the stream network; the channel widens with distance so it never thins out to nothing
+ float wide=sto.b*5.1,chan=mix(ordw,max(ordw,wide),smoothstep(3.,9.,vD));
+ if(uStream>0.003&&chan>0.02){
+   float m=smoothstep(0.25,0.95,chan);
+   col*=1.-0.5*uStream*smoothstep(0.02,0.35,chan);
+   col=mix(col,waterMix(col,0.25+clamp((chan-0.6)/4.,0.,1.)*0.75,clamp(chan/5.,0.,1.),(1.-m)*0.5),m*uStream);
  }
  float f=smoothstep(uFogN,uFogF,vD);
- col=mix(col,uFog,f);
+ col=mix(col,mix(uFog,uFogT,clamp(gl_FragCoord.y/uResY,0.,1.)),f);
  vec2 e=min(vUv,1.-vUv);float edge=smoothstep(0.,0.14,min(e.x,e.y));
  gl_FragColor=vec4(col,edge*uAlpha);
 }`});
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
+uniforms:{a:{value:new THREE.Color('#06111c')},b:{value:new THREE.Color('#0f2a42')}},
+vertexShader:'varying float h;void main(){h=uv.y;gl_Position=vec4(position.xy,1.,1.);}',
+fragmentShader:'uniform vec3 a,b;varying float h;void main(){gl_FragColor=vec4(mix(b,a,h),1.);}'}));
+sky.frustumCulled=false;sky.renderOrder=-10;scene.add(sky);
 const terrain=new THREE.Mesh(geo,mat);scene.add(terrain);
 
 // ---------- vector lines
@@ -428,90 +473,119 @@ const S0={wet:0,cdark:0,show:1,sky:0,fog:0,cloud:0,study:0,roads:0,roadsHigh:0,b
 const K={
  night:{cdark:1,cam:[0,34,8,0,0,-2],cloud:.55,dim:1,sky:0,show:0},
  title:{cdark:1.25,cam:[0,26,9,0,0,-1],cloud:.45,dim:.6,sky:4,show:0},
- area:{cam:[0,13,12,0,0,-0.5],study:1,aoi:.8,sky:2,lab:{dist:1}},
- rain:{cam:[2,11,13,1,0,0],study:1,aoi:.5,rain:1,dim:.35,sky:3},
- rock:{cam:[13.5,1.9,6.5,5,0.1,-1],rain:0,dim:.15,sky:2},
- basins:{cam:[0,19,13,0,0,-0.5],basins:1,dim:.5,sky:2,lab:{b8:1}},
- pulseT:{cam:[9,6,9,2,0,-1],stream:.4,dim:.4,sky:4},
- streams:{cam:[6,2.4,4,-2,0,-0.8],stream:1,dim:.55,sky:4,lab:{wadi:1}},
- water:{cam:[1.8,4.6,4.4,-1.6,0,-0.7],stream:.5,dim:.2,sky:2},
- hazard:{cam:[0,15,11,-0.5,0,-0.5],haz:1,study:1,aoi:.6,sky:2},
- radar:{cam:[0.6,4.6,8.2,-1.3,0,3.2],wet:1,haz:.5,dim:.25,sky:4,lab:{wet:1}},
- roadT:{cam:[2,7,7,-0.3,0,-0.4],roads:.7,dim:.4,sky:4},
- cross:{cam:[1.6,2.6,4.2,-0.3,0,-0.4],roads:1,cx:1,stream:.6,dim:.25,sky:4,lab:{cross:1}},
- expo:{cam:[-6.5,4.6,2.2,-9.6,0,-4.2],bld:1,roadsHigh:1,haz:.45,dim:.3,sky:4},
- volume:{cam:[0,10,10,-0.8,0,-0.6],stream:.8,dim:.35,sky:4},
- buildT:{cam:[-3,9,10,-3,0,-1],dim:.3,sky:2},
- suit:{cam:[-4,12,9,-3,0,-2.5],suit:1,sites:1,study:1,aoi:.6,sky:2,lab:{sites:1}},
- trust:{cam:[-7.2,3,3.2,-7.6,0,-1.3],suit:1,sites:1,aoi:.4,sky:2,lab:{sites:1}},
- recs:{cam:[0,18,13,0,0,0],haz:.5,suit:.5,dim:.5,sky:4},
+ area:{cam:[0,13,12,0,0,-0.5],stream:1,study:1,aoi:.8,sky:2,lab:{dist:1}},
+ rain:{cam:[2,11,13,1,0,0],stream:1,study:1,aoi:.5,rain:1,dim:.35,sky:3},
+ rock:{cam:[10.6,1.9,5.6,5,0.1,-1],stream:1,rain:0,dim:.15,sky:2},
+ basins:{cam:[0,19,13,0,0,-0.5],stream:0.6,basins:1,dim:.5,sky:2,lab:{b8:1}},
+ pulseT:{cam:[9,6,9,2,0,-1],stream:1,dim:.4,sky:4},
+ streams:{cam:[5.2,2.0,5.2,-2.4,0,0.1],stream:1,dim:.1,sky:2,lab:{wadi:1}},
+ water:{cam:[0.6,2.1,2.6,-1.5,0,-0.6],stream:.9,dim:.2,sky:2},
+ hazard:{cam:[0,15,11,-0.5,0,-0.5],stream:0,haz:1,study:1,aoi:.6,sky:2},
+ radar:{cam:[0.6,4.6,8.2,-1.3,0,3.2],stream:0,wet:1,haz:.5,dim:.25,sky:4,lab:{wet:1}},
+ roadT:{cam:[2,7,7,-0.3,0,-0.4],stream:1,roads:.7,dim:.4,sky:4},
+ cross:{cam:[1.6,2.6,4.2,-0.3,0,-0.4],stream:1,roads:1,cx:1,dim:.15,sky:2,lab:{cross:1}},
+ expo:{cam:[-6.5,4.6,2.2,-9.6,0,-4.2],stream:0.2,bld:1,roadsHigh:1,haz:.45,dim:.3,sky:4},
+ volume:{cam:[0,10,10,-0.8,0,-0.6],stream:1,dim:.35,sky:4},
+ buildT:{cam:[-3,9,10,-3,0,-1],stream:0.8,dim:.3,sky:2},
+ suit:{cam:[-4,12,9,-3,0,-2.5],stream:0.35,suit:1,sites:1,study:1,aoi:.6,sky:2,lab:{sites:1}},
+ trust:{cam:[-7.2,3,3.2,-7.6,0,-1.3],stream:0.35,suit:1,sites:1,aoi:.4,sky:2,lab:{sites:1}},
+ recs:{cam:[0,18,13,0,0,0],stream:0.3,haz:.5,suit:.5,dim:.5,sky:4},
  end:{cdark:1,cam:[0,34,8,0,0,-2],cloud:.3,dim:1,sky:0,show:0}
 };
 const SKIES=[['#06111c','#0f2a42'],['#2b3a4a','#8597a6'],['#9fb3c4','#e4e7e6'],['#4e5d6c','#9aa7b2'],['#0b1826','#1c3953'],['#cfd6dc','#f4f3ef']];
 const secs=[...document.querySelectorAll('section')];
 const keys=secs.map(s=>({...S0,...K[s.dataset.k],lab:{...(K[s.dataset.k]?.lab||{})}}));
-const prog=$('#prog');secs.forEach(()=>prog.appendChild(document.createElement('i')));
+const NAMES={night:'البداية',title:'العنوان',area:'منطقة الدراسة',rain:'المطر',rock:'الجبال',basins:'الأحواض',pulseT:'نبض الوادي',streams:'شبكة الأودية',water:'ارتفاع الماء',hazard:'مؤشر الخطر',radar:'سيل 2022',roadT:'الماء والطريق',cross:'التقاطعات',expo:'المعرّضون',volume:'حجم الجريان',buildT:'أين نبني؟',suit:'الأرض الآمنة',trust:'ثبات النتيجة',recs:'التوصيات والحدود',end:'الختام'};
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const prog=$('#prog');
+secs.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',NAMES[x.dataset.k]);
+ b.innerHTML='<i></i><span></span>';b.lastChild.textContent=NAMES[x.dataset.k];
+ // the page jumps, the damped camera glides there: no long scroll through every chapter
+ b.onclick=()=>{const y=mid[i];window.lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y);};prog.appendChild(b);});
 
 const lerp=(a,b,t)=>a+(b-a)*t, ss=t=>t*t*(3-2*t);
 let cur=null,mid=[];
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- mid=secs.map(s=>s.offsetTop+s.offsetHeight/2-innerHeight/2);}
+let vw=0,vh=0,dpr=Math.min(devicePixelRatio,1.75);
+const measure=()=>{mid=secs.map(s=>s.offsetTop+s.offsetHeight/2-innerHeight/2);};
+function resize(){measure();
+ // a phone's address bar only changes the height: don't resize the scene mid-scroll
+ const h=canvas.clientHeight,w=canvas.clientWidth;if(w===vw&&h===vh)return;vw=w;vh=h;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
+new ResizeObserver(measure).observe($('#story')); // web fonts change section heights
 
 function stateAt(y){
  let i=0;while(i<mid.length-1&&y>mid[i+1])i++;
  const a=keys[i],b=keys[Math.min(i+1,keys.length-1)];
  let t=b===a?0:(y-mid[i])/(mid[i+1]-mid[i]);t=Math.max(0,Math.min(1,t));
  // hold near section centre, move between
- const tt=ss(Math.max(0,Math.min(1,(t-0.25)/0.5)));
+ const tt=RM.matches?(t<0.5?0:1):ss(Math.max(0,Math.min(1,(t-0.25)/0.5)));
  const o={i,t,tt,a,b};
  for(const k of ['wet','cdark','show','cloud','study','roads','roadsHigh','basins','bld','cx','sites','rain','haz','suit','stream','aoi','dim'])o[k]=lerp(a[k],b[k],tt);
  o.cam=a.cam.map((v,j)=>lerp(v,b.cam[j],tt));
- o.sky=tt<0.5?a.sky:b.sky;o.lab=tt<0.5?a.lab:b.lab;
+ o.skyA=a.sky;o.skyB=b.sky;o.lab=tt<0.5?a.lab:b.lab;
  return o;
 }
 const FILL=await fetch('fill.json').then(r=>r.json());
-function waterThr(y){const s=secs.find(s=>s.dataset.k==='water');const p=(y+innerHeight/2-s.offsetTop)/s.offsetHeight;
- if(p<0.02||p>1.08)return -1;const q=Math.max(0,Math.min(1,(p-0.12)/0.62));const tgt=q*FILL[FILL.length-1];
- let k=0;while(k<FILL.length-1&&FILL[k]<tgt)k++;return 5-k*0.05;}
+const wSec=secs.find(s=>s.dataset.k==='water'),lvl=$('#lvl');
+function waterAt(y){const p=(y+innerHeight/2-wSec.offsetTop)/wSec.offsetHeight;
+ const tgt=Math.max(0,Math.min(1,(p-0.12)/0.62))*FILL[FILL.length-1];
+ let k=0;while(k<FILL.length-1&&FILL[k+1]<tgt)k++;
+ const d=(FILL[k+1]??FILL[k])-FILL[k],f=d>0?Math.max(0,Math.min(1,(tgt-FILL[k])/d)):0;
+ return {thr:5-(k+f)*0.05,pct:Math.round(tgt),on:p>0.02&&p<1.0?1:0};}
 const camP=new THREE.Vector3(...keys[0].cam.slice(0,3)),camT=new THREE.Vector3(...keys[0].cam.slice(3));
-let lastSky=-1;const clock=new THREE.Clock();
+const SK=SKIES.map(c=>c.map(x=>new THREE.Color().setHex(parseInt(x.slice(1),16),THREE.LinearSRGBColorSpace)));
+const KS=['wet','cdark','show','cloud','study','roads','roadsHigh','basins','bld','cx','sites','rain','haz','suit','stream','aoi','dim'];
+const sm={},cA=new THREE.Color();let wA=0,lastPct=-1,lastNav=-1,slow=0,shown=true;
+const clock=new THREE.Clock();
 const cl=[...document.querySelectorAll('#clouds img')];
 const cloudPos=[[-30,-10,1],[20,30,1.2],[-10,50,0.9],[10,-25,1.1]];
-const tmp=new THREE.Vector3();
-function frame(){
- const dt=Math.min(clock.getDelta(),0.05);U.uTime.value+=dt;
- const y=scrollY;const o=stateAt(y);
- const tp=new THREE.Vector3(o.cam[0],o.cam[1],o.cam[2]),tt=new THREE.Vector3(o.cam[3],o.cam[4],o.cam[5]);
- const k=1-Math.pow(0.0015,dt);camP.lerp(tp,k);camT.lerp(tt,k);
+const tmp=new THREE.Vector3(),tpos=new THREE.Vector3(),ttar=new THREE.Vector3();
+function frame(now){
+ window.lenis?.raf(now); // same frame as the camera, so text and terrain never drift apart
+ const raw=clock.getDelta(),dt=Math.min(raw,0.05),still=RM.matches;if(!still)U.uTime.value+=dt;
+ // weak GPU: drop resolution, never frames
+ if(raw<0.5){slow=raw>0.024?slow+1:Math.max(0,slow-1);if(slow>45&&dpr>0.8){dpr=Math.max(0.8,dpr*0.8);renderer.setPixelRatio(dpr);renderer.setSize(vw,vh,false);slow=0;}}
+ const y=scrollY,o=stateAt(y),k=1-Math.pow(0.0015,dt),kc=still?1:k;
+ // every layer is damped from where it is now, so fast scrolling or a jump retargets instead of snapping
+ for(const n of KS){sm[n]=sm[n]===undefined?o[n]:sm[n]+(o[n]-sm[n])*(1-Math.pow(0.0002,dt));o[n]=sm[n];}
+ tpos.set(o.cam[0],o.cam[1],o.cam[2]);ttar.set(o.cam[3],o.cam[4],o.cam[5]);
+ camP.lerp(tpos,kc);camT.lerp(ttar,kc);
  camera.position.copy(camP);camera.lookAt(camT);
  // uniforms
  U.uAlpha.value=o.show;U.uWet.value=o.wet;U.uBasin.value=o.basins;U.uHaz.value=o.haz;U.uSuit.value=o.suit;U.uStream.value=o.stream;U.uAoi.value=o.aoi;U.uDim.value=o.dim;
- const thr=waterThr(y);U.uWater.value=thr;
- if(thr>0){const k=Math.round((5-thr)/0.05);$('#lvl').textContent=Math.round(FILL[Math.min(FILL.length-1,Math.max(0,k))])+'%';}
- const sk=o.sky;if(sk!==lastSky){lastSky=sk;const [c1,c2]=SKIES[sk];$('#sky').style.background=`linear-gradient(${c1},${c2})`;U.uFog.value.set(c2);}
+ const wt=waterAt(y);wA+=(wt.on-wA)*k;U.uWaterA.value=wA;U.uWater.value=wt.thr;
+ if(wt.pct!==lastPct)lvl.textContent=(lastPct=wt.pct)+'%';
+ terrain.visible=o.show>0.004;
+ const ka=1-Math.pow(0.003,dt),su=sky.material.uniforms;
+ su.a.value.lerp(cA.copy(SK[o.skyA][0]).lerp(SK[o.skyB][0],o.tt),ka);su.b.value.lerp(cA.copy(SK[o.skyA][1]).lerp(SK[o.skyB][1],o.tt),ka);U.uFog.value.copy(su.b.value);U.uFogT.value.copy(su.a.value);U.uResY.value=canvas.height;
  const dist=camP.distanceTo(camT);U.uFogN.value=dist*0.9;U.uFogF.value=dist*2.2+4;
  L.study.material.opacity=o.study*o.show;L.roads.material.opacity=o.roads*L.roads.userData.max;L.roadsHigh.material.opacity=o.roadsHigh;
  L.sites.material.opacity=o.sites;for(const l of L.basins)l.material.opacity=o.basins*l.userData.max;
  bm.opacity=o.bld;B.visible=o.bld>0.01;cm.opacity=o.cx;CX.visible=o.cx>0.01;
- rm.opacity=o.rain*0.55;rain.visible=o.rain>0.01;
+ rm.opacity=still?0:o.rain*0.55;rain.visible=!still&&o.rain>0.01;
  if(rain.visible){const a=rg.attributes.position.array;for(let i=0;i<RN;i++){let yy=a[i*6+1]-dt*9;if(yy<-0.5)yy+=6;a[i*6+1]=yy;a[i*6+4]=yy-0.35;}rg.attributes.position.needsUpdate=true;}
  // clouds overlay
- const cv=o.cloud;const spread=1-cv;
- cl.forEach((im,j)=>{const [x,yy,s]=cloudPos[j];const dir=j%2?1:-1;
-  im.style.opacity=Math.min(1,cv*1.25);im.style.filter=`brightness(${1-o.cdark*0.5}) sepia(${o.cdark*0.25}) hue-rotate(${o.cdark*170}deg) saturate(${1+o.cdark*0.3})`;im.style.transform=`translate(${x+dir*spread*70}vw,${yy+spread*20}vh) scale(${s*(1+spread*0.8)})`;});
+ const cv=o.cloud,spread=still?0:1-cv,vis=cv>0.004;
+ if(vis!==shown){shown=vis;$('#clouds').style.visibility=vis?'':'hidden';}
+ if(vis)cl.forEach((im,j)=>{const [x,yy,s]=cloudPos[j],dir=j%2?1:-1;
+  im.style.opacity=Math.min(1,cv*1.25);im.style.transform=`translate(${x+dir*spread*70}vw,${yy+spread*20}vh) scale(${s*(1+spread*0.8)})`;});
  // labels
- const w=innerWidth,h=innerHeight;
+ const w=vw,h=vh;
  for(const lb of labels){const on=!!o.lab[lb.grp];tmp.copy(lb.v).project(camera);
   const vis=on&&tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;lb.e.classList.toggle('on',vis);
-  if(vis){lb.e.style.left=((tmp.x+1)/2*w)+'px';lb.e.style.top=((1-tmp.y)/2*h)+'px';}}
- const pi=prog.children;for(let j=0;j<pi.length;j++)pi[j].classList.toggle('on',j===(o.tt<0.5?o.i:o.i+1));
+  if(vis)lb.e.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`;}
+ const nv=o.tt<0.5?o.i:o.i+1;if(nv!==lastNav){prog.children[lastNav]?.removeAttribute('aria-current');prog.children[lastNav=nv]?.setAttribute('aria-current','true');}
  renderer.render(scene,camera);
  requestAnimationFrame(frame);
 }
 resize();camP.set(...keys[0].cam.slice(0,3));camT.set(...keys[0].cam.slice(3));
 requestAnimationFrame(frame);
-tick();$('#loader').style.opacity=0;setTimeout(()=>$('#loader').remove(),900);
+$('#loader').style.opacity=0;setTimeout(()=>$('#loader').remove(),450);
+try{window.lenis=new Lenis({anchors:true});}catch(e){}
+// reveal once, slightly before the reader gets there
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.card,h1,h2.ch,.sub,.intro,.hint,.credits').forEach(e=>{e.classList.add('rv');if(e.matches('.sub,.intro+.intro'))e.classList.add('d1');if(e.matches('.hint,.credits'))e.classList.add('d2');io.observe(e);});
 window.__ready=true;
 }
 </script>
