@@ -226,7 +226,7 @@ html.xp{overflow:hidden}.xp main,.xp #prog,.xp #how,.xp #pres,.xp #expB,.xp #pna
 h1,h2.ch{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif}
 #story{z-index:auto;position:static}#labels{z-index:2}
 #sheet{position:fixed;inset:0;z-index:3;pointer-events:none}#sheet::before,#sheet::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 420ms ease-out}
-#sheet::before{background:linear-gradient(to left,rgba(7,17,24,.90),rgba(7,17,24,.84) 20%,rgba(7,17,24,.62) 32%,rgba(7,17,24,.28) 43%,rgba(7,17,24,0) 56%)}#sheet::after{background:rgba(7,17,24,.80)}
+#sheet::before{background:linear-gradient(to left,rgba(7,17,24,.90),rgba(7,17,24,.85) calc(var(--sw)*.68),rgba(7,17,24,.66) var(--sw),rgba(7,17,24,.28) calc(var(--sw)*1.36),rgba(7,17,24,0) calc(var(--sw)*1.78))}#sheet::after{background:rgba(7,17,24,.80)}
 #sheet.col::before,#sheet.full::after{opacity:1}.card,.mw{text-shadow:0 1px 10px #000a}.act,#mm button{text-shadow:none}
 section{padding:0;padding-bottom:var(--rv)}section.c{padding:0 6.5vw var(--rv);justify-content:flex-start;text-align:start}
 section.c>div{z-index:2}section[data-k=method]>div,section[data-k=recs]>div{z-index:4}
@@ -249,9 +249,9 @@ section[data-k=method]>div::before,section[data-k=recs]>div::before{display:none
 @media(hover:hover) and (pointer:fine){.n:hover{color:var(--brown)}.t:hover{color:var(--ink2);text-decoration-color:var(--ink2)}.big .n:hover{color:inherit;opacity:.8}}
 section.c:not([data-k=method],[data-k=recs]) :is(.n,.t){text-decoration-color:#fff}section.c:not([data-k=method],[data-k=recs]) :is(.n,.t):hover{color:#fff}
 /* full-bleed moments: the land speaks, the title is large and sits to the right like a sheet name */
-h1{font-size:clamp(42px,5.9vw,116px);font-weight:700;line-height:1.3;max-width:12em;margin:0 0 .28em!important;text-shadow:0 2px 40px #0009}
-h2.ch{font-size:clamp(44px,6.4vw,124px);font-weight:700;line-height:1.25;text-shadow:0 2px 40px #0009;max-width:7em;text-wrap:balance}
-h2.ch .t{text-decoration:none}.sub{margin:0;font-size:clamp(18px,1.55vw,27px);max-width:36em;line-height:1.75}.intro{margin:0 0 1.1em;font-size:clamp(20px,2vw,34px);line-height:1.75;max-width:27em}
+h1{font-size:clamp(34px,3.5vw,68px);font-weight:700;line-height:1.3;max-width:12em;margin:0 0 .5em!important;text-shadow:0 2px 40px #0009}
+h2.ch{font-size:clamp(34px,3.7vw,72px);font-weight:700;line-height:1.25;text-shadow:0 2px 40px #0009;max-width:7em;text-wrap:balance}
+h2.ch .t{text-decoration:none}.sub{margin:0;font-size:clamp(17px,1.35vw,24px);max-width:36em;line-height:1.75}.intro{margin:0 0 1.1em;font-size:clamp(20px,2vw,34px);line-height:1.75;max-width:27em}
 .hint{margin-top:34px;font-size:16px}.hint::after{margin:12px 0 0}
 section.c.end>*{position:relative;z-index:2}section.c.end{align-items:flex-start;justify-content:center;background:linear-gradient(to left,rgba(5,14,20,.5),rgba(5,14,20,0) 75%)}.end p{margin-inline:0}.end .sub{max-width:33em}.credits{margin-top:34px;max-width:60em;font-size:14.5px;color:#d3dde2}
 /* recommendations and method on the full sheet */
@@ -266,7 +266,7 @@ section[data-k=recs]{color:var(--ink2)}.two{max-width:none;width:min(1320px,87vw
 #mm button:focus-visible,#mmi button:focus-visible,.act:focus-visible{outline-color:var(--blue)}
 /* the method panel is the same sheet, turned over */
 #panel{width:var(--sw)!important;background:#0c1b25f2;color:var(--ink2);box-shadow:none;border-inline-end:1px solid var(--rule);bottom:0}
-#pBody{padding:32px clamp(28px,2.7vw,52px) calc(var(--rv) + 24px)}#pX{background:none;color:var(--ink2);border-radius:0}
+#panel,#pBody{scrollbar-width:thin;scrollbar-color:#ffffff55 transparent}#pBody{padding:32px clamp(28px,2.7vw,52px) calc(var(--rv) + 24px)}#pX{background:none;color:var(--ink2);border-radius:0}
 #panel h3{font-weight:700;font-size:clamp(22px,1.8vw,30px)}#panel h4{color:var(--ink2);font-size:16.5px;font-weight:700}#panel .pv{font-weight:700;color:var(--ink2);letter-spacing:-.01em}
 #panel dl,#panel dl div,.wr,#panel .wr p,.nl button{border-color:var(--rule)}#panel dt,#panel .ps,.wr i,#panel .xl{color:var(--mute2)}#panel .ps b{color:var(--ink2)}#panel .pm{color:var(--blue);font-size:14.5px}#panel .eq{background:none;border-block:1px solid var(--rule);border-radius:0;text-align:center}
 .ty{border-color:var(--ink2);border-radius:0;color:var(--ink2)}.ty.src{background:#fff;color:var(--dark)}
@@ -306,7 +306,7 @@ section[data-k=recs]{color:var(--ink2)}.two{max-width:none;width:min(1320px,87vw
  :root,.pres{--sw:100vw;--rv:70px}#sheet::before{display:none}
  section{padding:0 0 calc(25svh + var(--rv))}section.tall{padding:0 0 calc(55svh + var(--rv))}section.c{padding:0 22px var(--rv)}section[data-k=recs]{padding:22svh 22px 22svh}
  .card{background:var(--bar2);width:100%;padding:18px 20px 16px;font-size:16px;line-height:1.7}.card .big{font-size:60px;margin-bottom:8px}.k{font-size:18px}.card p{margin-bottom:8px}.note{margin-top:10px!important;padding-top:10px;font-size:14px}.two .card{background:none;padding:0}.two{display:block;width:100%}.two h3{font-size:32px;margin-top:26px}
- h1{font-size:38px}h2.ch{font-size:42px}.sub{font-size:18px}.intro{font-size:20px}.mw{width:100%;padding:70px 0 40px}.mw .ch{font-size:34px}
+ h1{font-size:30px}h2.ch{font-size:32px}.sub{font-size:18px}.intro{font-size:20px}.mw{width:100%;padding:70px 0 40px}.mw .ch{font-size:34px}
  details.note summary{color:var(--ink2);font-weight:600}
  #foot{inset:10px auto auto 10px!important;pointer-events:auto}#foot button,#how{min-height:42px!important;padding:0 11px;font-size:13px!important;pointer-events:auto}#foot #expB{display:block}.sc #expB{display:block!important}
  #mapline{top:60px;left:12px;bottom:auto}#bar{display:none}#panel{width:100%!important;border-radius:0;background:var(--bar2);height:66svh;bottom:0}#pBody{padding:22px 20px calc(var(--rv) + 20px)}#panel h3{font-size:21px}
@@ -1092,7 +1092,7 @@ function radarBar(o){const on=radOK&&secKey==='radar'&&o.rad>.6&&!XP.on&&!pMode;
  if(!on)return;const x=swX*W-W/2;let px=0;const py=tall?.27:.5;
  // the line is straight on the ground, so find where it crosses this height on the screen
  let a=-9,b=9;for(let j=0;j<18;j++){const m=(a+b)/2;tmp.set(x,.1,m).project(camera);px=(tmp.x+1)/2*vw;(1-tmp.y)/2<py?a=m:b=m;}
- const mx=tall?vw-26:rCard.getBoundingClientRect().left-34;sw.style.transform=`translate(${Math.max(26,Math.min(mx,px)).toFixed(1)}px,${(py*vh).toFixed(1)}px) translate(-50%,-50%)`;sw.setAttribute('aria-valuenow',Math.round(swX*100));}
+ const mx=tall?vw-26:rCard.getBoundingClientRect().left-(vw<1200?120:34);sw.style.transform=`translate(${Math.max(26,Math.min(mx,px)).toFixed(1)}px,${(py*vh).toFixed(1)}px) translate(-50%,-50%)`;sw.setAttribute('aria-valuenow',Math.round(swX*100));}
 
 // ---------- method map
 const MD=[
