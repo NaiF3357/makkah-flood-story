@@ -221,12 +221,13 @@ html.xp{overflow:hidden}.xp main,.xp #prog,.xp #how,.xp #pres,.xp #expB,.xp #pna
 }
 /* ===== design: a printed map sheet beside a living map. colours follow topographic convention:
    black for text, brown for relief, blue for water, red for danger, green for buildable land */
-:root{--paper:#f1f4f2;--ink2:#12222b;--mute2:#475862;--brown:#8a5a2b;--blue:#1c6ca6;--red:#c4321c;--green:#3b7a31;--rule:#12222b26;--sw:clamp(410px,31vw,600px);--rv:112px;--bar2:#f1f4f2fa}
+:root{--dark:#12222b;--blueb:#1c6ca6;--paper:#10212b;--ink2:#fff;--mute2:#cdd8dd;--brown:#eac78f;--blue:#79c7f5;--red:#ff7a60;--green:#9be388;--rule:#ffffff33;--sw:clamp(410px,31vw,600px);--rv:112px;--bar2:#10212be6}
 .pres{--sw:clamp(440px,36vw,760px)}
 h1,h2.ch{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif}
 #story{z-index:auto;position:static}#labels{z-index:2}
-#sheet{position:fixed;inset:0;z-index:3;background:var(--paper);transform:translateX(101%);transition:transform 620ms cubic-bezier(.32,.72,0,1);pointer-events:none}
-#sheet.col{transform:translateX(calc(100% - var(--sw)))}#sheet.full{transform:none}
+#sheet{position:fixed;inset:0;z-index:3;pointer-events:none}#sheet::before,#sheet::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 420ms ease-out}
+#sheet::before{background:linear-gradient(to left,rgba(7,17,24,.90),rgba(7,17,24,.84) 20%,rgba(7,17,24,.62) 32%,rgba(7,17,24,.28) 43%,rgba(7,17,24,0) 56%)}#sheet::after{background:rgba(7,17,24,.80)}
+#sheet.col::before,#sheet.full::after{opacity:1}.card,.mw{text-shadow:0 1px 10px #000a}.act,#mm button{text-shadow:none}
 section{padding:0;padding-bottom:var(--rv)}section.c{padding:0 6.5vw var(--rv);justify-content:flex-start;text-align:start}
 section.c>div{z-index:2}section[data-k=method]>div,section[data-k=recs]>div{z-index:4}
 section.c>div::before{inset:-45vh -7vw -45vh -30vw;background:linear-gradient(to left,rgba(5,14,20,.56),rgba(5,14,20,.34) 45%,rgba(5,14,20,0));-webkit-mask:linear-gradient(transparent,#000 30% 70%,transparent);mask:linear-gradient(transparent,#000 30% 70%,transparent)}section[data-k=night]>div::before{display:none}
@@ -242,8 +243,8 @@ section[data-k=method]>div::before,section[data-k=recs]>div::before{display:none
 .eq{color:var(--ink2);font-size:clamp(15px,1.1vw,18px);text-align:right;margin-bottom:8px}.note .eq{text-align:left}
 .leg{font-size:15px;color:var(--ink2);gap:8px 18px}.leg span::before{border-radius:0;width:14px;height:14px;margin-inline-end:8px;vertical-align:-2px}
 .lvl{color:var(--blue);font-size:1.9em;line-height:1.2}
-.bars{margin:20px 0 6px;gap:11px}.bar{font-size:16px;grid-template-columns:4.6em 1fr 3.4em}.bar span:nth-child(2){background:#12222b17;border-radius:0;height:14px}.bar em{background:var(--blue)}
-.n{text-decoration-color:var(--brown)}.t{text-decoration-color:#12222b80}.big .n{text-decoration-thickness:2px;text-decoration-color:currentColor;text-underline-offset:.14em}
+.bars{margin:20px 0 6px;gap:11px}.bar{font-size:16px;grid-template-columns:4.6em 1fr 3.4em}.bar span:nth-child(2){background:#ffffff17;border-radius:0;height:14px}.bar em{background:var(--blue)}
+.n{text-decoration-color:var(--brown)}.t{text-decoration-color:#ffffff80}.big .n{text-decoration-thickness:2px;text-decoration-color:currentColor;text-underline-offset:.14em}
 .n:focus-visible,.t:focus-visible{outline-color:var(--blue)}
 @media(hover:hover) and (pointer:fine){.n:hover{color:var(--brown)}.t:hover{color:var(--ink2);text-decoration-color:var(--ink2)}.big .n:hover{color:inherit;opacity:.8}}
 section.c:not([data-k=method],[data-k=recs]) :is(.n,.t){text-decoration-color:#fff}section.c:not([data-k=method],[data-k=recs]) :is(.n,.t):hover{color:#fff}
@@ -257,52 +258,52 @@ section.c.end>*{position:relative;z-index:2}section.c.end{align-items:flex-start
 section[data-k=recs]{color:var(--ink2)}.two{max-width:none;width:min(1320px,87vw);gap:7vw;grid-template-columns:1fr 1fr;margin-inline:auto}.two .card{width:auto;padding:0}
 .two h3{font:700 clamp(28px,2.6vw,46px)/1.3 "Alexandria","IBM Plex Sans Arabic",sans-serif;color:var(--ink2);margin:0 0 20px}.two ul{list-style:none;padding:0;font-size:clamp(16.5px,1.25vw,21px);line-height:1.75}.two li{padding:13px 0;border-top:1px solid var(--rule)}
 .mw{margin-inline:auto;width:min(1320px,87vw)}.mw .ch{font-size:clamp(30px,2.9vw,52px);text-align:start;text-shadow:none;color:var(--ink2);max-width:none;margin-bottom:18px}
-#mm h3{color:var(--ink2);font-size:17px;padding-bottom:6px}#mm button{font-family:"IBM Plex Sans Arabic",sans-serif;background:var(--paper);color:var(--ink2);border:1px solid #12222b59;border-radius:0}#mm button span{color:var(--mute2);font-family:inherit}
-#mm path{stroke:var(--ink2);stroke-opacity:.3}#mm.has path{stroke-opacity:.1}#mm path.lit{stroke:var(--blue);stroke-width:2.5}#mm button.lit{border-color:var(--blue)}#mm.has button:not(.lit){opacity:.42}
-#mm button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}#mm button[aria-pressed=true] span{color:#fff}
-@media(hover:hover) and (pointer:fine){#mm button:not([aria-pressed=true]):hover{background:#e2e9e8}}
+#mm h3{color:var(--ink2);font-size:17px;padding-bottom:6px}#mm button{font-family:"IBM Plex Sans Arabic",sans-serif;background:var(--paper);color:var(--ink2);border:1px solid #ffffff59;border-radius:0}#mm button span{color:var(--mute2);font-family:inherit}
+#mm path{stroke:var(--ink2);stroke-opacity:.42}#mm.has path{stroke-opacity:.1}#mm path.lit{stroke:var(--blue);stroke-width:2.5}#mm button.lit{border-color:var(--blue)}#mm.has button:not(.lit){opacity:.42}
+#mm button[aria-pressed=true]{background:var(--blueb);border-color:var(--blue);color:#fff}#mm button[aria-pressed=true] span{color:#fff}
+@media(hover:hover) and (pointer:fine){#mm button:not([aria-pressed=true]):hover{background:#ffffff24}}
 #mmi{background:none;border-top:1px solid var(--rule);border-radius:0;padding:16px 0 0;color:var(--ink2);min-height:100px}#mmi .mt{color:var(--mute2)}#mmi button{color:var(--blue);font-weight:700}
 #mm button:focus-visible,#mmi button:focus-visible,.act:focus-visible{outline-color:var(--blue)}
 /* the method panel is the same sheet, turned over */
-#panel{width:var(--sw)!important;background:var(--paper);color:var(--ink2);box-shadow:none;border-inline-end:1px solid var(--rule);bottom:0}
+#panel{width:var(--sw)!important;background:#0c1b25f2;color:var(--ink2);box-shadow:none;border-inline-end:1px solid var(--rule);bottom:0}
 #pBody{padding:32px clamp(28px,2.7vw,52px) calc(var(--rv) + 24px)}#pX{background:none;color:var(--ink2);border-radius:0}
 #panel h3{font-weight:700;font-size:clamp(22px,1.8vw,30px)}#panel h4{color:var(--ink2);font-size:16.5px;font-weight:700}#panel .pv{font-weight:700;color:var(--ink2);letter-spacing:-.01em}
 #panel dl,#panel dl div,.wr,#panel .wr p,.nl button{border-color:var(--rule)}#panel dt,#panel .ps,.wr i,#panel .xl{color:var(--mute2)}#panel .ps b{color:var(--ink2)}#panel .pm{color:var(--blue);font-size:14.5px}#panel .eq{background:none;border-block:1px solid var(--rule);border-radius:0;text-align:center}
-.ty{border-color:var(--ink2);border-radius:0;color:var(--ink2)}.ty.src{background:var(--ink2);color:var(--paper)}
-.nl button{font-family:inherit}.nl b{color:var(--brown);font-weight:700}.bk{color:var(--blue)}@media(hover:hover) and (pointer:fine){.nl button:hover,.wb button:hover{background:#12222b0f}}
+.ty{border-color:var(--ink2);border-radius:0;color:var(--ink2)}.ty.src{background:#fff;color:var(--dark)}
+.nl button{font-family:inherit}.nl b{color:var(--brown);font-weight:700}.bk{color:var(--blue)}@media(hover:hover) and (pointer:fine){.nl button:hover,.wb button:hover{background:#ffffff0f}}
 #panel button:focus-visible{outline-color:var(--blue)}
-.ws output{color:var(--ink2);font-weight:700}.ws input::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--blue) var(--p),#12222b2b var(--p));border-radius:0;height:5px}.ws input::-moz-range-track{background:linear-gradient(to left,var(--blue) var(--p),#12222b2b var(--p));border-radius:0;height:5px}
+.ws output{color:var(--ink2);font-weight:700}.ws input::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--blue) var(--p),#ffffff2b var(--p));border-radius:0;height:5px}.ws input::-moz-range-track{background:linear-gradient(to left,var(--blue) var(--p),#ffffff2b var(--p));border-radius:0;height:5px}
 .ws input::-webkit-slider-thumb{background:var(--blue);box-shadow:0 0 0 4px var(--paper)}.ws input::-moz-range-thumb{background:var(--blue);box-shadow:0 0 0 4px var(--paper)}.ws input:focus-visible{outline-color:var(--blue)}
-.wb button{border-color:#12222b66;border-radius:0;color:var(--ink2)}.act{background:var(--ink2);color:#fff;border-radius:0}@media(hover:hover) and (pointer:fine){.act:hover{background:#21404f}}
-.xb{border-radius:0;color:#fff}#panel table{font-size:15.5px}#panel th{color:var(--mute2);border-color:#12222b59}#panel td{border-color:var(--rule)}#panel tr.on td{color:var(--brown);font-weight:700}
-.xs path:first-child{fill:#1c6ca61f}.xs path:last-child{stroke:var(--blue)}
-#term{background:var(--ink2);color:#fff;border-radius:0;font-family:inherit}
+.wb button{border-color:#ffffff66;border-radius:0;color:var(--ink2)}.act{background:#fff;color:var(--dark);border-radius:0}@media(hover:hover) and (pointer:fine){.act:hover{background:#dfe8ea}}
+.xb{border-radius:0;color:#fff}#panel table{font-size:15.5px}#panel th{color:var(--mute2);border-color:#ffffff59}#panel td{border-color:var(--rule)}#panel tr.on td{color:var(--brown);font-weight:700}
+.xs path:first-child{fill:#79c7f533}.xs path:last-child{stroke:var(--blue)}
+#term{background:#f1f4f2;color:var(--dark);border-radius:0;font-family:inherit}
 /* one toolbar */
 #foot{left:18px;top:18px;bottom:auto;gap:0;background:var(--bar2);z-index:7}#foot button,#how{position:static!important;min-height:44px!important;padding:0 17px;border:0;border-radius:0;background:none!important;color:var(--ink2)!important;opacity:1;font:600 14.5px/1 "IBM Plex Sans Arabic",sans-serif!important;border-inline-start:1px solid var(--rule)}
-#foot>:first-child,#how+button{}#how.off{display:none}#foot #how{border:0}#foot #how[aria-expanded=true]{background:var(--ink2)!important;color:#fff!important}#how.off+#pres{border:0}
-@media(hover:hover) and (pointer:fine){#foot button:hover{background:#dde5e4!important}}#foot button:focus-visible{outline-color:var(--blue)}
+#foot>:first-child,#how+button{}#how.off{display:none}#foot #how{border:0}#foot #how[aria-expanded=true]{background:#fff!important;color:var(--dark)!important}#how.off+#pres{border:0}
+@media(hover:hover) and (pointer:fine){#foot button:hover{background:#ffffff24!important}}#foot button:focus-visible{outline-color:var(--blue)}
 #pnav{background:none;border-radius:0;color:var(--ink2);border-inline-start:1px solid var(--rule)}#pnav button{border:0!important}
 #mapline{position:fixed;left:18px;bottom:calc(var(--rv) + 2px);z-index:2;background:none;padding:0;min-height:0;font-size:12.5px;color:#fff;text-shadow:0 1px 5px #000,0 0 2px #000}#mapline svg{filter:drop-shadow(0 1px 3px #000)}.sh2 #mapline{opacity:0}
-#prof{left:18px;bottom:calc(var(--rv) + 34px);background:var(--bar2);color:var(--ink2);border-radius:0;font-size:13.5px}#prof div{color:var(--mute2)}#prof svg path:first-child{fill:#1c6ca61f}#prof svg path:last-child{stroke:var(--blue)}#prof i{background:var(--blue);box-shadow:0 0 0 3px var(--paper)}
+#prof{left:18px;bottom:calc(var(--rv) + 34px);background:var(--bar2);color:var(--ink2);border-radius:0;font-size:13.5px}#prof div{color:var(--mute2)}#prof svg path:first-child{fill:#79c7f533}#prof svg path:last-child{stroke:var(--blue)}#prof i{background:var(--blue);box-shadow:0 0 0 3px var(--paper)}
 /* map lettering */
 .lab{font-size:15px}.lab:not(.x,.s){font-weight:600;font-size:18px}.lab b{font-weight:700}.lab.x,.lab.s{background:var(--bar2);color:var(--ink2);border-radius:0}.lab.s b{color:var(--green)}.lab.x b{background:var(--red);color:#fff;border-radius:0}.lab.x::after,.lab.s::after{background:var(--paper)}
 .lab.sel{font-size:0}
-#sw i{background:var(--paper);color:var(--ink2)}#sw span{background:var(--paper);color:var(--ink2);border-radius:0}
-#xbar{left:18px;top:18px}#xbar .seg,#xhint{background:var(--bar2);border-radius:0;color:var(--ink2)}#xbar button{color:var(--ink2)}#xbar [aria-pressed=true]{background:var(--ink2)!important;color:#fff}#xbar #xout{background:var(--blue);color:#fff;border-radius:0}#xhint{left:18px;bottom:44px;font-size:14.5px}#xhint .leg{color:var(--ink2)}
-@media(hover:hover) and (pointer:fine){#xbar button:hover{background:#dde5e4}#xbar #xout:hover{background:#155885}}
+#sw i{background:#fff;color:var(--dark)}#sw span{background:var(--bar2);color:#fff;border-radius:0}
+#xbar{left:18px;top:18px}#xbar .seg,#xhint{background:var(--bar2);border-radius:0;color:var(--ink2)}#xbar button{color:var(--ink2)}#xbar [aria-pressed=true]{background:#fff!important;color:var(--dark)}#xbar #xout{background:var(--blueb);color:#fff;border-radius:0}#xhint{left:18px;bottom:44px;font-size:14.5px}#xhint .leg{color:var(--ink2)}
+@media(hover:hover) and (pointer:fine){#xbar button:hover{background:#ffffff24}#xbar #xout:hover{background:#155885}}
 .xp #riv,.xp #sheet{display:none}.xp #mapline{bottom:16px}.xp #foot{display:none}
 /* the river: the longest water path of the study is the table of contents */
 #prog{display:none!important}
 #riv{position:fixed;inset:auto 0 0 0;height:var(--rv);z-index:9;pointer-events:none}#riv svg{position:absolute;left:0;right:0;bottom:36px;width:100%;height:calc(var(--rv) - 36px);overflow:visible}
-#riv .rg path{fill:var(--ink2)}#riv .rw path{fill:none;stroke:#4fb0ea;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round}#riv .rw{clip-path:inset(-8px 0 0 100%)}
-#riv div{position:absolute;inset:auto 0 0 0;height:37px;display:flex;background:var(--ink2)}#riv button{flex:1;pointer-events:auto;min-height:37px;padding:0;border:0;background:none;color:#fff;opacity:.66;font:500 14.5px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation;transition:opacity 150ms}
+#riv .rg path{fill:var(--dark)}#riv .rw path{fill:none;stroke:#4fb0ea;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round}#riv .rw{clip-path:inset(-8px 0 0 100%)}
+#riv div{position:absolute;inset:auto 0 0 0;height:37px;display:flex;background:var(--dark)}#riv button{flex:1;pointer-events:auto;min-height:37px;padding:0;border:0;background:none;color:#fff;opacity:.66;font:500 14.5px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation;transition:opacity 150ms}
 #riv button[aria-current]{opacity:1;font-weight:700}#riv button:focus-visible{outline:2px solid #fff;outline-offset:-4px;opacity:1}@media(hover:hover) and (pointer:fine){#riv button:hover{opacity:1}}
 #panel{z-index:8}
 @media(min-width:1000px){.pres .card{max-width:none;font-size:clamp(20px,1.42vw,27px);padding:0 clamp(32px,2.9vw,60px)}.pres .k{font-size:clamp(24px,1.9vw,34px)}.pres .leg,.pres .bar{font-size:19px}.pres .two{max-width:none}.pres .two .card{padding:0}.pres .two h3{font-size:clamp(34px,3.2vw,60px)}.pres .two ul{font-size:clamp(20px,1.5vw,28px)}.pres .sub{font-size:clamp(24px,1.9vw,36px);max-width:36em}.pres .intro{font-size:clamp(26px,2.2vw,42px);max-width:26em}.pres #riv button{font-size:17px}.pres .wb button,.pres #panel .pm{font-size:17px}.pres .lab{font-size:17px}.pres .lab:not(.x,.s){font-size:21px}.pres #prof{bottom:calc(var(--rv) + 34px)}.pres #foot button{font-size:16px!important}}
 @media(max-height:760px) and (min-width:701px){:root{--rv:88px}.card{font-size:16px;line-height:1.7}.card .big{font-size:clamp(52px,5.4vw,84px);margin-bottom:10px}.note{margin-top:12px!important;padding-top:10px;font-size:13.5px;line-height:1.7}.card p{margin-bottom:10px}.bars{margin:12px 0 4px;gap:7px}#mm button{min-height:56px;padding:6px 12px}.mw .ch{margin-bottom:8px}#mmi{margin-top:10px;min-height:84px;padding-top:10px}.two li{padding:9px 0}}
 @media(max-height:830px) and (min-width:701px){.pres #mm button{min-height:60px;padding:6px 14px}.pres #mm button b{font-size:16.5px}.pres #mm button span{font-size:15px}.pres #mm h3{font-size:16.5px;padding:0}.pres #mmi{min-height:84px;margin-top:12px}.pres #mmi p{font-size:17.5px}.pres #mmi .mt{font-size:16px}.pres .mw .ch{margin-bottom:6px}.pres #mm>div{gap:10px}}
 @media(max-width:700px){
- :root,.pres{--sw:100vw;--rv:70px}#sheet.col{transform:translateX(101%)}
+ :root,.pres{--sw:100vw;--rv:70px}#sheet::before{display:none}
  section{padding:0 0 calc(25svh + var(--rv))}section.tall{padding:0 0 calc(55svh + var(--rv))}section.c{padding:0 22px var(--rv)}section[data-k=recs]{padding:22svh 22px 22svh}
  .card{background:var(--bar2);width:100%;padding:18px 20px 16px;font-size:16px;line-height:1.7}.card .big{font-size:60px;margin-bottom:8px}.k{font-size:18px}.card p{margin-bottom:8px}.note{margin-top:10px!important;padding-top:10px;font-size:14px}.two .card{background:none;padding:0}.two{display:block;width:100%}.two h3{font-size:32px;margin-top:26px}
  h1{font-size:38px}h2.ch{font-size:42px}.sub{font-size:18px}.intro{font-size:20px}.mw{width:100%;padding:70px 0 40px}.mw .ch{font-size:34px}
@@ -311,9 +312,9 @@ section[data-k=recs]{color:var(--ink2)}.two{max-width:none;width:min(1320px,87vw
  #mapline{top:60px;left:12px;bottom:auto}#bar{display:none}#panel{width:100%!important;border-radius:0;background:var(--bar2);height:66svh;bottom:0}#pBody{padding:22px 20px calc(var(--rv) + 20px)}#panel h3{font-size:21px}
  #prof{left:10px;right:10px;top:92px;bottom:auto}
  #riv svg{bottom:30px;height:40px}#riv div{height:31px}#riv button{display:none;min-height:31px;font-size:14px;pointer-events:none}#riv button[aria-current]{display:block}
- #mmi{background:var(--paper);bottom:var(--rv);padding:12px 0}#xbar{left:10px;top:10px}#xhint{left:10px;bottom:14px;font-size:13.5px}.lab{font-size:12.5px}.lab:not(.x,.s){font-size:15px}
+ #mmi{background:#0c1b25;bottom:var(--rv);padding:12px 0}#xbar{left:10px;top:10px}#xhint{left:10px;bottom:14px;font-size:13.5px}.lab{font-size:12.5px}.lab:not(.x,.s){font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){#sheet{transition:none}}.still #sheet{transition:none}
+
 </style>
 
 <div id="sky"></div>
@@ -439,9 +440,9 @@ section[data-k=recs]{color:var(--ink2)}.two{max-width:none;width:min(1320px,87vw
     <span class="big"><button type="button" class="n" data-n="x4">4</button><small>أضعاف</small></span>
     <p>بلغت نسبة الأراضي التي رُصد تشبّعها بالمياه يوم 23 ديسمبر 2022 في فئة الخطر المرتفع نحو أربعة أضعاف نسبتها في الفئة المنخفضة.</p>
     <div class="bars">
-      <div class="bar"><span>مرتفع</span><span><em style="width:100%;background:#c4321c"></em></span><b><button type="button" class="n" data-n="wet">19.3%</button></b></div>
-      <div class="bar"><span>متوسط</span><span><em style="width:88%;background:#d08a1e"></em></span><b><button type="button" class="n" data-n="wet">17%</button></b></div>
-      <div class="bar"><span>منخفض</span><span><em style="width:24.4%;background:#8fa1aa"></em></span><b><button type="button" class="n" data-n="wet">4.7%</button></b></div>
+      <div class="bar"><span>مرتفع</span><span><em style="width:100%;background:#e2483b"></em></span><b><button type="button" class="n" data-n="wet">19.3%</button></b></div>
+      <div class="bar"><span>متوسط</span><span><em style="width:88%;background:#e8a53a"></em></span><b><button type="button" class="n" data-n="wet">17%</button></b></div>
+      <div class="bar"><span>منخفض</span><span><em style="width:24.4%;background:#9db0bd"></em></span><b><button type="button" class="n" data-n="wet">4.7%</button></b></div>
     </div>
     <p class="note">صورتا <button type="button" class="t" data-t="sar">رادار</button> من القمر Sentinel‑1: يمين خط المسح قبل الحدث بـ12 يوماً، ويساره يوم الحدث. اسحب الخط للمقارنة. والأزرق أرض تشبّعت بالمياه. اقتصر التحليل على الأراضي غير المبنية. AUC = <button type="button" class="n" data-n="auc">0.76</button>، وهو مقياس لقدرة المؤشر على التمييز بين المتشبّع بالمياه وغيره (0.5 تمييز عشوائي، و1 تمييز تام). يرصد الرادار تشبّع السطح بالمياه لا عمق الغمر، والفرق بين الفئتين المتوسطة والمرتفعة محدود.</p>
   </div>
@@ -1134,7 +1135,7 @@ function river(y,i,t){let c=0;const at=i+t;while(c<CH.length-1&&at>=rI[c+1]-.5)c
 const sheet=$('#sheet'),sCards=[...document.querySelectorAll('section:not(.c) .card')],sWide=['method','recs'].map(k=>SEC(k).firstElementChild);let sNow=-1,sT=0,sheetW=0;window.__sw=()=>{sheetW=parseFloat(getComputedStyle($('#panel')).width)||0;};window.__sw();
 function sheetAt(dt){let v=0;const h=innerHeight;for(const e of sWide){const b=e.getBoundingClientRect();if(b.top<h*.9&&b.bottom>h*.14)v=2;}
  if(!v)for(const e of sCards){const b=e.getBoundingClientRect();if(b.top<h*.96&&b.bottom>h*.05){v=1;break;}}
- if(XP.on)v=0;if(v!==sNow){sNow=v;sT=0;sheet.className=['','col','full'][v];root.classList.toggle('sh2',v===2);}sT+=dt;return v===2&&sT>.75&&!tall&&!pMode;}
+ if(XP.on)v=0;if(v!==sNow){sNow=v;sT=0;sheet.className=['','col','full'][v];root.classList.toggle('sh2',v===2);}sT+=dt;return false;}
 
 const FILL=await fetch('fill.json').then(r=>r.json());
 const bar=$('#bar');
